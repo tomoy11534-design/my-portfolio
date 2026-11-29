@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資材費ダッシュボード（Looker Studioの見本） | TOMORU</title>
+  <meta name="description" content="Googleスプレッドシートの購入記録をつなぎ、資材費を月ごと・年ごと・種類ごとにひと目で見られるLooker Studioのダッシュボード。架空の農園のデータで作った見本で、実際に触れます。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261129a">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--looker">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>資材費ダッシュボード</h1>
+        <p class="work-hero-lead">
+          Googleスプレッドシートにためた資材の購入記録を、Looker Studio（データポータル）につないで、月ごと・年ごと・種類ごとにひと目で見られるようにした見本です。架空の農園のデータで作っているので、だれでも実際に触れます。
+        </p>
+        <ul class="tag-list">
+          <li>データの見える化</li>
+          <li>Looker Studio</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+        <a href="https://lookerstudio.google.com/reporting/d8a2672f-2138-4f0d-8926-f2177d98ffbd" class="button button-ghost work-hero-link" target="_blank" rel="noopener">ダッシュボードを触ってみる ↗</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/looker-dashboard-1.webp" alt="資材費ダッシュボード：合計金額、月ごとの棒グラフ、種類ごとの割合、品目ごとの表" loading="lazy" decoding="async">
+                <figcaption>合計・月ごとの比較・種類ごとの割合・品目ごとの表を1画面に</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              知り合いの農家さん向けに作った「資材ノート」で、資材にかかったお金をまとめて見られるページを足したところ、「こんなのが欲しかった！」と喜んでもらえました。同じことを、アプリを作らずにGoogleのツールだけでできる形も見せられるよう、Looker Studioで見本を作りました。中身は架空の「みどり農園」の3年分（2024〜2026年）の購入記録で、実在の農園のデータは使っていません。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>見られること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>資材費の合計</h3>
+                <p>選んだ年・種類の資材費の合計が、いちばん上に大きく出る。</p>
+              </div>
+              <div class="feature-card">
+                <h3>月ごとに、年で比べる</h3>
+                <p>1〜12月の資材費を、年ごとに色を分けて並べた棒グラフ。去年より増えた月がすぐ分かる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>種類ごとの割合</h3>
+                <p>燃料・包装資材・肥料など、何にお金がかかっているかをドーナツグラフで。</p>
+              </div>
+              <div class="feature-card">
+                <h3>品目ごとの表と絞り込み</h3>
+                <p>品目ごとの平均単価と合計金額。「年」「カテゴリ」を選ぶと、全部のグラフと表が切りかわる。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              パソコンに詳しくない人が見ても分かるよう、見出しは「月ごとの資材費（年ごとに比べる）」のように、何が分かるグラフなのかをそのまま書きました。金額には「（円）」を付け、単価の小数点は出さないようにしています。元の記録はふだん使っているスプレッドシートに書き足すだけで、ダッシュボードは自動で新しい数字になります。見る人は絞り込みはできても、数字を書きかえることはできない設定にしています。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--looker">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Looker Studio</li>
+            <li>Googleスプレッドシート</li>
+            <li>グラフ・集計</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">見本データの用意・グラフの組み立て・見やすさの調整・公開設定まで一人で担当</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="line-salon.html">← 前の作品：ヘアサロンのLINE公式アカウント</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>

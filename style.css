@@ -2108,3 +2108,39 @@ h3 {
 .work-sidebar--line .work-sidebar-label::before {
   background: #06a94d;
 }
+
+/* ===== Looker Studio（データの見える化）の見本の色 ===== */
+.work-card-cover--looker {
+  background-color: #4285f4;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #c6dafc 0%, #6fa0f6 45%, #1a56c4 100%);
+}
+
+/* カードの画像は横長なので、少し下げて真ん中に見せる */
+.work-card-cover--looker .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(10, 40, 100, 0.25);
+}
+
+.work-card--looker .work-card-tag {
+  background: rgba(66, 133, 244, 0.12);
+  color: #1a56c4;
+}
+
+.work-card--looker .work-card-more {
+  color: #1a73e8;
+}
+
+.work-hero--looker {
+  background: linear-gradient(135deg, #6fa0f6, #1a56c4);
+}
+
+.work-sidebar--looker::before {
+  background: linear-gradient(135deg, #6fa0f6, #1a56c4);
+}
+
+.work-sidebar--looker .work-sidebar-label::before {
+  background: #1a73e8;
+}
