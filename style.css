@@ -2180,3 +2180,39 @@ h3 {
 .work-sidebar--order .work-sidebar-label::before {
   background: #188038;
 }
+
+/* ===== 領収書AI読み取り（GAS＋Geminiの見本）の色：青緑 ===== */
+.work-card-cover--receipt {
+  background-color: #0f8b8d;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #cdeceb 0%, #4fb3b0 45%, #0b6b6d 100%);
+}
+
+/* カードの画像は横長なので、少し下げて真ん中に見せる */
+.work-card-cover--receipt .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(8, 70, 72, 0.25);
+}
+
+.work-card--receipt .work-card-tag {
+  background: rgba(15, 139, 141, 0.12);
+  color: #0b6b6d;
+}
+
+.work-card--receipt .work-card-more {
+  color: #0f8b8d;
+}
+
+.work-hero--receipt {
+  background: linear-gradient(135deg, #4fb3b0, #0b6b6d);
+}
+
+.work-sidebar--receipt::before {
+  background: linear-gradient(135deg, #4fb3b0, #0b6b6d);
+}
+
+.work-sidebar--receipt .work-sidebar-label::before {
+  background: #0f8b8d;
+}

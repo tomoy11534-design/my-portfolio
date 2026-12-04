@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>領収書AI読み取り（GAS＋Geminiの見本） | TOMORU</title>
+  <meta name="description" content="Googleドライブのフォルダに入れた領収書・レシート・請求書（写真・PDF）をAIが読み取り、1枚1行でスプレッドシートに書き出す仕組み。登録番号（インボイス）の形や消費税の計算、二重登録を確かめて黄色で知らせます。架空の書類で作った見本です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261205b">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--receipt">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>領収書AI読み取り</h1>
+        <p class="work-hero-lead">
+          Googleドライブのフォルダに入れた領収書・レシート・請求書を、AI（Gemini）が読み取って、1枚1行でスプレッドシートに書き出す仕組みです。登録番号（インボイス）の形や消費税の計算、同じ領収書の二重登録を確かめて、気になる所は黄色で知らせます。架空の書類で作った見本です。
+        </p>
+        <ul class="tag-list">
+          <li>経費の入力</li>
+          <li>Google Apps Script</li>
+          <li>AI（Gemini）</li>
+          <li>見本（架空の書類）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/receipt-reader-2.webp" alt="読み取る前の架空の書類3枚：お店のレシートの写真、請求書のPDF、手書きの領収書の写真" loading="lazy" decoding="async">
+                <figcaption>読み取る前：レシートの写真・請求書のPDF・手書きの領収書の写真</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/receipt-reader-1.webp" alt="読み取った結果のスプレッドシート：3枚が1枚1行に。登録番号がない行、登録番号の形がちがう行、消費税が合わない所が黄色になっている" loading="lazy" decoding="async">
+                <figcaption>読み取った後：日付・支払先・登録番号・税率ごとの金額・勘定科目の候補が1行に。気になる所は黄色と理由で知らせる</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              「注文書AI読み取り」を作ったあと、同じ仕組みで、もっと多くの人が困っている「経費の入力」にも使えると考えました。レシートや請求書を見ながら手で打ちこむ作業は、個人事業主や小さな会社でよく聞く悩みです。インボイス制度が始まってからは、登録番号や税率ごとの金額も確かめる必要があり、手間がふえています。中身は架空のお店・会社の書類で、実在の取引のデータは使っていません。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>写真でもPDFでも、1枚1行に</h3>
+                <p>スマホで撮ったレシート、PDFの請求書、手書きの領収書を、日付・支払先・合計・10%と8%の金額ごとにそろえて書き出す。</p>
+              </div>
+              <div class="feature-card">
+                <h3>登録番号（インボイス）を確かめる</h3>
+                <p>「T＋13けたの数字」の形になっているか、そもそも書かれているかを確かめる。ない時は「仕入税額控除に注意」と知らせる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>消費税と合計の計算を確かめる</h3>
+                <p>税抜で書かれていても税込で書かれていても、消費税の額と合計が合っているかをプログラムで計算する。</p>
+              </div>
+              <div class="feature-card">
+                <h3>二重登録と勘定科目の候補</h3>
+                <p>同じ日付・支払先・金額の行がもうあれば知らせる。勘定科目は「会議費」「消耗品費」などの候補を出し、最後は人が決める。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>見本で試したこと</h2>
+            <p>
+              わざと問題を入れた架空の書類3枚で試しました。Aのお店のレシート（10%と8%が混ざっている）は、すべて正しく読めて問題なし。Bの請求書は「30,000円の消費税が3,300円」「登録番号が12けた」になっていて、この2つを黄色で知らせました。Cの手書きの領収書は登録番号が書かれていないので「登録番号がない」と知らせ、但し書きの「お茶代」から勘定科目の候補を「会議費」としました。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              AIには「書かれている数字をそのまま書き写す。計算して埋めない」と決まった形（JSON）で答えてもらい、消費税や合計の確かめはプログラムで行っています。AIに計算までまかせると、まちがいに気づけなくなるためです。勘定科目はあくまで候補として出し、決めるのは人にしています。実際の領収書で使う場合は、取引の情報をAIに送ることになるので、学習に使われない有料の利用方法を使う前提でご相談します。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--receipt">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Google Apps Script</li>
+            <li>Gemini API</li>
+            <li>Googleスプレッドシート</li>
+            <li>Googleドライブ</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">見本の書類づくり・読み取りの仕組み・チェックのルール・テストまで一人で担当</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="order-reader.html">← 前の作品：注文書AI読み取り</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
