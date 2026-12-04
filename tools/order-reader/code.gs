@@ -65,11 +65,14 @@ function setupSheets() {
   // フォルダが未設定なら、このスプレッドシートと同じ場所に2つ作って、IDを書きこむ
   const parent = DriveApp.getFileById(ss.getId()).getParents().hasNext()
     ? DriveApp.getFileById(ss.getId()).getParents().next() : DriveApp.getRootFolder();
+  // 設定を一度だけ読み、空いている所にだけフォルダを作る（書きこみは最後にまとめて行う）
+  const values = setting.getRange(1, 1, setting.getLastRow(), 2).getValues();
   [['注文書を入れるフォルダのID', '注文書AI_受付'], ['読み取り後に移すフォルダのID', '注文書AI_読み取り済み']].forEach(([label, name]) => {
-    const values = setting.getDataRange().getValues();
     const r = values.findIndex(v => v[0] === label);
-    if (r >= 0 && !values[r][1]) setting.getRange(r + 1, 2).setValue(parent.createFolder(name).getId());
+    if (r >= 0 && !String(values[r][1]).trim()) values[r][1] = parent.createFolder(name).getId();
   });
+  setting.getRange(1, 1, values.length, 2).setValues(values);
+  SpreadsheetApp.flush();
   SpreadsheetApp.getUi().alert('準備ができました。「注文書AI_受付」フォルダに注文書（PDF・写真）を入れて、「フォルダの注文書を読み取る」を押してください。');
 }
 
