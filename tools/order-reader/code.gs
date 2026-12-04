@@ -5,9 +5,9 @@
  * 読み取りに自信がない項目や、計算が合わない行は黄色にして「要確認」に理由を書く。
  *
  * 使い方
- * 1. メニュー「注文書AI」→「APIキーを設定する」でキーを入れる（キーはこのスクリプトの中だけに保存される）
- * 2. 「設定」シートに、注文書を入れるフォルダと、読み取り後に移すフォルダのIDを書く
- * 3. メニュー「注文書AI」→「フォルダの注文書を読み取る」
+ * 1. メニュー「注文書AI」→「最初の準備」で、シートと2つのフォルダ（受付・読み取り済み）を作る
+ * 2. メニュー「注文書AI」→「APIキーを設定する」でキーを入れる（キーはこのスクリプトの中だけに保存される）
+ * 3. 「注文書AI_受付」フォルダに注文書を入れて、メニュー「注文書AI」→「フォルダの注文書を読み取る」
  */
 
 // ===== 設定 =====
@@ -62,6 +62,15 @@ function setupSheets() {
     setting.getRange('A1:B1').setFontWeight('bold');
     setting.setColumnWidth(1, 240).setColumnWidth(2, 380);
   }
+  // フォルダが未設定なら、このスプレッドシートと同じ場所に2つ作って、IDを書きこむ
+  const parent = DriveApp.getFileById(ss.getId()).getParents().hasNext()
+    ? DriveApp.getFileById(ss.getId()).getParents().next() : DriveApp.getRootFolder();
+  [['注文書を入れるフォルダのID', '注文書AI_受付'], ['読み取り後に移すフォルダのID', '注文書AI_読み取り済み']].forEach(([label, name]) => {
+    const values = setting.getDataRange().getValues();
+    const r = values.findIndex(v => v[0] === label);
+    if (r >= 0 && !values[r][1]) setting.getRange(r + 1, 2).setValue(parent.createFolder(name).getId());
+  });
+  SpreadsheetApp.getUi().alert('準備ができました。「注文書AI_受付」フォルダに注文書（PDF・写真）を入れて、「フォルダの注文書を読み取る」を押してください。');
 }
 
 function getSetting_(label) {
