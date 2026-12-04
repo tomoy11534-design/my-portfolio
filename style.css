@@ -2144,3 +2144,39 @@ h3 {
 .work-sidebar--looker .work-sidebar-label::before {
   background: #1a73e8;
 }
+
+/* ===== 注文書AI読み取り（GAS＋Geminiの見本）の色：スプレッドシートの緑 ===== */
+.work-card-cover--order {
+  background-color: #188038;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #ceead6 0%, #5bb974 45%, #137333 100%);
+}
+
+/* カードの画像は横長なので、少し下げて真ん中に見せる */
+.work-card-cover--order .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(10, 70, 30, 0.25);
+}
+
+.work-card--order .work-card-tag {
+  background: rgba(24, 128, 56, 0.12);
+  color: #137333;
+}
+
+.work-card--order .work-card-more {
+  color: #188038;
+}
+
+.work-hero--order {
+  background: linear-gradient(135deg, #5bb974, #137333);
+}
+
+.work-sidebar--order::before {
+  background: linear-gradient(135deg, #5bb974, #137333);
+}
+
+.work-sidebar--order .work-sidebar-label::before {
+  background: #188038;
+}

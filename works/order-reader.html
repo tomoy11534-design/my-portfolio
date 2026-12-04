@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注文書AI読み取り（GAS＋Geminiの見本） | TOMORU</title>
+  <meta name="description" content="Googleドライブのフォルダに入れた注文書・加工依頼書（PDF・FAX・手書きメモの写真）をAIが読み取り、スプレッドシートの表に書き出す仕組み。計算が合わない所や書かれていない所は黄色で知らせます。架空の書類で作った見本です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261205a">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--order">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>注文書AI読み取り</h1>
+        <p class="work-hero-lead">
+          Googleドライブのフォルダに入れた注文書・加工依頼書を、AI（Gemini）が読み取って、スプレッドシートの表に書き出す仕組みです。きれいなPDFだけでなく、FAXや手書きメモの写真も読めます。計算が合わない所や書かれていない所は、黄色で知らせます。架空の書類で作った見本です。
+        </p>
+        <ul class="tag-list">
+          <li>業務の自動化</li>
+          <li>Google Apps Script</li>
+          <li>AI（Gemini）</li>
+          <li>見本（架空の書類）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/order-reader-2.webp" alt="読み取る前の架空の書類3枚：きれいなPDFの加工依頼書、FAXの依頼書、手書きメモをスマホで撮った写真" loading="lazy" decoding="async">
+                <figcaption>読み取る前：形のちがう3枚（PDF・FAX・手書きメモの写真）</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/order-reader-1.webp" alt="読み取った結果のスプレッドシート：3枚分の明細10行。単価が書かれていない行と、金額が合わない行が黄色になっている" loading="lazy" decoding="async">
+                <figcaption>読み取った後：3枚が同じ形の表に。気になる所は黄色と「要確認の理由」で知らせる</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              副業の案件を探していると、「紙やPDFで届く注文書を、毎回スプレッドシートに手で打ちこんでいる」「AIでなんとかしたい」という製造業・卸の事務の相談をよく見かけます。そこで、ふだん使っているGoogleドライブとスプレッドシートだけで動く形の見本を作りました。中身は架空の会社どうしの加工依頼書で、実在の会社や取引のデータは使っていません。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>フォルダに入れて、メニューを押すだけ</h3>
+                <p>決めたフォルダに書類を入れ、スプレッドシートの「注文書AI」メニューから読み取る。読み終えた書類は別のフォルダに移るので、二重に読まない。</p>
+              </div>
+              <div class="feature-card">
+                <h3>形のちがう書類も同じ表に</h3>
+                <p>項目の並びがちがうFAXや、手書きのメモの写真でも、依頼元・納期・品名・呼び径・材質・数量・単価などを同じ列にそろえる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>おかしな所は黄色で知らせる</h3>
+                <p>「数量×単価」と金額が合わない、単価や納期が書かれていない、AIが読みにくいと判断した、などの所を黄色にし、理由を書く。</p>
+              </div>
+              <div class="feature-card">
+                <h3>最後は人が確かめる</h3>
+                <p>AIの読み取りは間違うことがあるので、黄色の所を人が見て「確認済み」にチェックする流れにしている。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>見本で試したこと</h2>
+            <p>
+              わざと間違いや抜けを入れた架空の書類3枚で試しました。Aの3行目は「4×9,200＝36,800」なのに金額が38,800と書いてあり、これを「合わない」と知らせました。Bは「単価は前回と同じで」と書かれていて単価がなく、全部の行に「単価が書かれていない」と出ました。Cの手書きメモは「納期 12/20 までに」と年が書かれていませんが、今日の日付をAIに伝えることで「2026-12-20」と読めるようにしました。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              AIには「書かれていないことは推測で埋めない」「読みにくい所は読みにくいと答える」と決まった形（JSON）で答えてもらい、計算のチェックはAIまかせにせず、プログラムで行っています。「前回と同じ」のように書類の外を見ないと分からないことは、備考にそのまま書き写します。AIのモデルが新しくなったときは、プログラムを直さなくても「設定」シートの名前を変えるだけで切りかえられます。実際の書類で使う場合は、取引の情報をAIに送ることになるので、学習に使われない有料の利用方法を使う前提でご相談します。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--order">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Google Apps Script</li>
+            <li>Gemini API</li>
+            <li>Googleスプレッドシート</li>
+            <li>Googleドライブ</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">見本の書類づくり・読み取りの仕組み・チェックのルール・テストまで一人で担当</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="looker-dashboard.html">← 前の作品：資材費ダッシュボード</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
