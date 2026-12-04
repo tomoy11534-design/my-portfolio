@@ -13,7 +13,7 @@
 // ===== 設定 =====
 const SHEET_RESULT = '読み取り結果';
 const SHEET_SETTING = '設定';
-const DEFAULT_MODEL = 'gemini-2.5-flash'; // 動かないときは「設定」シートで新しいモデル名に変える
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite'; // 動かないときは「設定」シートで新しいモデル名に変える（エラー文に新しい名前が出る）
 const MAX_FILES_PER_RUN = 10;             // 1回で読み取るファイルの数（GASの実行時間の上限対策）
 
 // 結果シートの列（この順番で書き出す）
@@ -123,7 +123,7 @@ function callGemini_(blob, model, key) {
   const body = {
     contents: [{ parts: [
       { inline_data: { mime_type: blob.getContentType(), data: Utilities.base64Encode(blob.getBytes()) } },
-      { text: PROMPT }
+      { text: buildPrompt(new Date()) }
     ] }],
     generationConfig: { temperature: 0, responseMimeType: 'application/json', responseSchema: SCHEMA }
   };
@@ -156,13 +156,19 @@ function writeRows_(sheet, rows) {
 }
 
 // ===== AIへの指示と、返してほしい形 =====
-const PROMPT = [
-  'あなたは製造業の事務担当です。添付の注文書・加工依頼書（PDF・FAX・手書きの写真のこともある）から、内容を正確に読み取ってください。',
-  '・書かれていないことは推測で埋めず、null にしてください。',
-  '・数字はカンマを外した数値にしてください。日付は YYYY-MM-DD にしてください（年がない場合は null のままにせず、依頼日の年を使ってください）。',
-  '・読みにくい・かすれている・どちらとも読める項目は、その項目名を unclear_fields に入れてください。',
-  '・「前回と同じ」など、書類の外を見ないと分からない項目は、notes にそのまま書き写してください。'
-].join('\n');
+// 手書きの「12/20」のように年がない日付を補えるよう、今日の日付も一緒に伝える
+function buildPrompt(today) {
+  const y = today.getFullYear(), m = ('0' + (today.getMonth() + 1)).slice(-2), d = ('0' + today.getDate()).slice(-2);
+  return [
+    'あなたは製造業の事務担当です。添付の注文書・加工依頼書（PDF・FAX・手書きの写真のこともある）から、内容を正確に読み取ってください。',
+    '今日は ' + y + '-' + m + '-' + d + ' です。',
+    '・書かれていないことは推測で埋めず、null にしてください。',
+    '・数字はカンマを外した数値にしてください。',
+    '・日付は YYYY-MM-DD にしてください。「12/20」のように年が書かれていない日付は、今日にいちばん近い年で補ってください（日付そのものが書かれていないときだけ null）。',
+    '・読みにくい・かすれている・どちらとも読める項目は、その項目名を unclear_fields に入れてください。',
+    '・「前回と同じ」など、書類の外を見ないと分からない項目は、notes にそのまま書き写してください。'
+  ].join('\n');
+}
 
 const SCHEMA = {
   type: 'OBJECT',
