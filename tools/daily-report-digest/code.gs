@@ -30,7 +30,19 @@ function onOpen() {
     .addSeparator()
     .addItem('最初の準備（シートを作る）', 'setupSheets')
     .addItem('見本データを入れる（架空の12店舗）', 'loadSampleData')
+    .addItem('APIキーを設定する（AIの要約を使うとき）', 'setApiKey')
     .addToUi();
+}
+
+// APIキーを画面から入力してもらい、スクリプトのプロパティに保存する（シートやコードには書かない）
+function setApiKey() {
+  const ui = SpreadsheetApp.getUi();
+  const res = ui.prompt('APIキーの設定', 'Google AI Studio で作ったAPIキーを貼りつけてください。入れない場合、現場の声はそのまま並べます。', ui.ButtonSet.OK_CANCEL);
+  if (res.getSelectedButton() !== ui.Button.OK) return;
+  const key = res.getResponseText().trim();
+  if (!key) return ui.alert('キーが空です。');
+  PropertiesService.getScriptProperties().setProperty('GEMINI_API_KEY', key);
+  ui.alert('保存しました。');
 }
 
 function setupSheets() {
