@@ -2216,3 +2216,39 @@ h3 {
 .work-sidebar--receipt .work-sidebar-label::before {
   background: #0f8b8d;
 }
+
+/* ===== 日報まとめ（GASの見本）の色：藍色 ===== */
+.work-card-cover--digest {
+  background-color: #4f5bd5;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #dfe2fb 0%, #8a93ec 45%, #3440a8 100%);
+}
+
+/* カードの画像は横長なので、少し下げて真ん中に見せる */
+.work-card-cover--digest .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(30, 36, 110, 0.25);
+}
+
+.work-card--digest .work-card-tag {
+  background: rgba(79, 91, 213, 0.12);
+  color: #3440a8;
+}
+
+.work-card--digest .work-card-more {
+  color: #4f5bd5;
+}
+
+.work-hero--digest {
+  background: linear-gradient(135deg, #8a93ec, #3440a8);
+}
+
+.work-sidebar--digest::before {
+  background: linear-gradient(135deg, #8a93ec, #3440a8);
+}
+
+.work-sidebar--digest .work-sidebar-label::before {
+  background: #4f5bd5;
+}
