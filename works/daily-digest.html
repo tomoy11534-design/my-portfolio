@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日報まとめ（GASの見本） | TOMORU</title>
+  <meta name="description" content="各店舗がGoogleフォームで送る日報を、毎朝まとめて本部のチャットに送る仕組み。売上の合計と先週の同じ曜日との比べ、日報が来ていない店舗・売上が大きく下がった店舗・二重送信を知らせます。架空の12店舗のデータで作った見本です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261205c">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--digest">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>日報まとめ</h1>
+        <p class="work-hero-lead">
+          各店舗がGoogleフォームで送る日報を、毎朝まとめて本部のチャットに送る仕組みです。売上の合計と先週の同じ曜日との比べに加えて、日報が来ていない店舗、売上が大きく下がった店舗、同じ日の二重送信を「気になる点」として知らせます。架空の12店舗・2週間分のデータで作った見本です。
+        </p>
+        <ul class="tag-list">
+          <li>業務の自動化</li>
+          <li>Google Apps Script</li>
+          <li>Googleフォーム</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/daily-digest-1.webp" alt="毎朝送るまとめの文面：売上合計と先週比、日報が来ていない店舗・売上が下がった店舗・二重送信、現場の声、店舗別の売上" loading="lazy" decoding="async">
+                <figcaption>実際に動かして作られた、本部に送る文面（架空の12店舗）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              副業の募集で「12店舗が毎日Googleフォームで日報を送っている。毎朝まとめて、前日の売上と気になる点を本部のチャットに送りたい」という課題が出ていました。文章で答えるだけでなく、実際に動く形まで作って確かめました。店舗・金額・コメントはすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>毎朝、自動でまとめて送る</h3>
+                <p>毎朝7時に前日分の日報だけを取り出し、合計・先週の同じ曜日との比べ・店舗別の売上をまとめて、Googleチャットに送る（送り先を「設定」シートに入れたとき）。送った文面は「送信履歴」にも残る。</p>
+              </div>
+              <div class="feature-card">
+                <h3>気になる点を先に知らせる</h3>
+                <p>日報が来ていない店舗、先週の同じ曜日より大きく下がった店舗、同じ日に2回送った店舗、一覧にない店舗名を、いちばん上にまとめる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>コードを触らずに直せる</h3>
+                <p>送り先、「下がった」と見る割合、送る時刻は「設定」シートで変えられる。店舗がふえたら「店舗一覧」に書き足すだけ。</p>
+              </div>
+              <div class="feature-card">
+                <h3>AIは文章のまとめだけ</h3>
+                <p>現場の声（自由記入欄）は、APIキーを入れるとAI（Gemini）で短くまとめる。AIが失敗しても、数字の報告は必ず送る。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              数字の計算とチェックはAIに任せず、プログラムで行っています。先週との比べは「両方の日に日報がある店舗」だけで計算し、日報が来ていない店舗のせいで合計が下がって見えないようにしました。二重送信は、あとから直して送った回答を使います。集計と比べ方はテストで確かめています。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--digest">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Google Apps Script</li>
+            <li>Googleフォーム</li>
+            <li>Googleスプレッドシート</li>
+            <li>Googleチャット</li>
+            <li>Gemini API</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">仕組みの設計・見本データづくり・集計とチェックのルール・テストまで一人で担当</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="receipt-reader.html">← 前の作品：領収書AI読み取り</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
