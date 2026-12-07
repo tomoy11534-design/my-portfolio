@@ -26,6 +26,16 @@ assert.strictEqual(d.comments.length, 3, '現場の声は3店舗');
 // 合計は日報が来た11店舗の合計
 assert.strictEqual(d.total, d.byStore.filter(x => x.sales != null).reduce((a, x) => a + x.sales, 0));
 
+// 先週との合計の比べは、両方の日に日報がある店舗だけで行う（港町店は前日に日報がないので、先週の分も入れない）
+const both = d.byStore.filter(x => x.sales != null && x.prevSales != null);
+assert.strictEqual(both.length, 11, '両方の日に日報があるのは11店舗');
+assert.ok(!both.some(x => x.store === '港町店'), '港町店は比べに入れない');
+const bothNow = both.reduce((a, x) => a + x.sales, 0), bothPrev = both.reduce((a, x) => a + x.prevSales, 0);
+assert.strictEqual(d.totalChange, Math.round((bothNow - bothPrev) / bothPrev * 100));
+// 来ていない店舗の分まで先週の合計に入れると、合計が大きく下がったように見えてしまう（その形になっていないことを確かめる）
+const allPrev = d.byStore.filter(x => x.prevSales != null).reduce((a, x) => a + x.prevSales, 0);
+assert.notStrictEqual(d.totalChange, Math.round((d.total - allPrev) / allPrev * 100));
+
 const text = formatMessage(d, null);
 assert.ok(text.includes('*【日報まとめ】12/4（金）*'));
 assert.ok(text.includes('日報 11／12店舗'));
