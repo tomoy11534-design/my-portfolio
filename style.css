@@ -2252,3 +2252,39 @@ h3 {
 .work-sidebar--digest .work-sidebar-label::before {
   background: #4f5bd5;
 }
+
+/* ===== 問い合わせAI（GAS＋Geminiの見本）の色：ローズピンク（美容サロンの見本なので） ===== */
+.work-card-cover--inquiry {
+  background-color: #d9577f;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #fbe3ea 0%, #ef93ad 45%, #a8325a 100%);
+}
+
+/* カードの画像は横長なので、少し下げて真ん中に見せる */
+.work-card-cover--inquiry .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(110, 30, 60, 0.25);
+}
+
+.work-card--inquiry .work-card-tag {
+  background: rgba(217, 87, 127, 0.12);
+  color: #a8325a;
+}
+
+.work-card--inquiry .work-card-more {
+  color: #c2446d;
+}
+
+.work-hero--inquiry {
+  background: linear-gradient(135deg, #ef93ad, #a8325a);
+}
+
+.work-sidebar--inquiry::before {
+  background: linear-gradient(135deg, #ef93ad, #a8325a);
+}
+
+.work-sidebar--inquiry .work-sidebar-label::before {
+  background: #d9577f;
+}

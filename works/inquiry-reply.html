@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>問い合わせAI（仕分けと返事の下書き） | TOMORU</title>
+  <meta name="description" content="お店に届いた問い合わせを、AI（Gemini）が読んで種類・急ぎ度・要約・返事の下書きを作る仕組み。返事に書くのはお店の情報にあることだけ。書いていない金額や、空きを確かめずに予約を決める言い方は、プログラムが黄色で知らせます。架空の美容サロンの問い合わせ8件で作った見本です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261208a">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--inquiry">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>問い合わせAI（仕分けと返事の下書き）</h1>
+        <p class="work-hero-lead">
+          お店に届いた問い合わせを、AI（Gemini）が読んで、種類・急ぎ度・要約・返事の下書きまで作る仕組みです。返事に書くのは「お店の情報」シートにあることだけ。クレームや体のこと、お店の情報にない質問には「人が必ず読む」印をつけます。架空の美容サロンに届いた問い合わせ8件で作った見本です。
+        </p>
+        <ul class="tag-list">
+          <li>AI活用</li>
+          <li>Google Apps Script</li>
+          <li>Gemini API</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/inquiry-reply-1.webp" alt="AIが仕分けた8件の一覧。種類・急ぎ度・要約と、人が確かめる理由が黄色で並んでいる" loading="lazy" decoding="async">
+                <figcaption>実際に動かして仕分けた8件（急ぎは赤、人が確かめる所は黄色）</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/inquiry-reply-2.webp" alt="問い合わせと、AIが作った返事の下書きの例。予約の変更、ネイルが取れた、妊娠中の施術の3件" loading="lazy" decoding="async">
+                <figcaption>問い合わせと、AIが作った返事の下書き（3件）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              副業の募集で「問い合わせメールの仕分けと返信の下書きをAIで」という例をよく見かけます。小さなお店では、施術の合間に問い合わせを読んで返事を考えるのが大きな手間です。そこで、美容サロンを例に、実際に動く形まで作りました。お店・お客様・問い合わせの内容はすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>種類と急ぎ度をつける</h3>
+                <p>予約・変更、キャンセル、料金、クレームなどに仕分けて、急ぎ度（高・中・低）をつける。当日の予約やクレームは赤で目立たせる。営業メールには返事を書かない。</p>
+              </div>
+              <div class="feature-card">
+                <h3>返事の下書きを作る</h3>
+                <p>お客様の名前から始まる、ていねいな下書きを作る。料金や決まりは「お店の情報」シートに書いたとおりに書く。お店の情報を直せば、下書きも変わる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>AIの作り話を見つける</h3>
+                <p>下書きに、お店の情報にない金額や時刻が入っていたら黄色で知らせる。お店の料金を足した合計（例：パーマ＋ネイル）は正しい金額として扱う。</p>
+              </div>
+              <div class="feature-card">
+                <h3>人が読むべきものに印</h3>
+                <p>クレーム・体のこと・返金の話、お店の情報にない質問（妊娠中の施術、ギフト券など）は「人が必ず読む」印をつける。返事を送るのは人で、AIは下書きまで。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              実際に3回動かして、AIのくせを直しました。1回目、AIは空きを確かめずに「土曜日の14時に変更いたしました」と予約を決めてしまい、別の返事には「お店の情報に記載がないため」と指示の言葉を書いてしまいました。AIへの指示に「予約は決めずに、空きを確認してご連絡すると書く」を足したうえで、そういう言い方が下書きに出たら黄色で知らせるチェックも足しています。AIに任せきりにせず、まちがえやすい所はプログラムで確かめる作りです。チェックの部分はテストで確かめています。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--inquiry">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Google Apps Script</li>
+            <li>Googleスプレッドシート</li>
+            <li>Gemini API</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">仕組みの設計・見本データづくり・AIへの指示・チェックのルール・テストまで一人で担当</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="daily-digest.html">← 前の作品：日報まとめ</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
