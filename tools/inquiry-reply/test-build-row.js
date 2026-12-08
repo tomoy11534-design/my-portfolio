@@ -87,6 +87,13 @@ r = buildRow({ category: '予約・変更', urgency: '高', summary: '予約の�
   used_items: ['予約の変更'], unknown_points: [], needs_human: false }, inq[0], shop, now);
 assert.deepStrictEqual(r.reasons, [], '「確認して連絡します」なら問題なし');
 
+// 2回目に動かしたとき：AIが使った項目を「項目名：中身」の形で返した → 項目名だけを見る
+r = buildRow({ category: '料金・メニュー', urgency: '中', summary: '料金',
+  reply_draft: '田中様\nまつげパーマは6,600円です。',
+  used_items: ['まつげパーマ：6,600円（約60分）', '同時の施術：まつげとネイルの同時施術は、スタッフ2名がそろう土日のみ'], unknown_points: [], needs_human: false }, inq[1], shop, now);
+assert.deepStrictEqual(r.reasons, []);
+assert.strictEqual(r.values[col('使ったお店の情報')], 'まつげパーマ、同時の施術');
+
 // AIへの指示に、お店の情報と「書いていないことは書かない」が入っている
 assert.ok(buildPrompt(inq[0], shop, '', '').includes('空きを確認して、あらためてご連絡します'));
 const p = buildPrompt(inq[0], shop, 'サロン ひなた', 'サロン ひなた　受付');

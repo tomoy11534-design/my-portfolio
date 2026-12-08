@@ -266,7 +266,8 @@ function buildRow(data, inquiry, shop, now) {
 
   // 使ったお店の情報が、本当にシートにある項目か
   const items = shop.map(s => s.item);
-  const used = (d.used_items || []).filter(Boolean);
+  // AIが「まつげパーマ：6,600円…」のように中身ごと返すことがあるので、「：」の前の項目名だけを見る
+  const used = [...new Set((d.used_items || []).map(u => String(u).split(/[：:]/)[0].trim()).filter(Boolean))];
   const unknownItems = used.filter(u => items.indexOf(u) < 0);
   if (unknownItems.length) add('「お店の情報」にない項目を使った（' + unknownItems.join('・') + '）', '使ったお店の情報');
 
