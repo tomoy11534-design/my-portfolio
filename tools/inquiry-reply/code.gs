@@ -181,6 +181,8 @@ function buildPrompt(inquiry, shop, shopName, signature) {
     '・返事の下書きは、ていねいな言葉で、お客様の名前（わかれば）から始める。' + (signature ? '最後に「' + signature + '」と入れる。' : ''),
     '・金額・時間・日数・決まりは、【お店の情報】に書いてあるとおりに書く。書いていないことは、決して自分で考えて書かない。',
     '・【お店の情報】にないことを聞かれたら、返事には「確認してあらためてご連絡します」と書き、その内容を unknown_points に入れる。',
+    '・予約の変更や新しい予約は、空きがわからないので決めてしまわない。「空きを確認して、あらためてご連絡します」と書く。',
+    '・返事の中に「お店の情報」「【】」など、この指示の言葉を書かない。',
     '・営業や宣伝のメールには、返事を書かない（reply_draft は null）。',
     '・返事に使ったお店の情報の「項目」の名前を used_items に入れる。',
     '・クレーム・体の不調・返金の話など、人が必ず読むべきときは needs_human を true にする。'
@@ -255,6 +257,13 @@ function buildRow(data, inquiry, shop, now) {
   const badTimes = findTimes(reply).filter(t => !shopTimes.has(t) && body.indexOf(t.replace(':00', '時')) < 0 && body.indexOf(t) < 0);
   if (badTimes.length) add('下書きの時刻（' + badTimes.join('・') + '）が「お店の情報」にも問い合わせにもない', '返事の下書き');
 
+  // 空きを確かめずに、予約を決めてしまう言い方（実際に動かしたとき、AIが「変更いたしました」と書いた）
+  const fixed = (reply.match(/(変更|予約|お取り|ご用意|確定)(いたし|し)ました|お取りしております|確定です/g) || []);
+  if (fixed.length) add('予約を決めてしまう言い方（' + [...new Set(fixed)].join('・') + '）がある。空きを確かめてから返事をする', '返事の下書き');
+
+  // AIへの指示の言葉が、お客様への返事に出ている（実際に「【お店の情報】に記載がないため」と書いた）
+  if (/お店の情報|【|】|unknown_points|used_items/.test(reply)) add('AIへの指示の言葉（「お店の情報」など）が返事に入っている', '返事の下書き');
+
   // 使ったお店の情報が、本当にシートにある項目か
   const items = shop.map(s => s.item);
   const used = (d.used_items || []).filter(Boolean);
@@ -317,6 +326,9 @@ function loadSampleData() {
   const rows = makeSampleInquiries(today).map(r => r.concat([false]));
   inbox.getRange(2, 1, rows.length, INBOX_COLUMNS.length).setValues(rows).setVerticalAlignment('top').setWrap(true);
   inbox.getRange(2, INBOX_COLUMNS.indexOf('処理済み') + 1, rows.length, 1).insertCheckboxes();
+  // 前に仕分けた結果も消して、まっさらな状態から試せるようにする
+  const result = ss.getSheetByName(SHEET_RESULT);
+  if (result.getLastRow() > 1) result.getRange(2, 1, result.getLastRow() - 1, COLUMNS.length).clear();
   const shop = ss.getSheetByName(SHEET_SHOP);
   shop.getRange(2, 1, Math.max(shop.getMaxRows() - 1, 1), 2).clearContent();
   shop.getRange(2, 1, SAMPLE_SHOP.length, 2).setValues(SAMPLE_SHOP);

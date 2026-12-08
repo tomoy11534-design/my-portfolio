@@ -73,7 +73,22 @@ r = buildRow({ category: 'お店について', urgency: '低', summary: '駐車�
 assert.ok(r.reasons.some(x => x.includes('21:00')));
 assert.ok(r.reasons.some(x => x.includes('営業日')));
 
+// 実際に動かしたときに出た2つ：予約を決めてしまう／指示の言葉が返事に出る
+r = buildRow({ category: '予約・変更', urgency: '高', summary: '予約の変更',
+  reply_draft: '佐藤様\n今週土曜日の14時に変更いたしましたので、ご来店をお待ちしております。',
+  used_items: ['予約の変更'], unknown_points: [], needs_human: false }, inq[0], shop, now);
+assert.ok(r.reasons.some(x => x.includes('予約を決めてしまう') && x.includes('変更いたしました')));
+r = buildRow({ category: 'その他', urgency: '中', summary: '妊娠中',
+  reply_draft: '山本様\n【お店の情報】に記載がないため、確認してあらためてご連絡いたします。',
+  used_items: [], unknown_points: ['妊娠中の施術'], needs_human: true }, inq[6], shop, now);
+assert.ok(r.reasons.some(x => x.includes('AIへの指示の言葉')));
+r = buildRow({ category: '予約・変更', urgency: '高', summary: '予約の変更',
+  reply_draft: '佐藤様\n土曜日14時の空きを確認して、あらためてご連絡いたします。',
+  used_items: ['予約の変更'], unknown_points: [], needs_human: false }, inq[0], shop, now);
+assert.deepStrictEqual(r.reasons, [], '「確認して連絡します」なら問題なし');
+
 // AIへの指示に、お店の情報と「書いていないことは書かない」が入っている
+assert.ok(buildPrompt(inq[0], shop, '', '').includes('空きを確認して、あらためてご連絡します'));
 const p = buildPrompt(inq[0], shop, 'サロン ひなた', 'サロン ひなた　受付');
 assert.ok(p.includes('キャンセル：前日までは無料'));
 assert.ok(p.includes('書いていないことは、決して自分で考えて書かない'));
