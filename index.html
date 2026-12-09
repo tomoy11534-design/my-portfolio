@@ -17,7 +17,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261209c">
+  <link rel="stylesheet" href="style.css?v=20261210a">
   <!-- Googleアナリティクス（GA4） -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
   <script>
@@ -78,7 +78,14 @@
           <p class="section-lead lead-one-line">お話を聞いて、<wbr>今のやり方を<wbr>生かしながら<wbr>手間を減らす<wbr>アプリを<wbr>作っています。</p>
         </div>
 
-        <div class="work-group">
+        <!-- 作品の種類ごとに飛べるボタン -->
+        <nav class="work-jump" aria-label="作品の種類">
+          <a href="#works-client">依頼を受けて制作<span>6</span></a>
+          <a href="#works-automation">業務の自動化・AIの見本<span>9</span></a>
+          <a href="#works-personal">個人開発<span>5</span></a>
+        </nav>
+
+        <div class="work-group" id="works-client">
           <h3 class="work-group-title">依頼を受けて制作したもの</h3>
           <p class="work-group-lead">農家さん・ネイリストさんの依頼で作りました。「今も使われています」の5つは、今も実際に使われています。</p>
           <div class="work-grid">
@@ -237,29 +244,31 @@
           </div>
         </div>
 
-        <!-- お客様の声 -->
-        <figure class="voice-card">
-          <p class="voice-card-label">お客様の声</p>
-          <p class="voice-card-context">携帯の操作が苦手で、カルテのアプリがあっても使い始められなかった方に合わせて、操作と配色を決めて作りました。</p>
-          <blockquote>もう作ってくださったんですか！はやすぎてびっくり！！携帯音痴な私でも、アプリがわかりやすいです。めちゃくちゃ便利！こういうのが欲しかったんです！これからの施術や記録の保存に大活躍だと思います！</blockquote>
-          <figcaption>ネイリストさん<span class="voice-app">（<a href="works/nail-karte.html">ネイルカルテ</a>を使っています）</span></figcaption>
-        </figure>
-        <figure class="voice-card">
-          <p class="voice-card-label">お客様の声</p>
-          <blockquote>思いついたときに、すぐに記録できていい！</blockquote>
-          <figcaption>農家さん<span class="voice-app">（<a href="works/voice-fix.html">VoiceFix</a>を使っています）</span></figcaption>
-        </figure>
-        <figure class="voice-card">
-          <p class="voice-card-label">お客様の声</p>
-          <blockquote>在庫管理は、つつかれないと後回しにしすぎるから、ほんと助かる！</blockquote>
-          <figcaption>農家さん<span class="voice-app">（<a href="works/shizai-note.html">資材ノート</a>を使っています）</span></figcaption>
-        </figure>
-        <figure class="voice-card">
-          <p class="voice-card-label">お客様の声</p>
-          <p class="voice-card-context">資材ノートに「資材費のまとめ」を足したときにいただいた声です。</p>
-          <blockquote>めっちゃわかりやすい！ありがとう。こんなのが欲しかった！</blockquote>
-          <figcaption>農家さん<span class="voice-app">（<a href="works/shizai-note.html">資材ノート</a>を使っています）</span></figcaption>
-        </figure>
+        <!-- お客様の声（PCでは2列） -->
+        <div class="voice-grid">
+          <figure class="voice-card">
+            <p class="voice-card-label">お客様の声</p>
+            <p class="voice-card-context">携帯の操作が苦手で、カルテのアプリがあっても使い始められなかった方に合わせて、操作と配色を決めて作りました。</p>
+            <blockquote>もう作ってくださったんですか！はやすぎてびっくり！！携帯音痴な私でも、アプリがわかりやすいです。めちゃくちゃ便利！こういうのが欲しかったんです！これからの施術や記録の保存に大活躍だと思います！</blockquote>
+            <figcaption>ネイリストさん<span class="voice-app">（<a href="works/nail-karte.html">ネイルカルテ</a>を使っています）</span></figcaption>
+          </figure>
+          <figure class="voice-card">
+            <p class="voice-card-label">お客様の声</p>
+            <blockquote>思いついたときに、すぐに記録できていい！</blockquote>
+            <figcaption>農家さん<span class="voice-app">（<a href="works/voice-fix.html">VoiceFix</a>を使っています）</span></figcaption>
+          </figure>
+          <figure class="voice-card">
+            <p class="voice-card-label">お客様の声</p>
+            <blockquote>在庫管理は、つつかれないと後回しにしすぎるから、ほんと助かる！</blockquote>
+            <figcaption>農家さん<span class="voice-app">（<a href="works/shizai-note.html">資材ノート</a>を使っています）</span></figcaption>
+          </figure>
+          <figure class="voice-card">
+            <p class="voice-card-label">お客様の声</p>
+            <p class="voice-card-context">資材ノートに「資材費のまとめ」を足したときにいただいた声です。</p>
+            <blockquote>めっちゃわかりやすい！ありがとう。こんなのが欲しかった！</blockquote>
+            <figcaption>農家さん<span class="voice-app">（<a href="works/shizai-note.html">資材ノート</a>を使っています）</span></figcaption>
+          </figure>
+        </div>
 
         <!-- 触って試せるデモ -->
         <div class="demo-box">
@@ -286,62 +295,10 @@
           <p class="demo-note">※ 販売メモは本物のアプリです。試しに入れた記録は、開いた方のスマホ・パソコンの中だけに残り、だれにも送られません。</p>
         </div>
 
-        <!-- 依頼を受けて、いま制作中のもの（完成した作品と分けて見せる） -->
-        <div class="work-group">
-          <h3 class="work-group-title">いま制作中のもの</h3>
-          <p class="work-group-lead">農家さんの依頼で、いま作っているものです。</p>
-          <div class="work-grid">
-
-          <!-- 7. メロンの同梱カード・ステッカー -->
-          <article class="work-card work-card--melon">
-            <a href="works/farm-cards.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--melon work-card-cover--shot">
-                <img class="work-card-shot shot-paper" src="images/covers/farm-cards.webp" alt="メロンの同梱カード" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">印刷物のデザイン</span>
-                <span class="work-card-badge work-card-badge--wip">制作途中</span>
-                <h3>メロンの同梱カード・ステッカー</h3>
-                <p class="work-card-desc">
-                  メロンの箱に入れる同梱カード、店頭の生産者カード、贈り主カード、QRコードつきのステッカー。家庭のプリンターで印刷して、切る・折るだけで使える。
-                </p>
-                <ul class="tag-list">
-                  <li>HTML / CSS</li>
-                  <li>印刷用CSS</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 8. 農園のレシピ帖 -->
-          <article class="work-card work-card--yasai">
-            <a href="works/recipe-book.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--yasai work-card-cover--shot">
-                <img class="work-card-shot shot-phone" src="images/covers/recipe-book.webp" alt="農園のレシピ帖の画面" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">農園のWebサイト</span>
-                <span class="work-card-badge work-card-badge--wip">制作途中</span>
-                <h3>農園のレシピ帖</h3>
-                <p class="work-card-desc">
-                  育てている作物を、農家のレシピと一緒に紹介するサイト。今が旬の作物が分かる収穫カレンダーと、作物ごとに絞り込めるレシピ一覧。
-                </p>
-                <ul class="tag-list">
-                  <li>HTML / CSS</li>
-                  <li>JavaScript</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          </div>
-        </div>
-
-        <div class="work-group">
-          <h3 class="work-group-title">その他の制作物（個人開発・練習）</h3>
-          <p class="work-group-lead">AI・サーバー・データベースなど、いろいろな技術を試すために自分で企画して作ったものと、課題として作ったものです。</p>
+        <!-- 業務の自動化・AIの見本（架空のデータで作り、実際に動かしたもの） -->
+        <div class="work-group" id="works-automation">
+          <h3 class="work-group-title">業務の自動化・AIの見本</h3>
+          <p class="work-group-lead">お店や会社でよくある手間を、AIや、いつものツール（スプレッドシート・Excel・LINE・Googleカレンダー）で減らす見本です。架空のデータで作り、実際に動かして確かめています。</p>
           <div class="work-grid">
 
           <!-- LINE公式アカウント（課題作品）：LINE構築のご依頼を受けているので、いちばん上に置く -->
@@ -535,6 +492,68 @@
               </div>
             </a>
           </article>
+
+          </div>
+        </div>
+
+        <!-- 依頼を受けて、いま制作中のもの（完成した作品と分けて見せる） -->
+        <div class="work-group">
+          <h3 class="work-group-title">いま制作中のもの</h3>
+          <p class="work-group-lead">農家さんの依頼で、いま作っているものです。</p>
+          <div class="work-grid">
+
+          <!-- 7. メロンの同梱カード・ステッカー -->
+          <article class="work-card work-card--melon">
+            <a href="works/farm-cards.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--melon work-card-cover--shot">
+                <img class="work-card-shot shot-paper" src="images/covers/farm-cards.webp" alt="メロンの同梱カード" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">印刷物のデザイン</span>
+                <span class="work-card-badge work-card-badge--wip">制作途中</span>
+                <h3>メロンの同梱カード・ステッカー</h3>
+                <p class="work-card-desc">
+                  メロンの箱に入れる同梱カード、店頭の生産者カード、贈り主カード、QRコードつきのステッカー。家庭のプリンターで印刷して、切る・折るだけで使える。
+                </p>
+                <ul class="tag-list">
+                  <li>HTML / CSS</li>
+                  <li>印刷用CSS</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 8. 農園のレシピ帖 -->
+          <article class="work-card work-card--yasai">
+            <a href="works/recipe-book.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--yasai work-card-cover--shot">
+                <img class="work-card-shot shot-phone" src="images/covers/recipe-book.webp" alt="農園のレシピ帖の画面" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">農園のWebサイト</span>
+                <span class="work-card-badge work-card-badge--wip">制作途中</span>
+                <h3>農園のレシピ帖</h3>
+                <p class="work-card-desc">
+                  育てている作物を、農家のレシピと一緒に紹介するサイト。今が旬の作物が分かる収穫カレンダーと、作物ごとに絞り込めるレシピ一覧。
+                </p>
+                <ul class="tag-list">
+                  <li>HTML / CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          </div>
+        </div>
+
+        <!-- 個人開発（自分で企画して作ったアプリ）：小さめのカードで見せる -->
+        <div class="work-group" id="works-personal">
+          <h3 class="work-group-title">個人開発</h3>
+          <p class="work-group-lead">AI・サーバー・データベースなど、いろいろな技術を試すために、自分で企画して作ったアプリです。</p>
+          <div class="work-grid work-grid--compact">
 
           <!-- 9. ReciFridge -->
           <article class="work-card work-card--fridge">

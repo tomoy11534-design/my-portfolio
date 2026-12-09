@@ -2396,3 +2396,116 @@ h3 {
 .work-sidebar--studio .work-sidebar-label::before {
   background: #0b8f8f;
 }
+
+/* ==========================================================
+   作品の並び（依頼／自動化の見本／個人開発）
+   ========================================================== */
+/* 作品の種類へ飛ぶボタン */
+.work-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -8px 0 44px;
+}
+
+.work-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.work-jump a:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+/* ボタンの中の作品数 */
+.work-jump span {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-bg-soft);
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+}
+
+/* ボタンで飛んだとき、見出しが上のヘッダーに隠れないようにする */
+.work-group[id] {
+  scroll-margin-top: 96px;
+}
+
+/* お客様の声：PCでは2列に並べて、縦の長さをおさえる */
+.voice-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.voice-grid .voice-card {
+  margin: 0;
+}
+
+@media (min-width: 861px) {
+  .voice-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 広い画面では作品を3列にして、説明文は3行までにする（続きは作品ページで読む） */
+@media (min-width: 1000px) {
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .work-grid .work-card-body {
+    padding: 20px;
+  }
+
+  .work-grid .work-card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* 個人開発は小さめのカードにして、目立ちすぎないようにする */
+.work-grid--compact .work-card-cover,
+.work-grid--compact .work-card-cover--shot {
+  height: 140px;
+}
+
+.work-grid--compact .tag-list {
+  display: none;
+}
+
+.work-grid--compact .work-card-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.85rem;
+}
+
+/* スマホでは飛ぶボタンを少し小さくする */
+@media (max-width: 560px) {
+  .work-jump {
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+
+  .work-jump a {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+}
