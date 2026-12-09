@@ -1,0 +1,64 @@
+# 入金の消し込み（見本・架空の会社「ひかり設備サービス」）
+# 銀行の入金明細CSVと請求一覧Excelを照らし合わせ、入金日と「入金済み」を書きこむ。合わないものは「要確認」シートへ
+SET Folder TO $'''C:\Users\tomoy\OneDrive\Desktop\my-portfolio\tools\pad-nyukin\sample'''
+SET FeeMax TO 880
+File.ReadFromCSVFile.ReadCSV CSVFile: $'''%Folder%\bank-payments.csv''' Encoding: File.CSVEncoding.UTF8 TrimFields: True FirstLineContainsColumnNames: True ColumnsSeparator: File.CSVColumnsSeparator.Comma CSVTable=> Payments
+Excel.LaunchExcel.LaunchAndOpenUnderExistingProcess Path: $'''%Folder%\invoices.xlsx''' Visible: True ReadOnly: False Instance=> ExcelInstance
+Excel.SetActiveWorksheet.ActivateWorksheetByName Instance: ExcelInstance Name: $'''請求一覧'''
+Excel.ReadFromExcel.ReadAllCells Instance: ExcelInstance FirstLineIsHeader: True RangeValue=> Invoices
+SET Used TO $'''|'''
+SET DoneCount TO 0
+SET CheckCount TO 0
+SET CheckRow TO 2
+LOOP FOREACH Pay IN Payments
+    Text.ToNumber Text: Pay['金額'] Number=> Amount
+    SET Matched TO False
+    SET NameFound TO False
+    LOOP i FROM 0 TO Invoices.RowsCount - 1 STEP 1
+        IF Matched = False THEN
+            IF Invoices[i]['振込名義'] = Pay['振込名義'] THEN
+                SET NameFound TO True
+                IF Invoices[i]['状態'] <> $'''入金済み''' THEN
+                    IF NotContains(Used, $'''|%i%|''', False) THEN
+                        SET Diff TO Invoices[i]['請求額'] - Amount
+                        SET RowNo TO i + 2
+                        IF Diff = 0 THEN
+                            SET Status TO $'''入金済み'''
+                            SET Matched TO True
+                        END
+                        IF Diff > 0 THEN
+                            IF Diff <= FeeMax THEN
+                                SET Status TO $'''入金済み（手数料差引 %Diff%円）'''
+                                SET Matched TO True
+                            END
+                        END
+                        IF Matched = True THEN
+                            Excel.WriteToExcel.WriteCell Instance: ExcelInstance Value: Pay['日付'] Column: 6 Row: RowNo
+                            Excel.WriteToExcel.WriteCell Instance: ExcelInstance Value: Status Column: 7 Row: RowNo
+                            SET Used TO $'''%Used%%i%|'''
+                            SET DoneCount TO DoneCount + 1
+                        END
+                    END
+                END
+            END
+        END
+    END
+    IF Matched = False THEN
+        IF NameFound = True THEN
+            SET Reason TO $'''名義は登録あり・金額か請求が合わない'''
+        ELSE
+            SET Reason TO $'''登録のない振込名義'''
+        END
+        Excel.SetActiveWorksheet.ActivateWorksheetByName Instance: ExcelInstance Name: $'''要確認'''
+        Excel.WriteToExcel.WriteCell Instance: ExcelInstance Value: Pay['日付'] Column: 1 Row: CheckRow
+        Excel.WriteToExcel.WriteCell Instance: ExcelInstance Value: Pay['振込名義'] Column: 2 Row: CheckRow
+        Excel.WriteToExcel.WriteCell Instance: ExcelInstance Value: Amount Column: 3 Row: CheckRow
+        Excel.WriteToExcel.WriteCell Instance: ExcelInstance Value: Reason Column: 4 Row: CheckRow
+        SET CheckRow TO CheckRow + 1
+        SET CheckCount TO CheckCount + 1
+        Excel.SetActiveWorksheet.ActivateWorksheetByName Instance: ExcelInstance Name: $'''請求一覧'''
+    END
+END
+Excel.CloseExcel.CloseAndSaveAs Instance: ExcelInstance DocumentFormat: Excel.ExcelFormat.FromExtension DocumentPath: $'''%Folder%\invoices-result.xlsx'''
+Display.ShowMessageDialog.ShowMessage Title: $'''入金の消し込み''' Message: $'''消し込みました：%DoneCount%件
+要確認：%CheckCount%件（invoices-result.xlsx の「要確認」シート）''' Icon: Display.Icon.Information Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> ButtonPressed

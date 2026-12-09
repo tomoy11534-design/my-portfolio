@@ -2324,3 +2324,39 @@ h3 {
 .work-sidebar--repeat .work-sidebar-label::before {
   background: #06a84a;
 }
+
+/* ===== 入金の消し込み（Power Automate）の色：Power Automate の青 ===== */
+.work-card-cover--pad {
+  background-color: #0b5ed7;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #e2ecfb 0%, #6f9ef0 45%, #0b4fb3 100%);
+}
+
+/* カードの画像は横長なので、少し下げて真ん中に見せる */
+.work-card-cover--pad .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(10, 40, 100, 0.25);
+}
+
+.work-card--pad .work-card-tag {
+  background: rgba(11, 94, 215, 0.12);
+  color: #0b4fb3;
+}
+
+.work-card--pad .work-card-more {
+  color: #0b5ed7;
+}
+
+.work-hero--pad {
+  background: linear-gradient(135deg, #3f86f0, #0b4fb3);
+}
+
+.work-sidebar--pad::before {
+  background: linear-gradient(135deg, #3f86f0, #0b4fb3);
+}
+
+.work-sidebar--pad .work-sidebar-label::before {
+  background: #0b5ed7;
+}
