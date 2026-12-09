@@ -2360,3 +2360,39 @@ h3 {
 .work-sidebar--pad .work-sidebar-label::before {
   background: #0b5ed7;
 }
+
+/* ===== 撮影スタジオの空き確認（Googleカレンダー）の色：青みの緑 ===== */
+.work-card-cover--studio {
+  background-color: #0b8f8f;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #def3f2 0%, #5cc3bf 45%, #0a6e6e 100%);
+}
+
+/* カードの画像は横長なので、少し下げて真ん中に見せる */
+.work-card-cover--studio .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(10, 70, 70, 0.25);
+}
+
+.work-card--studio .work-card-tag {
+  background: rgba(11, 143, 143, 0.12);
+  color: #0a6e6e;
+}
+
+.work-card--studio .work-card-more {
+  color: #0b8f8f;
+}
+
+.work-hero--studio {
+  background: linear-gradient(135deg, #2fb3ad, #0a6e6e);
+}
+
+.work-sidebar--studio::before {
+  background: linear-gradient(135deg, #2fb3ad, #0a6e6e);
+}
+
+.work-sidebar--studio .work-sidebar-label::before {
+  background: #0b8f8f;
+}

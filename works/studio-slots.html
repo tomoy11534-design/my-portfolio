@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>撮影スタジオの空き確認（Googleカレンダー） | TOMORU</title>
+  <meta name="description" content="Googleカレンダーの撮影の予定と外注スタッフの入れる日を読み取り、プランに必要なスタッフ・支度部屋・スタジオがすべてそろう時間の候補と割り当ての案を出す仕組み。読めない書き方の予定は勝手に空きとせず「要確認」に出します。架空のフォトスタジオで作った見本です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261209c">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--studio">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>撮影スタジオの空き確認（Googleカレンダー）</h1>
+        <p class="work-hero-lead">
+          プランと日付を選ぶと、Googleカレンダーの撮影の予定と外注スタッフの入れる日を読み取り、スタッフ・支度部屋・スタジオがすべてそろう時間の候補と、だれがどの部屋を使うかの案を出します。決めて登録するのは人です。架空のフォトスタジオの予定で作り、実際のGoogleカレンダーで動かした見本です。
+        </p>
+        <ul class="tag-list">
+          <li>業務効率化</li>
+          <li>Googleカレンダー</li>
+          <li>Google Apps Script</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/studio-slots-1.webp" alt="スプレッドシートの空き確認の画面。4日分の候補の数と、12月19日の候補13件が、支度部屋・スタジオ・カメラ・ヘアメイクの割り当てつきで並んでいる" loading="lazy" decoding="async">
+                <figcaption>実際に動かした結果（4日分。12/20はカメラマンがいない、12/21は支度部屋が15時まで満室）</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/studio-slots-2.webp" alt="12月19日の支度部屋・スタジオ・スタッフの予定を時間の帯で並べた図。13時30分開始の候補が、支度部屋4・モダンスタジオ・カメラ山口・ヘアメイク加藤として緑の枠で示されている" loading="lazy" decoding="async">
+                <figcaption>候補が決まる理由（12/19の予定を時間の帯にした図）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              撮影スタジオでは、1件の撮影に、カメラマン・ヘアメイク・着付けのスタッフと、支度部屋・スタジオがそろう必要があります。プランごとに所要時間や必要な人が違うため、カレンダーの予定名と備考を見て人が判断していると、時間がかかり、見落としも起きます。こうした相談を見かけたことから、Googleカレンダーをそのまま使い、空き確認だけを自動にする形を作りました。スタジオ・お客様・スタッフはすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>そろう時間を探す</h3>
+                <p>プランの所要時間と「支度の何分後にスタジオか」から、支度部屋（4部屋）・スタジオ（モダン／クラシック）・必要なスタッフが全部空いている開始時刻を30分ごとに出し、割り当ての案を添える。何日分でもまとめて探せる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>スタジオ・部屋の決まりを守る</h3>
+                <p>和装のセルフは両方のスタジオ、洋装のセルフはモダンだけ。「スタジオ両方使」の予定は両方を埋める。支度部屋は使い終わってから30分空ける。土日祝に受けないプランは出さない。</p>
+              </div>
+              <div class="feature-card">
+                <h3>スタッフの予定を読む</h3>
+                <p>外注スタッフの「●／〇（まだ割り当てていない）」「済」「〜15:00」を読み、休みの人は外す。「済」の人も、ほかの撮影の担当と重ならない時間なら入れる。その日まだ担当がない人を先に出す。</p>
+              </div>
+              <div class="feature-card">
+                <h3>読めないものは人に回す</h3>
+                <p>書き方が読めない予定や、「済」なのに担当の予定が見つからない人は、勝手に空きと判断せず「人が確かめてください」の欄に出す。プランは表に行を足すだけで増やせる。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              カレンダーは読むだけにして、予定の書きかえや削除はしません。仕組みが止まっても、いつものカレンダーの運用で仕事を続けられます。候補を探す決まりの部分は、カレンダーを使わずに動かせる形に分けて、テストで確かめています（スタジオの重なり、部屋を空ける時間、休み、時間の限られたスタッフ、読めない書き方など）。
+            </p>
+            <p>
+              実際のGoogleカレンダーで動かしたとき、カレンダーから届く予定の並び順で、選ばれるスタッフが変わることに気づきました。そこで「その日まだ担当がない人を先に出す」決まりを足し、並び順に左右されず、仕事が一人にかたよらないようにしました。調べた結果は記録としてたまるので、あとから月ごとの撮影枠の集計にも使えます。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--studio">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Google Apps Script</li>
+            <li>Googleカレンダー</li>
+            <li>Googleスプレッドシート</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">空き確認の決まりの設計・見本の予定づくり・プログラム・テスト・実際のカレンダーでの確認まで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="pad-nyukin.html">← 前の作品：入金の消し込み</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
