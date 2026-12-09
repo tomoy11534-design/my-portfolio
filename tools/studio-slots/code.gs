@@ -277,7 +277,7 @@ function runSearch() {
   }
 
   // 結果を書く（5行目から）
-  sh.getRange(5, 1, Math.max(sh.getLastRow() - 4, 1), 7).clearContent().setBackground(null);
+  sh.getRange(4, 1, Math.max(sh.getLastRow() - 3, 1), 7).clear();
   let y = 5;
   sh.getRange(y, 1, 1, 3).setValues([['日付', '候補', '最初の候補／ない理由']]).setFontWeight('bold').setBackground('#e4ecf9');
   sh.getRange(y + 1, 1, summary.length, 3).setValues(summary);
