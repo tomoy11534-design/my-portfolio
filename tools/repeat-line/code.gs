@@ -392,7 +392,8 @@ function buildPrompt(c, shop, shopName, signature) {
     '【決まり】',
     '・「' + c.name.split(/\s/)[0] + '様」から始める。LINEなので、短く（150字くらいまで）、やわらかく、押しつけない。',
     '・前回のメニューにふれて、そろそろ次の時期かもしれない、というくらいの声かけにする。「来てください」と強くは言わない。',
-    '・割引や特典は、【お店の情報】に書いてあるもので、このお客様が当てはまるときだけ書く。当てはまらないなら書かない。',
+    '・前回から何日・何週間たったかは、数字で書かない（数えまちがえやすく、細かく数えられている感じもする）。「少し間があきましたが」くらいにする。',
+    '・割引や特典は、【お店の情報】に書いてあるもので、このお客様が当てはまるときだけ、ひとこと添える。当てはまらないなら書かない。',
     '・金額を書くなら【お店の情報】のとおりに。自分で考えた金額・割引・キャンペーンは決して書かない。',
     '・予約は決めない。「ご希望の日時をLINEで送っていただければ、空きを確かめてご連絡します」のように書く。',
     '・「〇日来ていない」のように、間があいたことを責めるような書き方はしない。',
@@ -406,6 +407,20 @@ function buildPrompt(c, shop, shopName, signature) {
 function findAmounts(text) {
   return (String(text || '').match(/[\d,０-９，]+\s*円/g) || [])
     .map(s => Number(s.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)).replace(/[^\d]/g, '')));
+}
+// 「1週間ほど経ちました」「27日が経ちました」「2か月ぶり」などから、経った日数を読む
+function findElapsed(text) {
+  const kan = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10 };
+  const unit = { '日': 1, '週間': 7, '週': 7, 'か月': 30, 'ヶ月': 30, 'カ月': 30, 'ヵ月': 30 };
+  const re = /([0-9０-９]+|[一二三四五六七八九十]+)\s*(日|週間|週|か月|ヶ月|カ月|ヵ月)(ほど|くらい|ぐらい|近く|以上)?\s*(が|も)?\s*(経|た|過ぎ|ぶり|空|あ)/g;
+  const out = [];
+  let m;
+  while ((m = re.exec(String(text || ''))) !== null) {
+    const n = /^[一二三四五六七八九十]+$/.test(m[1]) ? (kan[m[1]] || 0)
+      : Number(m[1].replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)));
+    out.push(n * unit[m[2]]);
+  }
+  return out;
 }
 function checkDraft(message, c, shop) {
   const text = String(message || '').trim();
@@ -428,6 +443,12 @@ function checkDraft(message, c, shop) {
   if (/\d+\s*日(も|以上)?(来|ご来店|お見え|お越し)/.test(text) || /(しばらく|久しく)(お見え|ご来店|いらっしゃって)?.{0,6}(ない|ません)/.test(text)) {
     reasons.push('間があいたことを言う書き方がある（責めているように読めないか）');
   }
+  // 経った日数：AIは日数を数えまちがえることがある（実際に、38日を「約1週間」と書いた）
+  findElapsed(text).forEach(days => {
+    if (Math.abs(days - c.since) > Math.max(7, c.since * 0.25)) {
+      reasons.push('「' + days + '日ほど」と読める書き方があるが、実際は前回から' + c.since + '日（AIの数えまちがい）');
+    }
+  });
   const family = c.name.split(/\s/)[0];
   if (family && text.indexOf(family) < 0) reasons.push('お名前（' + family + '様）が入っていない');
   if (text.length > 250) reasons.push('LINEにしては長い（' + text.length + '字）');
@@ -511,4 +532,4 @@ function loadSampleData() {
 }
 
 // Node.js でのテスト用（GASでは使われない）
-if (typeof module !== 'undefined') module.exports = { parseLineEvents, daysBetween, addDays, buildLedger, ledgerRow, buildPrompt, checkDraft, cannotSend, makeSampleData, SAMPLE_SHOP, RULES, LEDGER_COLUMNS };
+if (typeof module !== 'undefined') module.exports = { findElapsed, parseLineEvents, daysBetween, addDays, buildLedger, ledgerRow, buildPrompt, checkDraft, cannotSend, makeSampleData, SAMPLE_SHOP, RULES, LEDGER_COLUMNS };

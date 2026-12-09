@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const m = { exports: {} };
 new Function('module', fs.readFileSync(path.join(__dirname, 'code.gs'), 'utf8'))(m);
-const { parseLineEvents, daysBetween, addDays, buildLedger, buildPrompt, checkDraft, cannotSend, makeSampleData, SAMPLE_SHOP, RULES } = m.exports;
+const { findElapsed, parseLineEvents, daysBetween, addDays, buildLedger, buildPrompt, checkDraft, cannotSend, makeSampleData, SAMPLE_SHOP, RULES } = m.exports;
 
 const shop = SAMPLE_SHOP.map(r => ({ item: r[0], text: r[1] }));
 
@@ -87,6 +87,15 @@ for (const today of ['2026-12-09', '2027-03-01', '2026-07-15']) {
   // 間があいたことを責めるように読める
   assert.ok(checkDraft('田中様\n38日もご来店がありませんが、いかがですか。', tanaka, shop).some(r => r.includes('間があいた')));
   assert.ok(checkDraft('田中様\nしばらくお見えになっていませんね。', tanaka, shop).some(r => r.includes('間があいた')));
+  // 経った日数の数えまちがい（1回目に動かしたとき、AIが38日を「約1週間ほど経ちました」と書いた）
+  assert.deepStrictEqual(findElapsed('前回のジェルネイルから約1週間ほど経ちましたが'), [7]);
+  assert.deepStrictEqual(findElapsed('つけてから27日が経ちましたね'), [27]);
+  assert.deepStrictEqual(findElapsed('二か月ぶりですね'), [60]);
+  assert.deepStrictEqual(findElapsed('3〜4週間くらいがおすすめの間隔です'), [], 'おすすめの間隔は、経った日数ではない');
+  assert.ok(checkDraft('田中様\n前回のジェルネイルから約1週間ほど経ちましたが、いかがでしょうか。', tanaka, shop).some(r => r.includes('実際は前回から38日')));
+  assert.ok(!checkDraft('伊藤様\nつけてから27日が経ちましたね。', ito, shop).some(r => r.includes('数えまちがい')), '正しい日数なら知らせない');
+  assert.ok(checkDraft('田中様\n1か月ほど経ちましたが', tanaka, shop).every(r => !r.includes('数えまちがい')), '38日を「1か月ほど」は許す');
+
   // 指示の言葉・名前・長さ・空
   assert.ok(checkDraft('田中様\n【お店の情報】によると…', tanaka, shop).some(r => r.includes('指示の言葉')));
   assert.ok(checkDraft('こんにちは。また来てね。', tanaka, shop).some(r => r.includes('お名前')));
