@@ -2288,3 +2288,39 @@ h3 {
 .work-sidebar--inquiry .work-sidebar-label::before {
   background: #d9577f;
 }
+
+/* ===== リピートAI（LINEの顧客台帳とお声がけ）の色：LINEの緑 ===== */
+.work-card-cover--repeat {
+  background-color: #06a84a;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #dff7e8 0%, #5fd68f 45%, #04803a 100%);
+}
+
+/* カードの画像は横長なので、少し下げて真ん中に見せる */
+.work-card-cover--repeat .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(4, 80, 40, 0.25);
+}
+
+.work-card--repeat .work-card-tag {
+  background: rgba(6, 168, 74, 0.12);
+  color: #04803a;
+}
+
+.work-card--repeat .work-card-more {
+  color: #05913f;
+}
+
+.work-hero--repeat {
+  background: linear-gradient(135deg, #3cc979, #04803a);
+}
+
+.work-sidebar--repeat::before {
+  background: linear-gradient(135deg, #3cc979, #04803a);
+}
+
+.work-sidebar--repeat .work-sidebar-label::before {
+  background: #06a84a;
+}
