@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>入金の消し込み（Power Automate） | TOMORU</title>
+  <meta name="description" content="銀行の入金明細（CSV）と請求一覧（Excel）を照らし合わせ、入金日と「入金済み」を書きこむ、Power Automate for desktop のフロー。振込手数料を引かれた入金は自動で判定し、名義ちがい・金額ちがい・二重払いは「要確認」に分けます。架空の会社のデータで作った見本です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261209b">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--pad">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>入金の消し込み（Power Automate）</h1>
+        <p class="work-hero-lead">
+          銀行の入金明細（CSV）と請求一覧（Excel）を照らし合わせて、入金日と「入金済み」を書きこむフローです。振込手数料を引かれた入金は自動で見分け、名義や金額が合わない入金は消し込まずに「要確認」へ分けます。架空の会社のデータで作り、実際に動かした見本です。
+        </p>
+        <ul class="tag-list">
+          <li>業務自動化</li>
+          <li>Power Automate for desktop</li>
+          <li>Excel</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/pad-nyukin-2.webp" alt="左に銀行の入金明細7件、右に動かしたあとの請求一覧。ぴったりの4件が緑、手数料を引かれた1件が黄色。下の要確認シートに、合わなかった3件と理由が出ている" loading="lazy" decoding="async">
+                <figcaption>動かす前と後（緑＝消し込み済み、黄＝手数料を引かれた入金、下＝要確認）</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/pad-nyukin-1.webp" alt="Power Automate for desktop の編集画面。Excelに書きこむ手順が並び、「消し込みました：4件　要確認：3件」のメッセージが出ている" loading="lazy" decoding="async">
+                <figcaption>実際に動かしたフロー（最後に件数を知らせる）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              入金の消し込みは、毎月かならずある経理の作業です。通帳やネットバンキングの明細を見ながら、請求一覧に1件ずつ印をつけていくので、件数が多いと時間がかかり、見落としも起きます。Power Automate for desktop（Windowsに無料で入っている自動化の道具）を使い、この作業を自動にする形を作りました。会社・取引先・金額はすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>名義と金額で照らし合わせる</h3>
+                <p>請求一覧に登録した「振込名義（銀行に出る名前）」と金額で、入金と請求をつき合わせ、入金日と「入金済み」を書きこむ。同じ取引先から2件入っても、それぞれ正しい請求に入る。</p>
+              </div>
+              <div class="feature-card">
+                <h3>振込手数料を見分ける</h3>
+                <p>請求額より880円以内で少ない入金は、手数料を引かれたものとして消し込み、「手数料差引 440円」のように差額も残す。上限の金額は最初の1行で変えられる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>合わないものは人に回す</h3>
+                <p>登録のない名義（個人名での振り込みなど）、金額が足りない入金、入金済みの請求へのもう一度の入金は、自動で消し込まずに「要確認」シートへ理由つきで書き出す。</p>
+              </div>
+              <div class="feature-card">
+                <h3>元のファイルは書きかえない</h3>
+                <p>結果は別の名前のファイルに保存するので、何度でもやり直せる。最後に、消し込んだ件数と要確認の件数をメッセージで知らせる。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              はじめて使う道具だったので、先に「どの入金がどうなるべきか」の答えを決めてから作りました。見本のデータには、手数料を引かれた入金、個人名での振り込み、金額が足りない入金、二重払いを、わざと入れています。同じ決まりを別のプログラムでも書いて答えを出しておき、フローを動かした結果と1行ずつくらべて、すべて一致することを確かめました。フローは文字で書いて貼りつける形で作ったので、同じものを別のパソコンにもすぐ作れます。
+            </p>
+            <p>
+              本物の銀行の明細は、Shift-JIS（シフトジス）という文字の形式が多いのですが、今回使った読み取りの手順ではUTF-8しか選べませんでした。本番では、読みこむ前に文字の形式をそろえる手順を1つ足します。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--pad">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Power Automate for desktop</li>
+            <li>Excel</li>
+            <li>CSV</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">消し込みの決まり・見本データづくり・フローの作成・答え合わせまで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="repeat-line.html">← 前の作品：リピートAI</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
