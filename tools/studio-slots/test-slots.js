@@ -56,8 +56,12 @@ assert.deepStrictEqual(parseMainAllDay('伊藤早出'), { type: '早出', name: 
   // 10:00 は支度部屋1・3が使われているので2。スタジオはモダン（クラシックは12時から埋まる）
   assert.strictEqual(at('10:00').room, 2);
   assert.strictEqual(at('10:00').studio, 'モダン 11:30-12:30');
-  // 田中・鈴木は11〜16時の撮影の担当なので外れる。渡辺は「済」だが、夜の担当（15:30〜）までなら入れる
-  assert.deepStrictEqual(at('10:00').team, { 'カメラ': ['伊藤'], 'ヘアメイク': ['渡辺'] });
+  // 田中・鈴木は11〜16時の撮影の担当なので外れる。カメラは、その日まだ担当がない山口を先に出す
+  // 渡辺は「済」だが、夜の担当（15:30〜）までなら入れる
+  assert.deepStrictEqual(at('10:00').team, { 'カメラ': ['山口'], 'ヘアメイク': ['渡辺'] });
+  // カレンダーの並び順が変わっても、同じ人が出る
+  const shuffled = sampleDay(0); shuffled.staff.reverse();
+  assert.deepStrictEqual(findSlots(plan('スタジオ撮影（洋装）'), shuffled).slots[0].team, at('10:00').team);
   // 11:30 はモダンが13時から埋まるので、空いたクラシックを使う
   assert.strictEqual(at('11:30').studio, 'クラシック 13:00-14:00');
   // 13:30〜16:30：伊藤・渡辺は夜の撮影と重なる。小林は15時までなので外れ、山口になる。部屋は1〜3が埋まり4

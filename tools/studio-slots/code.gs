@@ -161,6 +161,8 @@ function findSlots(plan, day, settings) {
           return overlaps(t, end, b.start, b.end) && b.staff.some(function (p) { return p.name === e.name; });
         });
       }).map(function (e) { return e.name; });
+      // その日にまだ担当がない人を先に出す（カレンダーの並び順に左右されないように・仕事をかたよらせないように）
+      ok.sort(function (x, y) { return (assigned[x] ? 1 : 0) - (assigned[y] ? 1 : 0); });
       if (ok.length < need) short = role;
       else team[role] = ok.slice(0, need);
     });
@@ -287,6 +289,8 @@ function runSearch() {
   if (notes.length) sh.getRange(y + 1, 1, notes.length, 1).setValues(notes.map(function (n) { return [n]; }));
   else sh.getRange(y + 1, 1).setValue('なし');
 
+  sh.setColumnWidth(4, 170);
+
   // あとで集計に使えるよう、検索の記録をためる
   ss.getSheetByName(SHEET_LOG).appendRow([new Date(), planName, startDate, days, result.length]);
 }
@@ -361,7 +365,7 @@ function setupSample() {
   sh.getRange('B2').setValue(new Date(2026, 11, 19)).setNumberFormat('yyyy/mm/dd');
   sh.getRange('B3').setValue(1);
   sh.getRange('C1').setValue('← プランと日付を選んで、メニューの「空き確認」→「候補を出す」');
-  sh.setColumnWidth(1, 110); sh.setColumnWidth(2, 260); sh.setColumnWidths(3, 5, 130);
+  sh.setColumnWidth(1, 110); sh.setColumnWidth(2, 260); sh.setColumnWidths(3, 5, 130); sh.setColumnWidth(4, 170);
   ss.setActiveSheet(sh);
   SpreadsheetApp.getUi().alert('見本のカレンダー2つ（' + SAMPLE_MAIN + '／' + SAMPLE_STAFF + '）に、12/19・12/21・12/22 の架空の予定を入れました。');
 }
