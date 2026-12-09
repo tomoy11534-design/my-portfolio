@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リピートAI（LINEの顧客台帳とお声がけ） | TOMORU</title>
+  <meta name="description" content="来店記録とLINEのやりとりから顧客台帳を作り、2回目に来ていない人・いつもの間隔を過ぎた人・離れかけの人を見つける仕組み。声をかける人にだけ、AI（Gemini）がLINEの文を下書きし、人が確かめてから送ります。架空のサロンのお客様12人で作った見本です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261209a">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--repeat">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>リピートAI（LINEの顧客台帳とお声がけ）</h1>
+        <p class="work-hero-lead">
+          来店記録とLINEのやりとりから、お客様ごとの台帳を作ります。「2回目にまだ来ていない人」「いつもの間隔を過ぎた人」「離れかけている人」を見つけ、その人にだけAI（Gemini）がLINEの文を下書きします。送るのは、人が確かめてから。架空のサロンのお客様12人で作った見本です。
+        </p>
+        <ul class="tag-list">
+          <li>AI活用</li>
+          <li>LINE Messaging API</li>
+          <li>Google Apps Script</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/repeat-line-1.webp" alt="顧客台帳。12人のうち、離れかけ・そろそろ時期・2回目のお声がけの4人が緑で、声をかける印がついている" loading="lazy" decoding="async">
+                <figcaption>実際に動かした顧客台帳（緑の4人に声をかける。理由も1行で出る）</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/repeat-line-2.webp" alt="AIが書いた4人分のLINEの下書き。2回目のお客様にだけ500円引きの案内が入っている" loading="lazy" decoding="async">
+                <figcaption>AIが書いたLINEの下書き（4人分）</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/repeat-line-3.webp" alt="1回目にAIが38日を約1週間と書いたまちがいと、直したあとの下書き" loading="lazy" decoding="async">
+                <figcaption>1回目に見つけたAIのまちがいと、直したあと</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              小さなお店では「一度来てくれたお客様に、2回目・3回目も来てもらう」ことが売上を大きく左右します。でも、だれが、いつから来ていないかを、施術の合間に台帳で追うのは大変です。そこで、LINE公式アカウントとスプレッドシートをつなぐ形を考え、サロンを例に、実際に動く形まで作りました。お店・お客様・やりとりはすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>顧客台帳を自動で作る</h3>
+                <p>来店記録から、お客様ごとに来店回数・前回から何日・ふだんの間隔・いつものメニュー・合計金額をまとめる。先の予約は来店回数に入れず「次の予約」として扱う。</p>
+              </div>
+              <div class="feature-card">
+                <h3>声をかける人を決める</h3>
+                <p>1回だけ来て21日たった人は「2回目のお声がけ」、ふだんの間隔を過ぎた人は「そろそろ時期」、1.5倍を過ぎたら「離れかけ」。ここはAIを使わず、プログラムで決める。</p>
+              </div>
+              <div class="feature-card">
+                <h3>しつこくしない</h3>
+                <p>次の予約がある人、LINEでやりとり中の人、30日以内に声をかけた人、半年以上来ていない人には声をかけない。理由は台帳に1行で出る。</p>
+              </div>
+              <div class="feature-card">
+                <h3>AIの下書きを確かめる</h3>
+                <p>お店の情報にない金額、決まりにない割引（2回目の特典を常連さんに書くなど）、予約を決めてしまう言い方、日数のまちがいを黄色で知らせる。送るのは「確認済み」にしたものだけ。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>LINEとのつなぎ方</h2>
+            <p>
+              LINE公式アカウントのWebhook（ウェブフック）で届いたメッセージ・友だち追加・ブロックを、スプレッドシートに書きこむ部分と、確認済みの下書きをLINEで送る部分も作っています（読み取りの部分は、LINEの説明書にある形のデータでテスト済み）。この見本は架空のお客様なので、本物のLINEにはつないでいません。見本のIDには送らないよう、送る前にも確かめます。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              実際に動かして、AIのくせを直しました。1回目、AIは前回から38日たったお客様に「約1週間ほど経ちましたが」と書き、別のお客様には「27日が経ちましたね」と日数を細かく書きました。そこで、下書きから「〇週間」「〇日」を読み取って実際の日数とくらべるチェックを足し、AIへの指示も「日数は数字で書かず、少し間があきましたが、くらいにする」に直しました。2回目は4人とも問題なく、2回目のお客様にだけ、お店の決まりどおりの「500円引き」が入りました。だれに声をかけるかはプログラムで決め、文章だけをAIに任せる作りです。判定とチェックの部分はテストで確かめています。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--repeat">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Google Apps Script</li>
+            <li>Googleスプレッドシート</li>
+            <li>LINE Messaging API</li>
+            <li>Gemini API</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">仕組みの設計・声をかける決まり・見本データづくり・AIへの指示・チェックのルール・テストまで一人で担当</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="inquiry-reply.html">← 前の作品：問い合わせAI</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
