@@ -698,3 +698,11 @@ textarea.input { min-height: 76px; resize: vertical; line-height: 1.7; }
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   .card:active, .dock .btn:active { transform: none; }
 }
+
+/* ===== データの引き継ぎ画面 ===== */
+.backup { padding: 0 20px 120px; }
+.backup .section-label { margin-top: 28px; }
+.backup-text { font-size: 14px; line-height: 1.8; margin: 8px 0 12px; }
+.backup-note { font-size: 13px; line-height: 1.7; color: #6f6f72; min-height: 1em; margin: 10px 0 0; }
+.backup-file { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.backup-tip { margin-top: 32px; color: #6f6f72; font-size: 13px; }

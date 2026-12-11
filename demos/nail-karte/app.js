@@ -383,8 +383,10 @@ async function removeSamples() {
 // #c-<id>     … お客さんの記録
 // #new-<id>   … 記録する
 // #edit-<id>  … 記録を直す
+// #backup     … 機種変更のためのデータの引き継ぎ
 function route() {
   const h = location.hash.replace(/^#/, '');
+  if (h === 'backup') return { view: 'backup' };
   if (h.startsWith('c-')) return { view: 'customer', id: h.slice(2) };
   if (h.startsWith('new-')) return { view: 'new', id: h.slice(4) };
   if (h.startsWith('edit-')) return { view: 'edit', id: h.slice(5) };
@@ -407,6 +409,7 @@ function render() {
   if (r.view === 'customer' && customerById(r.id)) renderCustomer(app, customerById(r.id));
   else if (r.view === 'new' && customerById(r.id)) renderNew(app, customerById(r.id));
   else if (r.view === 'edit' && editTarget(r.id)) renderNew(app, customerById(editTarget(r.id).customerId), editTarget(r.id));
+  else if (r.view === 'backup') renderBackup(app);
   else renderHome(app);
 }
 
@@ -440,7 +443,7 @@ function renderHome(app) {
     <div id="recent-wrap"></div>
     <h2 class="section-label">${STAR_SMALL}guests<span>お客さま</span></h2>
     <div id="list" class="list"></div>
-    <p class="footnote">${STAR_SMALL}記録はこの携帯の中だけに保存されます<br><a class="guide-link" href="guide.html">使い方を見る</a></p>
+    <p class="footnote">${STAR_SMALL}記録はこの携帯の中だけに保存されます<br><a class="guide-link" href="guide.html">使い方を見る</a><br><a class="guide-link" href="#backup">機種変更のときのデータの引き継ぎ</a></p>
     <div class="dock"><div class="dock-inner">
       <button id="add-customer" class="btn btn-primary" type="button"><span class="btn-plus" aria-hidden="true">+</span>お客さんを追加</button>
     </div></div>
@@ -765,6 +768,131 @@ function armDelete(el, armedText, onConfirm) {
       el.classList.remove('armed');
       el.textContent = original;
     }, 3000);
+  });
+}
+
+// ===== データの引き継ぎ（機種変更） =====
+// 写真（Blob）は文字にして1つのファイルにまとめる。読みこむときにBlobへ戻す
+const BACKUP_KIND = 'nail-karte-backup';
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = () => reject(fr.error);
+    fr.readAsDataURL(blob);
+  });
+}
+async function dataUrlToBlob(url) {
+  return await (await fetch(url)).blob();
+}
+
+// サンプル以外のお客さんと記録を、1つのファイルにする
+async function makeBackupFile() {
+  const customers = state.customers.filter((c) => !c.sample);
+  const ids = new Set(customers.map((c) => c.id));
+  const records = [];
+  for (const r of state.records.filter((x) => !x.sample && ids.has(x.customerId))) {
+    const copy = { ...r };
+    copy.photos = await Promise.all((r.photos || []).map(blobToDataUrl));
+    copy.karte = await Promise.all((r.karte || []).map(blobToDataUrl));
+    records.push(copy);
+  }
+  const body = JSON.stringify({ kind: BACKUP_KIND, version: 1, exportedAt: new Date().toISOString(), customers, records });
+  const name = `nail-karte-${todayStr()}.json`;
+  return { file: new File([body], name, { type: 'application/json' }), customers: customers.length, records: records.length };
+}
+
+// ファイルを読みこんで、今のデータに足す（同じお客さん・記録は上書き。今あるほかの記録は消さない）
+async function restoreBackup(file) {
+  const data = JSON.parse(await file.text());
+  if (data.kind !== BACKUP_KIND) throw new Error('ネイルカルテのファイルではありません');
+  for (const c of data.customers || []) {
+    const i = state.customers.findIndex((x) => x.id === c.id);
+    if (i >= 0) state.customers[i] = c; else state.customers.push(c);
+    await dbPut('customers', c);
+  }
+  let count = 0;
+  for (const r of data.records || []) {
+    const rec = { ...r };
+    rec.photos = await Promise.all((r.photos || []).map(dataUrlToBlob));
+    rec.karte = await Promise.all((r.karte || []).map(dataUrlToBlob));
+    if (!rec.karte.length) delete rec.karte;
+    const i = state.records.findIndex((x) => x.id === rec.id);
+    if (i >= 0) state.records[i] = rec; else state.records.push(rec);
+    await dbPut('records', rec);
+    count++;
+  }
+  return { customers: (data.customers || []).length, records: count };
+}
+
+function renderBackup(app) {
+  const customers = state.customers.filter((c) => !c.sample).length;
+  const records = state.records.filter((r) => !r.sample).length;
+  app.innerHTML = `
+    <header class="top">
+      <div class="back-bar"><button id="back" class="back-btn" type="button">‹ 一覧へ</button></div>
+      <h1 class="page-title">データの引き継ぎ</h1>
+    </header>
+    <div class="backup">
+      <p class="backup-text">機種変更のときは、<b>前の携帯で「書き出す」</b>→ できたファイルを新しい携帯に送る（LINEの自分あて・AirDrop・メールなど）→ <b>新しい携帯で「読みこむ」</b>の順に進めます。写真・色番・メモ・カルテがそのまま移ります。</p>
+
+      <h2 class="section-label">1. 前の携帯で</h2>
+      <p class="backup-text">今の記録：お客さま ${customers}人・記録 ${records}件（お試し用のサンプルは入れません）</p>
+      <button id="export" class="btn btn-primary" type="button">書き出す</button>
+      <p id="export-note" class="backup-note"></p>
+
+      <h2 class="section-label">2. 新しい携帯で</h2>
+      <p class="backup-text">書き出したファイル（nail-karte-日付.json）を選んでください。今この携帯に入っている記録は消えません。同じ記録は上書きされます。</p>
+      <label class="btn btn-ghost backup-file">ファイルを選んで読みこむ<input id="import" type="file" accept=".json,application/json" hidden></label>
+      <p id="import-note" class="backup-note"></p>
+
+      <p class="backup-text backup-tip">月に1回くらい書き出しておくと、携帯をなくしたり壊れたりしたときの備えにもなります。</p>
+    </div>
+  `;
+  $('#back').addEventListener('click', () => go(''));
+  if (!state.canSave) $('#import-note').textContent = 'この画面では保存できないため、読みこめません。';
+
+  $('#export').addEventListener('click', async () => {
+    const note = $('#export-note');
+    note.textContent = 'ファイルを作っています…';
+    try {
+      const { file, customers: c, records: r } = await makeBackupFile();
+      const size = file.size >= 1048576 ? (file.size / 1048576).toFixed(1) + 'MB' : Math.ceil(file.size / 1024) + 'KB';
+      // 携帯では共有メニューを開く（LINE・AirDrop・ファイルに保存などを選べる）。できなければダウンロードする
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'ネイルカルテのデータ' });
+        } catch (e) {
+          if (e.name === 'AbortError') { note.textContent = '共有をやめました。もう一度「書き出す」を押せば作り直します。'; return; }
+          throw e;
+        }
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(file);
+        a.download = file.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      }
+      note.textContent = `お客さま${c}人・記録${r}件を書き出しました（${file.name}、${size}）。`;
+    } catch (e) {
+      note.textContent = '書き出せませんでした：' + (e.message || e);
+    }
+  });
+
+  $('#import').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file || !state.canSave) return;
+    const note = $('#import-note');
+    note.textContent = '読みこんでいます…（写真が多いと少しかかります）';
+    try {
+      const { customers: c, records: r } = await restoreBackup(file);
+      note.textContent = `お客さま${c}人・記録${r}件を読みこみました。`;
+      toast('読みこみました');
+    } catch (err) {
+      note.textContent = '読みこめませんでした：' + (err.message || err);
+    }
+    e.target.value = '';
   });
 }
 
