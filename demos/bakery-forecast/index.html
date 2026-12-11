@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パンの販売数予測（見本）</title>
+<style>
+  /* 全体の色と文字 */
+  :root { --main:#b5651d; --bg:#fdf8f2; --line:#e8dccd; --text:#3a2e25; --sub:#7a6a5c; --good:#2e7d32; --warn:#c62828; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  header { background:var(--main); color:#fff; padding:20px 16px; }
+  header h1 { margin:0; font-size:1.4rem; }
+  header p { margin:4px 0 0; font-size:.85rem; opacity:.9; }
+  main { max-width:960px; margin:0 auto; padding:16px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  h2 { font-size:1.1rem; margin:0 0 8px; border-left:5px solid var(--main); padding-left:8px; }
+  .note { font-size:.8rem; color:var(--sub); }
+  .row { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; }
+  label { font-size:.85rem; display:flex; flex-direction:column; gap:4px; }
+  select, input[type=date] { font-size:1rem; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  button { font-size:.95rem; padding:8px 14px; border:none; border-radius:8px; background:var(--main); color:#fff; cursor:pointer; }
+  button.sub { background:#fff; color:var(--main); border:1px solid var(--main); }
+  .table-wrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:.9rem; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:right; white-space:nowrap; }
+  th { background:#f6eee4; font-weight:600; }
+  td:first-child, th:first-child { text-align:left; }
+  #backtest td:nth-child(2), #backtest th:nth-child(2), #backtest td:nth-child(3), #backtest th:nth-child(3) { text-align:left; }
+  td.reason { text-align:left; white-space:normal; color:var(--sub); font-size:.8rem; min-width:220px; }
+  .big { font-size:1.3rem; font-weight:700; color:var(--main); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:10px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:10px; text-align:center; }
+  .card .label { font-size:.8rem; color:var(--sub); }
+  .card .value { font-size:1.4rem; font-weight:700; }
+  .good { color:var(--good); } .warn { color:var(--warn); }
+  textarea { width:100%; min-height:220px; font-size:.85rem; padding:10px; border:1px solid var(--line); border-radius:8px; font-family:inherit; }
+  .bar { height:10px; background:var(--main); border-radius:5px; }
+  footer { text-align:center; font-size:.75rem; color:var(--sub); padding:16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍞 パンの販売数予測（見本）</h1>
+  <p>過去の販売実績から、明日「何個作るか」の目安を出します。※架空のパン屋「見本ベーカリー」のデータです</p>
+</header>
+<main>
+
+  <section>
+    <h2>1. 明日の条件を選ぶ</h2>
+    <div class="row">
+      <label>予測する日<input type="date" id="target"></label>
+      <label>天気予報<select id="weather"><option>晴れ</option><option>曇り</option><option>雨</option></select></label>
+      <label>行事<select id="event"><option>なし</option><option>祝日</option><option>地域のお祭り</option></select></label>
+      <button id="run">予測する</button>
+    </div>
+    <p class="note">予測のしかた：同じ曜日の直近4週の「本当に売れそうだった数」の平均 × 天気の影響 × 行事の影響。売り切れた日は、売り切れた時刻から本来の需要を見積もり直しています（売り切れた日の「売れた数」は、本当の需要より少なく出るため）。</p>
+  </section>
+
+  <section>
+    <h2>2. 明日の作る数の目安</h2>
+    <div id="summary" class="cards"></div>
+    <div class="table-wrap"><table id="forecast"></table></div>
+  </section>
+
+  <section>
+    <h2>3. 予測の当たり具合（直近2週間で検証）</h2>
+    <p class="note">過去の日について「その前日までのデータだけ」で予測し、実際と比べました。誤差が大きい商品は、条件の見直しやデータの追加が必要なサインです。</p>
+    <div id="accuracy" class="cards"></div>
+    <details>
+      <summary class="note" style="cursor:pointer">日ごとの予測と実際を見る（*は売り切れた日。売り切れ時刻から見積もった需要です）</summary>
+      <div class="table-wrap"><table id="backtest"></table></div>
+    </details>
+  </section>
+
+  <section>
+    <h2>4. 生成AI（ChatGPTなど）に渡す指示文</h2>
+    <p class="note">上の計算結果と直近のデータをまとめた指示文です。コピーしてChatGPTなどに貼ると、数字の理由づけや、店長さんの経験（近くの学校行事・新商品など）を加えた調整の相談ができます。</p>
+    <textarea id="prompt" readonly></textarea>
+    <div class="row" style="margin-top:8px">
+      <button id="copy">指示文をコピー</button>
+      <span id="copied" class="note"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. データ</h2>
+    <p class="note">いま使っているのは、架空の8週間分の販売実績です（列：日付・曜日・天気・行事・商品・作った数・売れた数・売り切れ時刻）。同じ列のCSVを読みこむと、そのデータで予測し直します。</p>
+    <div class="row">
+      <button class="sub" id="download">見本のCSVをダウンロード</button>
+      <label>CSVを読みこむ<input type="file" id="upload" accept=".csv"></label>
+    </div>
+    <p id="datainfo" class="note"></p>
+  </section>
+
+</main>
+<footer>見本として作ったものです。数値はすべて架空のデータです。</footer>
+
+<script>
+// ===== 設定 =====
+const OPEN = 8, CLOSE = 19;            // 開店・閉店の時刻
+const PRODUCTS = ["食パン", "あんぱん", "メロンパン", "カレーパン", "クリームパン"];
+const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
+
+// ===== 見本データを作る（毎回同じ結果になるよう、決まった乱数を使う） =====
+function makeRandom(seed) {
+  return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+}
+function makeSampleData() {
+  const rnd = makeRandom(20261211);
+  // 商品ごとの平日のおおよその需要と、いつもの作る数
+  const base = { "食パン": 40, "あんぱん": 30, "メロンパン": 35, "カレーパン": 25, "クリームパン": 22 };
+  const usual = { "食パン": 45, "あんぱん": 32, "メロンパン": 38, "カレーパン": 28, "クリームパン": 24 };
+  const weekdayRate = [1.35, 0.9, 0.95, 1.0, 0.95, 1.1, 1.4];   // 日〜土
+  const weatherRate = { "晴れ": 1.0, "曇り": 0.93, "雨": 0.78 };
+  const eventRate = { "なし": 1.0, "祝日": 1.2, "地域のお祭り": 1.45 };
+  const rows = [];
+  const start = new Date(2026, 9, 12);   // 2026年10月12日から
+  for (let i = 0; i < 56; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const w = d.getDay();
+    const r = rnd();
+    const weather = r < 0.55 ? "晴れ" : r < 0.8 ? "曇り" : "雨";
+    let event = "なし";
+    if (i === 22) event = "祝日";                 // 11/3 文化の日
+    if (i === 40) event = "地域のお祭り";         // 11/21
+    if (i === 42) event = "祝日";                 // 11/23 勤労感謝の日
+    for (const p of PRODUCTS) {
+      const demand = Math.round(base[p] * weekdayRate[w] * weatherRate[weather] * eventRate[event] * (0.88 + rnd() * 0.24));
+      // 週末はいつもより少し多めに作る、という店の習慣
+      const made = Math.round(usual[p] * (w === 0 || w === 6 ? 1.3 : 1.0));
+      const sold = Math.min(demand, made);
+      let soldout = "";
+      if (demand > made) {
+        // 需要に対して足りなかった割合から、売り切れた時刻を決める
+        const h = OPEN + (CLOSE - OPEN) * made / demand;
+        soldout = `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, "0").replace("60", "59")}`;
+      }
+      rows.push({ date: fmt(d), weekday: WEEK[w], weather, event, product: p, made, sold, soldout });
+    }
+  }
+  return rows;
+}
+
+// ===== 小さな道具 =====
+function fmt(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function parseDate(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0; }
+function std(a) { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); }
+
+// 売り切れた日は、売り切れ時刻から本来の需要を見積もる（最大1.5倍まで）
+function estDemand(r) {
+  if (!r.soldout) return r.sold;
+  const [h, m] = r.soldout.split(":").map(Number);
+  const hours = h + m / 60 - OPEN;
+  if (hours <= 0) return r.sold * 1.5;
+  return r.sold * Math.min(1.5, (CLOSE - OPEN) / hours);
+}
+
+// ===== 予測の計算 =====
+// 天気・行事の影響を、データから求める（同じ曜日の平均と比べた倍率）
+function factors(rows) {
+  const byKey = {};
+  for (const r of rows) (byKey[r.product + r.weekday] ||= []).push(estDemand(r));
+  const ratio = (r) => estDemand(r) / mean(byKey[r.product + r.weekday]);
+  const group = (key) => {
+    const out = {};
+    for (const r of rows) (out[r[key]] ||= []).push(ratio(r));
+    for (const k in out) out[k] = mean(out[k]);
+    return out;
+  };
+  const w = group("weather"), e = group("event");
+  // 行事なしの日を1として、ほかを相対的に表す
+  const eBase = e["なし"] || 1;
+  for (const k in e) e[k] = e[k] / eBase;
+  const wBase = w["晴れ"] || 1;
+  for (const k in w) w[k] = w[k] / wBase;
+  return { weather: w, event: e };
+}
+
+// ある日・ある商品の予測（その日より前のデータだけを使う）
+function predict(rows, product, targetDate, weather, event) {
+  const wd = WEEK[targetDate.getDay()];
+  const past = rows.filter(r => r.product === product && parseDate(r.date) < targetDate);
+  const same = past.filter(r => r.weekday === wd).slice(-4);
+  if (same.length === 0) return null;
+  const f = factors(rows.filter(r => parseDate(r.date) < targetDate));
+  // 過去の同じ曜日の値を「晴れ・行事なし」の状態に直してから平均する
+  const normalized = same.map(r => estDemand(r) / ((f.weather[r.weather] || 1) * (f.event[r.event] || 1)));
+  const wf = f.weather[weather] || 1, ef = f.event[event] || 1;
+  const value = mean(normalized) * wf * ef;
+  const spread = std(normalized) * wf * ef;
+  return {
+    value, spread, wf, ef, same,
+    extra: Math.ceil(spread),
+    make: Math.round(value) + Math.ceil(spread),   // ばらつき分（標準偏差1つ分）を上乗せ
+    soldoutDays: same.filter(r => r.soldout).length,
+  };
+}
+
+// ===== 画面に出す =====
+let DATA = makeSampleData();
+
+function render() {
+  const target = parseDate(document.getElementById("target").value);
+  const weather = document.getElementById("weather").value;
+  const event = document.getElementById("event").value;
+  const wd = WEEK[target.getDay()];
+
+  // 2. 予測の表
+  const results = PRODUCTS.map(p => ({ p, r: predict(DATA, p, target, weather, event) })).filter(x => x.r);
+  let html = "<tr><th>商品</th><th>売れそうな数</th><th>作る数の目安</th><th>直近4週の同じ曜日（売れた数）</th><th>理由</th></tr>";
+  for (const { p, r } of results) {
+    const hist = r.same.map(s => s.sold + (s.soldout ? `<span class="warn">（${s.soldout}売切）</span>` : "")).join(" / ");
+    const reasons = [];
+    reasons.push(`${wd}曜の平均をもとに計算`);
+    if (Math.abs(r.wf - 1) > 0.02) reasons.push(`${weather}は${r.wf > 1 ? "+" : ""}${Math.round((r.wf - 1) * 100)}%`);
+    if (Math.abs(r.ef - 1) > 0.02) reasons.push(`${event}は${r.ef > 1 ? "+" : ""}${Math.round((r.ef - 1) * 100)}%`);
+    if (r.soldoutDays) reasons.push(`直近${r.soldoutDays}回売り切れたので、本来の需要を多めに見積もり`);
+    reasons.push(`日によるばらつき分として+${r.extra}個`);
+    html += `<tr><td>${p}</td><td>${Math.round(r.value)}個</td><td class="big">${r.make}個</td><td>${hist}</td><td class="reason">${reasons.join("、")}</td></tr>`;
+  }
+  document.getElementById("forecast").innerHTML = html;
+  const total = results.reduce((s, x) => s + x.r.make, 0);
+  document.getElementById("summary").innerHTML =
+    card("予測する日", `${target.getMonth() + 1}/${target.getDate()}（${wd}）`) +
+    card("条件", `${weather}・${event === "なし" ? "行事なし" : event}`) +
+    card("作る数の合計", `${total}個`);
+
+  // 3. 検証（直近14日）
+  const days = [...new Set(DATA.map(r => r.date))].slice(-14);
+  let bt = "<tr><th>日付</th><th>商品</th><th>天気・行事</th><th>予測</th><th>実際の需要</th><th>差</th></tr>";
+  const errs = {}; let hit = 0, n = 0;
+  for (const day of days) {
+    for (const p of PRODUCTS) {
+      const actual = DATA.find(r => r.date === day && r.product === p);
+      if (!actual) continue;
+      const r = predict(DATA, p, parseDate(day), actual.weather, actual.event);
+      if (!r) continue;
+      const real = estDemand(actual);
+      const err = Math.abs(r.value - real) / real;
+      (errs[p] ||= []).push(err);
+      n++; if (r.make >= real) hit++;
+      bt += `<tr><td>${day.slice(5)}（${actual.weekday}）</td><td>${p}</td><td>${actual.weather}${actual.event !== "なし" ? "・" + actual.event : ""}</td><td>${Math.round(r.value)}</td><td>${Math.round(real)}${actual.soldout ? '<span class="warn">*</span>' : ""}</td><td class="${err > 0.15 ? "warn" : "good"}">${r.value - real >= 0 ? "+" : ""}${Math.round(r.value - real)}</td></tr>`;
+    }
+  }
+  document.getElementById("backtest").innerHTML = bt;
+  const allErr = Object.values(errs).flat();
+  let acc = card("平均のずれ", `${Math.round(mean(allErr) * 100)}%`);
+  acc += card("目安どおり作れば売り切れなし", `${Math.round(hit / n * 100)}%の日`);
+  for (const p of PRODUCTS) if (errs[p]) acc += card(`${p}のずれ`, `${Math.round(mean(errs[p]) * 100)}%`);
+  document.getElementById("accuracy").innerHTML = acc;
+
+  // 4. 生成AIへの指示文
+  document.getElementById("prompt").value = buildPrompt(target, wd, weather, event, results);
+}
+
+function card(label, value) { return `<div class="card"><div class="label">${label}</div><div class="value">${value}</div></div>`; }
+
+function buildPrompt(target, wd, weather, event, results) {
+  const lines = [];
+  lines.push("あなたはパン屋の生産計画を手伝うアシスタントです。");
+  lines.push(`${target.getMonth() + 1}月${target.getDate()}日（${wd}）に、各商品を何個作るかを決めたいです。`);
+  lines.push(`天気予報：${weather}／行事：${event}／営業時間：${OPEN}時〜${CLOSE}時`);
+  lines.push("");
+  lines.push("【計算による予測】（同じ曜日の直近4週の平均 × 天気と行事の影響。売り切れた日は売り切れ時刻から需要を補正）");
+  for (const { p, r } of results) {
+    const hist = r.same.map(s => `${s.date.slice(5)} ${s.weather}${s.event !== "なし" ? "・" + s.event : ""} 売れた${s.sold}個${s.soldout ? `（${s.soldout}に売り切れ）` : `（作った${s.made}個）`}`).join("、");
+    lines.push(`・${p}：予測${Math.round(r.value)}個、目安${r.make}個　［過去：${hist}］`);
+  }
+  lines.push("");
+  lines.push("【お願い】");
+  lines.push("1. 上の目安が妥当か、商品ごとに一言で理由をつけて確認してください。");
+  lines.push("2. 売り切れが続いている商品と、売れ残りが多い商品があれば指摘してください。");
+  lines.push("3. 最終的な作る数を、表（商品／作る数／理由）で出してください。");
+  lines.push("4. 計算に入っていない要素（近くの学校や会社の行事、新商品、気温など）で確認すべきことがあれば、店長への質問として3つまで挙げてください。");
+  lines.push("※売り切れは機会損失、売れ残りは廃棄になります。どちらを重く見るかは商品ごとに考えてください。");
+  return lines.join("\n");
+}
+
+// ===== CSVの読み書き =====
+const HEAD = ["日付", "曜日", "天気", "行事", "商品", "作った数", "売れた数", "売り切れ時刻"];
+function toCSV(rows) {
+  return [HEAD.join(",")].concat(rows.map(r => [r.date, r.weekday, r.weather, r.event, r.product, r.made, r.sold, r.soldout].join(","))).join("\n");
+}
+function fromCSV(text) {
+  const lines = text.replace(/^﻿/, "").trim().split(/\r?\n/);
+  const head = lines[0].split(",");
+  const idx = HEAD.map(h => head.indexOf(h));
+  if (idx.some(i => i < 0)) throw new Error("列名が足りません：" + HEAD.filter((h, k) => idx[k] < 0).join("・"));
+  return lines.slice(1).map(l => {
+    const c = l.split(",");
+    const date = c[idx[0]].replace(/\//g, "-");
+    return { date, weekday: WEEK[parseDate(date).getDay()], weather: c[idx[2]], event: c[idx[3]] || "なし",
+      product: c[idx[4]], made: Number(c[idx[5]]), sold: Number(c[idx[6]]), soldout: (c[idx[7]] || "").trim() };
+  });
+}
+
+function setDefaults() {
+  const last = parseDate(DATA[DATA.length - 1].date);
+  last.setDate(last.getDate() + 1);
+  document.getElementById("target").value = fmt(last);
+  const products = [...new Set(DATA.map(r => r.product))];
+  PRODUCTS.splice(0, PRODUCTS.length, ...products);
+  document.getElementById("datainfo").textContent =
+    `読みこみ中のデータ：${DATA[0].date}〜${DATA[DATA.length - 1].date}、${products.length}商品、${DATA.length}行`;
+}
+
+document.getElementById("run").onclick = render;
+["target", "weather", "event"].forEach(id => document.getElementById(id).onchange = render);
+document.getElementById("copy").onclick = async () => {
+  await navigator.clipboard.writeText(document.getElementById("prompt").value);
+  document.getElementById("copied").textContent = "コピーしました";
+};
+document.getElementById("download").onclick = () => {
+  const blob = new Blob(["﻿" + toCSV(DATA)], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "bakery-sales-sample.csv"; a.click();
+};
+document.getElementById("upload").onchange = (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  file.text().then(t => {
+    try { DATA = fromCSV(t); setDefaults(); render(); }
+    catch (err) { document.getElementById("datainfo").textContent = "読みこめませんでした：" + err.message; }
+  });
+};
+
+setDefaults();
+render();
+</script>
+</body>
+</html>
