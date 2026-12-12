@@ -2544,3 +2544,28 @@ h3 {
 .work-sidebar--bakery-forecast .work-sidebar-label::before { background: #b5651d; }
 .work-hero--job-compare, .work-sidebar--job-compare::before { background: linear-gradient(135deg, #8088cc, #43478a); }
 .work-sidebar--job-compare .work-sidebar-label::before { background: #5a5fa8; }
+
+/* ===== 募集への応募で作った見本2つ（送金明細のExcelひな形・アンケートの回答通知） ===== */
+.work-card-cover--remittance-template {
+  background-color: #2e7d4f;
+  background-image: linear-gradient(135deg, #e4f2e8 0%, #86c39c 45%, #2e7d4f 100%);
+}
+.work-card--remittance-template .work-card-tag { background: rgba(46, 125, 79, 0.12); color: #24613d; }
+.work-card--remittance-template .work-card-more { color: #2e7d4f; }
+.work-card-cover--survey-notify {
+  background-color: #6b3fa0;
+  background-image: linear-gradient(135deg, #efe7f8 0%, #b39ad6 45%, #5b3389 100%);
+}
+.work-card--survey-notify .work-card-tag { background: rgba(107, 63, 160, 0.12); color: #55307f; }
+.work-card--survey-notify .work-card-more { color: #6b3fa0; }
+.work-card-cover--remittance-template .shot-browser,
+.work-card-cover--survey-notify .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+/* 詳しいページの色 */
+.work-hero--remittance-template, .work-sidebar--remittance-template::before { background: linear-gradient(135deg, #5aa877, #24613d); }
+.work-sidebar--remittance-template .work-sidebar-label::before { background: #2e7d4f; }
+.work-hero--survey-notify, .work-sidebar--survey-notify::before { background: linear-gradient(135deg, #9a78c8, #55307f); }
+.work-sidebar--survey-notify .work-sidebar-label::before { background: #6b3fa0; }
