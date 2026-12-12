@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務フロー図（お試しの見本）</title>
+<style>
+  /* 色：手作業＝灰、自動・AI＝緑、人が確かめる＝黄 */
+  :root {
+    --text:#2b2f33; --sub:#6b7178; --line:#e2e5e8; --bg:#f6f7f8;
+    --hand:#eceff1; --hand-b:#b0b8bf; --auto:#e3f4ea; --auto-b:#3d9a62; --check:#fff4d6; --check-b:#d9a514;
+    --main:#2f6f9f; --red:#c0392b;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:20px 16px; }
+  header .inner, main { max-width:1080px; margin:0 auto; }
+  header h1 { margin:0; font-size:1.4rem; }
+  header p { margin:4px 0 0; color:var(--sub); font-size:.85rem; }
+  main { padding:16px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  h2 { margin:0 0 10px; font-size:1.1rem; }
+  .note { color:var(--sub); font-size:.82rem; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; font-size:.82rem; margin:6px 0 0; }
+  .legend span::before { content:""; display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:5px; border:2px solid; }
+  .lg-hand::before { background:var(--hand); border-color:var(--hand-b) !important; }
+  .lg-auto::before { background:var(--auto); border-color:var(--auto-b) !important; }
+  .lg-check::before { background:var(--check); border-color:var(--check-b) !important; }
+
+  /* 2つの流れを横に並べる（スマホでは縦） */
+  .flows { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:760px) { .flows { grid-template-columns:1fr; } }
+  .flow h3 { margin:0 0 4px; font-size:1rem; }
+  .flow .total { font-size:.9rem; color:var(--sub); margin-bottom:10px; }
+  .flow .total b { font-size:1.3rem; color:var(--text); }
+  .step { border:2px solid; border-radius:10px; padding:10px 12px; position:relative; }
+  .step + .step { margin-top:26px; }
+  .step + .step::before { content:"▼"; position:absolute; top:-23px; left:50%; transform:translateX(-50%); color:#9aa3ab; font-size:.8rem; }
+  .step.hand { background:var(--hand); border-color:var(--hand-b); }
+  .step.auto { background:var(--auto); border-color:var(--auto-b); }
+  .step.check { background:var(--check); border-color:var(--check-b); }
+  .step .head { display:flex; justify-content:space-between; gap:8px; font-weight:700; font-size:.95rem; }
+  .step .min { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .step .who { font-size:.75rem; color:var(--sub); font-weight:400; }
+  .step .desc { font-size:.82rem; margin-top:2px; }
+  .step .pain { font-size:.78rem; color:var(--red); margin-top:4px; }
+  .step .pain::before { content:"困りごと："; font-weight:700; }
+
+  /* 計算 */
+  .inputs { display:flex; flex-wrap:wrap; gap:14px; }
+  .inputs label { font-size:.85rem; display:flex; flex-direction:column; gap:4px; }
+  .inputs input { width:120px; font-size:1rem; padding:6px 8px; border:1px solid var(--line); border-radius:8px; }
+  .result { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:14px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:12px; text-align:center; }
+  .card .label { font-size:.8rem; color:var(--sub); }
+  .card .value { font-size:1.6rem; font-weight:700; color:var(--main); font-variant-numeric:tabular-nums; }
+  .card .small { font-size:.78rem; color:var(--sub); }
+  .callout { background:#eef5fb; border-left:5px solid var(--main); padding:10px 14px; border-radius:6px; margin-top:14px; font-size:.92rem; }
+
+  table { border-collapse:collapse; width:100%; font-size:.86rem; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#f1f3f5; white-space:nowrap; }
+  td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .table-wrap { overflow-x:auto; }
+
+  ol.plan { margin:0; padding-left:1.4em; font-size:.9rem; }
+  ol.plan li { margin-bottom:6px; }
+  footer { text-align:center; color:var(--sub); font-size:.75rem; padding:16px; }
+  @media print {
+    body { background:#fff; }
+    section { break-inside:avoid; border-color:#ccc; }
+    .inputs input { border:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <h1>業務フロー図（お試しの見本）</h1>
+    <p>架空の「見本商店」（業務用食材の小さな卸・事務2人）で、注文を受けてから請求までの流れを図にしました。数字はすべて仮のものです。</p>
+  </div>
+</header>
+<main>
+
+  <section>
+    <h2>今の流れと、仕組みを入れたあとの流れ</h2>
+    <p class="note">お話を伺って、1日の作業を順番に並べたものです。時間は「1日あたり」で、下の「1日の注文数」を変えると計算し直します。</p>
+    <div class="legend">
+      <span class="lg-hand">人の手作業</span>
+      <span class="lg-auto">自動・AIがやる</span>
+      <span class="lg-check">人が確かめる（AIは間違えることがある前提）</span>
+    </div>
+    <div class="flows" style="margin-top:14px">
+      <div class="flow">
+        <h3>いま</h3>
+        <div class="total">1日あたり <b id="before-total"></b></div>
+        <div id="before"></div>
+      </div>
+      <div class="flow">
+        <h3>仕組みを入れたあと</h3>
+        <div class="total">1日あたり <b id="after-total"></b></div>
+        <div id="after"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>空く時間の計算</h2>
+    <div class="inputs">
+      <label>1日の注文数<input type="number" id="orders" value="20" min="1"></label>
+      <label>1年の営業日<input type="number" id="days" value="240" min="1"></label>
+      <label>1時間あたりの人件費（円）<input type="number" id="wage" value="1500" min="0" step="100"></label>
+    </div>
+    <div class="result" id="result"></div>
+    <div class="callout" id="callout"></div>
+  </section>
+
+  <section>
+    <h2>作業ごとの内訳</h2>
+    <div class="table-wrap"><table id="detail"></table></div>
+    <p class="note">「1件あたり」の作業は注文数に合わせて増え、「1日あたり」の作業は注文数に関係なく決まった時間がかかる、として計算しています。</p>
+  </section>
+
+  <section>
+    <h2>お試しの進め方（いきなり全部は変えません）</h2>
+    <ol class="plan">
+      <li><b>お話を伺う（30分〜1時間）</b>：今の作業の順番と、時間がかかっている所・困っている所を聞き、この図を作ります。足りない作業があれば書き足します。</li>
+      <li><b>いちばん効く所を1つ決める</b>：この例なら「注文の書き写し」。FAXやメールの注文書をAIが読み取って、表に入れる所から始めます。</li>
+      <li><b>実際の注文書で試す（1〜2日で形に）</b>：数十枚で、どこまで正しく読めるかを確かめます。読み間違えやすい所は黄色で知らせ、人が確かめます。</li>
+      <li><b>数週間使ってみて、数字で確かめる</b>：本当に何分減ったかを測り、使いにくい所を直します。</li>
+      <li><b>次の作業へ広げる</b>：予定表・請求書など、同じ表から自動でできる所へ進みます。電話の注文や急ぎの変更など、むずかしい所は当面、人がやる前提です。</li>
+    </ol>
+  </section>
+
+</main>
+<footer>見本として作ったものです。お店・数字はすべて架空です。</footer>
+
+<script>
+// ===== 作業の一覧（いまの流れ） =====
+// per: "order" は1件ごとの分、"day" は1日ごとの分。kind: hand / auto / check
+const BEFORE = [
+  { name: "注文を受ける", who: "事務", kind: "hand", per: "order", min: 3,
+    desc: "電話・FAX・LINE・メールのどれかで届く", pain: "受け方がバラバラで、見落としが出る" },
+  { name: "注文を表に書き写す", who: "事務", kind: "hand", per: "order", min: 4,
+    desc: "FAXや手書きの注文書を見ながらExcelに入力", pain: "時間がかかり、数量や品名の写し間違いが起きる" },
+  { name: "在庫を確かめる", who: "事務", kind: "hand", per: "order", min: 1,
+    desc: "倉庫の表と見比べる", pain: "表が別のファイルで、見比べるのが手間" },
+  { name: "配達の予定表を作る", who: "事務", kind: "hand", per: "day", min: 30,
+    desc: "その日の注文を配達先ごとにまとめ直す", pain: "毎日ほぼ同じ作業のくり返し" },
+  { name: "間違いの確認・電話", who: "事務", kind: "hand", per: "day", min: 20,
+    desc: "数量違い・品名違いをお客さんに確かめる", pain: "書き写しのミスから起きている" },
+  { name: "請求書をまとめる", who: "事務", kind: "hand", per: "day", min: 6,
+    desc: "月末に1か月分を集計（月120分を1日あたりに直した分）", pain: "月末に作業が集中する" },
+];
+// ===== 作業の一覧（仕組みを入れたあと） =====
+const AFTER = [
+  { name: "注文を受ける", who: "事務", kind: "hand", per: "order", min: 2,
+    desc: "FAX・メールは1つの受付に集める。電話だけ手で入力" },
+  { name: "AIが注文書を読み取って表に入れる", who: "AI", kind: "auto", per: "order", min: 0,
+    desc: "品名・数量・届け先・希望日を読み取り、表の1行にする" },
+  { name: "黄色の所だけ確かめる", who: "事務", kind: "check", per: "order", min: 1,
+    desc: "読み取りに自信がない所・いつもと違う数量だけ色がつく" },
+  { name: "在庫と照らし合わせる", who: "自動", kind: "auto", per: "day", min: 5,
+    desc: "足りない品だけ一覧で出る。人は確かめるだけ" },
+  { name: "配達の予定表ができる", who: "自動", kind: "auto", per: "day", min: 5,
+    desc: "同じ表から配達先ごとに並べ替えて印刷" },
+  { name: "間違いの確認・電話", who: "事務", kind: "hand", per: "day", min: 5,
+    desc: "書き写しがなくなるので、確かめる件数が減る" },
+  { name: "請求書が表から作られる", who: "自動", kind: "auto", per: "day", min: 1,
+    desc: "月末は中身を確かめて送るだけ" },
+];
+
+// ===== 計算と表示 =====
+const $ = (id) => document.getElementById(id);
+const minutesOf = (s, orders) => s.per === "order" ? s.min * orders : s.min;
+const total = (list, orders) => list.reduce((sum, s) => sum + minutesOf(s, orders), 0);
+const hm = (m) => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? `${h}時間${r ? r + "分" : ""}` : `${r}分`; };
+
+function drawFlow(id, list, orders) {
+  $(id).innerHTML = list.map(s => `
+    <div class="step ${s.kind}">
+      <div class="head"><span>${s.name} <span class="who">（${s.who}）</span></span><span class="min">${hm(minutesOf(s, orders))}</span></div>
+      <div class="desc">${s.desc}${s.per === "order" ? `（1件${s.min}分）` : ""}</div>
+      ${s.pain ? `<div class="pain">${s.pain}</div>` : ""}
+    </div>`).join("");
+}
+
+function render() {
+  const orders = Math.max(1, Number($("orders").value) || 1);
+  const days = Math.max(1, Number($("days").value) || 1);
+  const wage = Math.max(0, Number($("wage").value) || 0);
+  const b = total(BEFORE, orders), a = total(AFTER, orders), saved = b - a;
+  drawFlow("before", BEFORE, orders);
+  drawFlow("after", AFTER, orders);
+  $("before-total").textContent = hm(b);
+  $("after-total").textContent = hm(a);
+
+  const yearHours = saved * days / 60;
+  $("result").innerHTML = `
+    <div class="card"><div class="label">1日に空く時間</div><div class="value">${hm(saved)}</div><div class="small">${hm(b)} → ${hm(a)}</div></div>
+    <div class="card"><div class="label">1年で空く時間</div><div class="value">${Math.round(yearHours)}時間</div><div class="small">1日8時間で ${Math.round(yearHours / 8)}日分</div></div>
+    <div class="card"><div class="label">1年の人件費に直すと</div><div class="value">${Math.round(yearHours * wage / 10000)}万円</div><div class="small">1時間${wage.toLocaleString()}円で計算</div></div>`;
+  const perHourYear = days / 8;
+  $("callout").innerHTML = `参考：<b>1日1時間空くだけで、1年で${days}時間（1日8時間で${Math.round(perHourYear)}日分）</b>になります。空いた時間を、お客さんへの提案や新しい仕事に回せます。`;
+
+  // 内訳の表：同じ名前の作業を左右で並べる
+  const rows = BEFORE.map(s => {
+    const match = AFTER.filter(x => x.name === s.name || (s.name === "注文を表に書き写す" && /AI|黄色/.test(x.name))
+      || (s.name === "在庫を確かめる" && x.name === "在庫と照らし合わせる")
+      || (s.name === "配達の予定表を作る" && x.name === "配達の予定表ができる")
+      || (s.name === "請求書をまとめる" && x.name === "請求書が表から作られる"));
+    const am = match.reduce((sum, x) => sum + minutesOf(x, orders), 0);
+    return `<tr><td>${s.name}</td><td class="num">${hm(minutesOf(s, orders))}</td><td>${match.map(x => x.name).join("／")}</td><td class="num">${hm(am)}</td><td class="num">${hm(minutesOf(s, orders) - am)}</td></tr>`;
+  });
+  $("detail").innerHTML = `<tr><th>いまの作業</th><th>いま</th><th>入れたあと</th><th>あと</th><th>減る時間</th></tr>${rows.join("")}
+    <tr><th>合計</th><th class="num">${hm(b)}</th><th></th><th class="num">${hm(a)}</th><th class="num">${hm(saved)}</th></tr>`;
+}
+
+["orders", "days", "wage"].forEach(id => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
