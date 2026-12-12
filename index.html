@@ -17,7 +17,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261210a">
+  <link rel="stylesheet" href="style.css?v=20261212a">
   <!-- Googleアナリティクス（GA4） -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
   <script>
@@ -81,7 +81,7 @@
         <!-- 作品の種類ごとに飛べるボタン -->
         <nav class="work-jump" aria-label="作品の種類">
           <a href="#works-client">依頼を受けて制作<span>6</span></a>
-          <a href="#works-automation">業務の自動化・AIの見本<span>9</span></a>
+          <a href="#works-automation">業務の自動化・AIの見本<span>12</span></a>
           <a href="#works-personal">個人開発<span>5</span></a>
         </nav>
 
@@ -489,6 +489,71 @@
                   <li>Google Apps Script</li>
                 </ul>
                 <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- お試しの業務フロー図（架空のお店・数値は仮） -->
+          <article class="work-card work-card--workflow-diagram">
+            <a href="demos/workflow-diagram/" class="work-card-link" target="_blank" rel="noopener">
+              <div class="work-card-cover work-card-cover--workflow-diagram work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/workflow-diagram.webp" alt="いまの作業の流れと、仕組みを入れたあとの流れが、色分けした箱で左右に並んでいる" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">業務の見える化</span>
+                <h3>お試しの業務フロー図</h3>
+                <p class="work-card-desc">
+                  お話を伺って、いまの作業の流れと、AIや自動化を入れたあとの流れを並べた図。注文数や時給を入れると、1日・1年で空く時間と人件費を計算する。架空の卸のお店で作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>業務フロー</li>
+                  <li>HTML / JavaScript</li>
+                </ul>
+                <p class="work-card-more">さわって試す →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- パンの販売数予測（架空のパン屋・数値は架空） -->
+          <article class="work-card work-card--bakery-forecast">
+            <a href="demos/bakery-forecast/" class="work-card-link" target="_blank" rel="noopener">
+              <div class="work-card-cover work-card-cover--bakery-forecast work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/bakery-forecast.webp" alt="明日の天気と行事を選ぶと、パンごとに作る数の目安と理由が表で出る" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">需要予測</span>
+                <h3>パンの販売数予測</h3>
+                <p class="work-card-desc">
+                  同じ曜日の売れ方・天気・行事から、明日パンを何個作るかの目安と理由を出す。売り切れた日は売り切れた時刻から本当の需要を見積もり直す。直近2週間の当たり具合も確かめられる。架空のパン屋で作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>需要予測</li>
+                  <li>HTML / JavaScript</li>
+                  <li>CSV</li>
+                </ul>
+                <p class="work-card-more">さわって試す →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 職業くらべ（Streamlitの見本・数値は架空） -->
+          <article class="work-card work-card--job-compare">
+            <a href="demos/job-compare/" class="work-card-link" target="_blank" rel="noopener">
+              <div class="work-card-cover work-card-cover--job-compare work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/job-compare.webp" alt="2つの職業を選ぶと、平均年収などが並んで比べられる画面" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">データの見える化</span>
+                <h3>職業くらべ</h3>
+                <p class="work-card-desc">
+                  2つの職業を選ぶと、年収・求人倍率・求められる力を並べて比べるアプリ。PythonのStreamlit（ストリームリット）で作り、ブラウザだけで動くようにした。開くまで20〜30秒かかる。数値は架空。
+                </p>
+                <ul class="tag-list">
+                  <li>Python</li>
+                  <li>Streamlit</li>
+                  <li>pandas</li>
+                </ul>
+                <p class="work-card-more">さわって試す →</p>
               </div>
             </a>
           </article>
