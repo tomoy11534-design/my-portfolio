@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>パンの販売数予測 | TOMORU</title>
+  <meta name="description" content="同じ曜日の売れ方・天気・行事から、明日パンを何個作るかの目安と理由を出す見本。売り切れた日は売り切れた時刻から本当の需要を見積もり直し、直近2週間の当たり具合も確かめられます。架空のパン屋で作りました。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261212b">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--bakery-forecast">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>パンの販売数予測</h1>
+        <p class="work-hero-lead">
+          過去の販売の記録から、明日パンを何個作るかの目安を、理由つきで出します。天気予報と行事を選ぶと、同じ曜日の売れ方に天気と行事の影響をかけて計算します。生成AI（ChatGPTなど）に相談するための指示文も作れます。架空のパン屋「見本ベーカリー」の8週間分のデータで作った見本です。
+        </p>
+        <ul class="tag-list">
+          <li>需要予測</li>
+          <li>データの分析</li>
+          <li>生成AIの使い方</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+        <a href="../demos/bakery-forecast/" class="button button-ghost work-hero-link" target="_blank" rel="noopener">見本を開く（架空のパン屋） ↗</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/bakery-forecast-1.webp" alt="明日の日付・天気・行事を選ぶと、食パン・あんぱんなど5つの商品ごとに、売れそうな数・作る数の目安・理由が表で出る" loading="lazy" decoding="async">
+                <figcaption>明日の条件を選ぶと、商品ごとに作る数の目安と理由が出る</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/bakery-forecast-2.webp" alt="直近2週間の予測と実際を比べた結果（平均のずれ7%、目安どおり作れば売り切れなしの日87%）と、生成AIに渡す指示文が並んでいる" loading="lazy" decoding="async">
+                <figcaption>予測の当たり具合の検証と、生成AIに渡す指示文</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              パン屋では、作りすぎると売れ残り、少なすぎると売り切れて売る機会をのがします。店長さんの経験で決めていることが多く、ほかの人に任せにくい仕事です。パン屋の需要予測の募集を見かけたことから、毎日の記録をもとに「何個作るか」の目安を出し、店長さんの経験と合わせて決められる形を作りました。お店・商品・数字はすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>作る数の目安を出す</h3>
+                <p>同じ曜日の直近4週の売れ方をもとに、天気と行事の影響をかけて「売れそうな数」を出す。日によるばらつき分を足して「作る数の目安」にし、理由を1行で添える。</p>
+              </div>
+              <div class="feature-card">
+                <h3>売り切れた日を見直す</h3>
+                <p>売り切れた日の「売れた数」は、本当に欲しかった人の数より少なくなる。売り切れた時刻から、閉店まで売っていたらいくつ売れたかを見積もり直して計算に使う。</p>
+              </div>
+              <div class="feature-card">
+                <h3>当たり具合を確かめる</h3>
+                <p>過去の日について、その前日までのデータだけで予測し、実際と比べる。商品ごとのずれと、目安どおり作れば売り切れなしだった日の割合を出す。</p>
+              </div>
+              <div class="feature-card">
+                <h3>生成AIへの指示文とCSV</h3>
+                <p>計算結果と直近のデータをまとめた指示文を作り、コピーしてChatGPTなどに相談できる。記録はCSVで書き出し・読みこみができる。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              計算はわざと単純にしました。「同じ曜日の平均 × 天気 × 行事」なら、店長さんが理由を見て納得でき、違うと思えば自分で直せます。そのうえで、むずかしい判断（近くの学校の行事や新商品など）は、指示文を使って生成AIと相談する形に分けています。
+            </p>
+            <p>
+              作った数字が本当に使えるかを確かめるため、過去2週間をさかのぼって予測し、実際の販売数と比べる検証を入れました。祝日や行事の日の扱いを直しながら、平均のずれ7%まで確かめています。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--bakery-forecast">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>HTML / CSS / JavaScript</li>
+            <li>CSV</li>
+            <li>生成AI（指示文づくり）</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">予測のしかたの設計・見本のデータづくり・検証・画面づくりまで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="workflow-diagram.html">← 前の作品：お試しの業務フロー図</a>
+        <a href="job-compare.html">次の作品：職業くらべ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>

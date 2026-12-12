@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>職業くらべ | TOMORU</title>
+  <meta name="description" content="2つの職業を選ぶと、平均年収・求人倍率・労働時間・求められる力を並べて比べるアプリ。PythonのStreamlitで作り、ブラウザだけで動くようにしました。数値は架空です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261212b">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--job-compare">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>職業くらべ</h1>
+        <p class="work-hero-lead">
+          2つの職業を選ぶと、平均年収・求人倍率・労働時間などの数字と順位、求められる力（5点満点）を並べて比べるアプリです。Python（パイソン）のStreamlit（ストリームリット）で作り、サーバーなしでブラウザだけで動くようにしました。20の職業のデータはすべて架空です。
+        </p>
+        <ul class="tag-list">
+          <li>データの見える化</li>
+          <li>Python</li>
+          <li>Streamlit</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+        <a href="../demos/job-compare/" class="button button-ghost work-hero-link" target="_blank" rel="noopener">見本を開く（開くまで20〜30秒） ↗</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/job-compare-1.webp" alt="一般事務とプログラマーを選ぶと、それぞれの平均年収と差が大きな数字で並ぶ" loading="lazy" decoding="async">
+                <figcaption>2つの職業を選ぶと、年収と差が並ぶ</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/job-compare-2.webp" alt="求められる力（IT・デジタル、コミュニケーションなど6つ）が、2つの職業で横棒のグラフになって並んでいる" loading="lazy" decoding="async">
+                <figcaption>求められる力を横棒のグラフで比べる</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              職業を比べるStreamlitのアプリの募集を見かけたことから、Pythonで表のデータを読み、数字・順位・グラフで比べる見本を作りました。Streamlitのアプリはふつうサーバーが要りますが、ブラウザの中でPythonを動かす仕組み（stlite）を使い、URLを開くだけで試せるようにしています。職業の数字はすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>2つの職業を並べる</h3>
+                <p>職業を2つ選ぶと、平均年収・求人倍率・月の労働時間・平均年齢と、その差を並べる。年収は大きな数字と増減の矢印で見せる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>順位も一緒に出す</h3>
+                <p>20の職業の中で何位かを数字の横に出す。同じ値の職業は同じ順位にし、順位がつけられない項目は「—」にする。</p>
+              </div>
+              <div class="feature-card">
+                <h3>求められる力をグラフに</h3>
+                <p>IT・デジタル、コミュニケーション、リーダーシップなど6つの力を5点満点で、横棒のグラフで比べる。2つに共通する強みも出す。</p>
+              </div>
+              <div class="feature-card">
+                <h3>ランキングを見る</h3>
+                <p>好きな項目で20の職業を並べ替えたランキングの表も見られる。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              計算の部分（データの読みこみ・順位・比較）と、画面の部分を別のファイルに分けました。データの表を差しかえれば、そのまま本物のデータで使えます。
+            </p>
+            <p>
+              試した人が迷わないよう、順位の同点の扱いや、値がない所の表示（「—」）をそろえました。ブラウザだけで動く代わりに最初の読みこみに20〜30秒かかるので、そのことを入口に書いています。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--job-compare">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Python</li>
+            <li>Streamlit</li>
+            <li>pandas</li>
+            <li>stlite（ブラウザで動かす仕組み）</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">データの形の設計・計算・画面づくり・ブラウザで動かす設定まで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="bakery-forecast.html">← 前の作品：パンの販売数予測</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
