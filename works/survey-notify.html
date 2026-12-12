@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アンケートの回答通知 | TOMORU</title>
+  <meta name="description" content="Googleフォームのアンケートに回答が届くと、管理シートに1行ふえて、管理者にメールで知らせる仕組みの見本。モニターごとの回答回数と確認欄が自動でつきます。データはすべて架空です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261212c">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--survey-notify">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>アンケートの回答通知</h1>
+        <p class="work-hero-lead">
+          Googleフォームでアンケートを集めると、回答が管理用のスプレッドシートに1行ずつたまり、管理者にはメールで「誰から・何回目の回答か・中身」が届く仕組みです。GAS（ガス：Googleの無料の自動化の仕組み）で作りました。募集に応募するときに作った見本で、アンケートとモニターはすべて架空です。
+        </p>
+        <ul class="tag-list">
+          <li>Googleフォーム</li>
+          <li>スプレッドシート</li>
+          <li>GAS</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/survey-notify-1.webp" alt="左にスマホのアンケート画面、まん中に回答回数と確認欄のついた管理シート、右に管理者に届く通知メールが並んでいる" loading="lazy" decoding="async">
+                <figcaption>回答画面（スマホ）・自動でまとまる管理シート・管理者に届く通知メール</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              商品モニターなどのアンケートでは、同じ人が何回も答えたり、回答がいつ届いたか気づくのが遅れたりします。回答のシートを毎日開いて確かめるのは手間がかかります。そこで、回答が届いたら知らせて、読んだかどうかもシートで管理できる形を作りました。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>新しい回答をメールで知らせる</h3>
+                <p>回答が届くたびに、管理者へメールを送る。件名に管理番号と何回目かが入るので、開かなくても分かる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>回答回数を自動でつける</h3>
+                <p>同じペンネーム・管理番号の回答を数えて「2回目」のようにつける。何回でも答えられるアンケートでも追いかけやすい。</p>
+              </div>
+              <div class="feature-card">
+                <h3>確認欄で読んだかを管理</h3>
+                <p>管理シートの各行にチェックボックスがつく。読んだらチェックするだけで、まだ見ていない回答が分かる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>質問を変えても直さなくてよい</h3>
+                <p>質問はシートの1行目の見出しから読むので、あとでフォームの質問を足したり消したりしても、コードを直す必要がない。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              元の回答のシートはそのまま残し、管理用のシートに写す形にしました。管理シートを編集したり並べかえたりしても、元の回答は消えません。
+            </p>
+            <p>
+              コードは、本物のスプレッドシートの代わりに、パソコンの中で作った「にせもののシート」で動かして、回数の数え方とメールの中身を確かめてから見本にしました。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--survey-notify">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Googleフォーム</li>
+            <li>Googleスプレッドシート</li>
+            <li>Google Apps Script</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">仕組みの設計・GASのコード・動作の確認・見本の画像づくりまで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="remittance-template.html">← 前の作品：送金明細のExcelひな形</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
