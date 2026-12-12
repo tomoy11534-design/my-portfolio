@@ -2536,3 +2536,11 @@ h3 {
   border-radius: 8px;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
 }
+
+/* 追加の見本3つの詳しいページの色 */
+.work-hero--workflow-diagram, .work-sidebar--workflow-diagram::before { background: linear-gradient(135deg, #5a9bcc, #24577d); }
+.work-sidebar--workflow-diagram .work-sidebar-label::before { background: #2f6f9f; }
+.work-hero--bakery-forecast, .work-sidebar--bakery-forecast::before { background: linear-gradient(135deg, #d58a45, #8a4a12); }
+.work-sidebar--bakery-forecast .work-sidebar-label::before { background: #b5651d; }
+.work-hero--job-compare, .work-sidebar--job-compare::before { background: linear-gradient(135deg, #8088cc, #43478a); }
+.work-sidebar--job-compare .work-sidebar-label::before { background: #5a5fa8; }
