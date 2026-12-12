@@ -17,7 +17,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261212b">
+  <link rel="stylesheet" href="style.css?v=20261212c">
   <!-- Googleアナリティクス（GA4） -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
   <script>
@@ -81,7 +81,7 @@
         <!-- 作品の種類ごとに飛べるボタン -->
         <nav class="work-jump" aria-label="作品の種類">
           <a href="#works-client">依頼を受けて制作<span>6</span></a>
-          <a href="#works-automation">業務の自動化・AIの見本<span>12</span></a>
+          <a href="#works-automation">業務の自動化・AIの見本<span>14</span></a>
           <a href="#works-personal">個人開発<span>5</span></a>
         </nav>
 
@@ -552,6 +552,50 @@
                   <li>Python</li>
                   <li>Streamlit</li>
                   <li>pandas</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 送金明細のExcelひな形（募集への応募で作った見本・データは架空） -->
+          <article class="work-card work-card--remittance-template">
+            <a href="works/remittance-template.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--remittance-template work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/remittance-template.webp" alt="1月から12月までの送金明細が並び、送金額と年間の合計が自動で計算されたExcelの表" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">Excelのひな形</span>
+                <h3>送金明細のExcelひな形</h3>
+                <p class="work-card-desc">
+                  不動産の管理会社から届く送金明細を、1年分1枚の表にまとめるひな形。毎月の金額を入れると、管理手数料・送金額・年間の合計を自動で計算する。計算式は保護して消せないようにした。架空の物件で作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Excel</li>
+                  <li>関数</li>
+                  <li>シートの保護</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- アンケートの回答通知（募集への応募で作った見本・データは架空） -->
+          <article class="work-card work-card--survey-notify">
+            <a href="works/survey-notify.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--survey-notify work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/survey-notify.webp" alt="スマホのアンケート画面、回答回数と確認欄のある管理シート、管理者に届く通知メールが並んでいる" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">回答の通知</span>
+                <h3>アンケートの回答通知</h3>
+                <p class="work-card-desc">
+                  Googleフォームに回答が届くと、管理シートに1行ふえて、管理者にメールで知らせる。モニターごとの回答回数と確認欄が自動でつき、あとで質問を変えてもコードは直さなくてよい。架空のアンケートで作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Googleフォーム</li>
+                  <li>スプレッドシート</li>
+                  <li>GAS</li>
                 </ul>
                 <p class="work-card-more">詳しく見る →</p>
               </div>
