@@ -2509,3 +2509,30 @@ h3 {
     font-size: 0.82rem;
   }
 }
+
+/* ===== 追加の見本3つ（業務フロー図・パンの販売数予測・職業くらべ） ===== */
+.work-card-cover--workflow-diagram {
+  background-color: #2f6f9f;
+  background-image: linear-gradient(135deg, #e3eef7 0%, #7fb0d6 45%, #2f6f9f 100%);
+}
+.work-card--workflow-diagram .work-card-tag { background: rgba(47, 111, 159, 0.12); color: #24577d; }
+.work-card--workflow-diagram .work-card-more { color: #2f6f9f; }
+.work-card-cover--bakery-forecast {
+  background-color: #b5651d;
+  background-image: linear-gradient(135deg, #f8eadb 0%, #dca06a 45%, #9a5216 100%);
+}
+.work-card--bakery-forecast .work-card-tag { background: rgba(181, 101, 29, 0.12); color: #8a4a12; }
+.work-card--bakery-forecast .work-card-more { color: #b5651d; }
+.work-card-cover--job-compare {
+  background-color: #5a5fa8;
+  background-image: linear-gradient(135deg, #ecebf8 0%, #9a9fd8 45%, #4a4f94 100%);
+}
+.work-card--job-compare .work-card-tag { background: rgba(90, 95, 168, 0.12); color: #43478a; }
+.work-card--job-compare .work-card-more { color: #5a5fa8; }
+.work-card-cover--workflow-diagram .shot-browser,
+.work-card-cover--bakery-forecast .shot-browser,
+.work-card-cover--job-compare .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
