@@ -6,7 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 WORK = os.path.join(HERE, 'work')
 NAMES = ['shogo-6items-sample', 'iryo-shogo-sample', 'survey-input-sample',
-         'buppan-input-sample', 'inquiry-log-sample', 'koumuten-jimu-sample']
+         'buppan-input-sample', 'inquiry-log-sample', 'koumuten-jimu-sample',
+         'buppan-renkei-sample-4', 'buppan-renkei-sample-3', 'buppan-renkei-sample-5']
 
 # 1. 作品ページの画像（そのままの大きさで webp にする）
 for n in NAMES:

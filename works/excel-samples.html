@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Excel・スプレッドシートの見本集 | TOMORU</title>
-  <meta name="description" content="データの照合・入力・管理表など、事務の作業を想定して作ったExcelの見本6つ。食い違いや入れ忘れに自動で色がつき、迷ったところは理由を書き残せる形にしています。データはすべて架空で、ファイルはそのままダウンロードできます。">
+  <meta name="description" content="データの照合・入力・管理表など、事務の作業を想定して作ったExcelの見本7つ。食い違いや入れ忘れに自動で色がつき、迷ったところは理由を書き残せる形にしています。データはすべて架空で、ファイルはそのままダウンロードできます。">
   <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=20261213a">
+  <link rel="stylesheet" href="../style.css?v=20261213b">
   <!-- Googleアナリティクス（GA4） -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
   <script>
@@ -46,6 +46,7 @@
           <li>データの照合</li>
           <li>入力・転記</li>
           <li>管理表</li>
+          <li>在庫と利益の集計</li>
           <li>見本（架空のデータ）</li>
         </ul>
       </div>
@@ -153,6 +154,31 @@
             <p class="sample-download"><a href="files/koumuten-jimu-sample.xlsx" download>Excelファイルをダウンロード（koumuten-jimu-sample.xlsx）</a></p>
           </div>
 
+          <!-- 見本7：物販の仕入れ・販売・在庫をつなぐ -->
+          <div class="work-section sample-block">
+            <h2>7. 物販の仕入れ・販売・在庫をつなぐ表（6シート）</h2>
+            <figure class="shot shot--wide shot--excel">
+              <img src="../images/works/excel-samples-buppan-renkei-4.webp" alt="商品ごとの仕入れ数・販売数・在庫数・平均仕入れ単価・在庫金額が自動で出て、要発注の行は黄色、在庫切れの行は赤になっている在庫の一覧" loading="lazy" decoding="async" width="905" height="261">
+              <figcaption>在庫のシート（すべて自動）。発注点以下は黄色、在庫切れは赤になります。</figcaption>
+            </figure>
+            <figure class="shot shot--wide shot--excel">
+              <img src="../images/works/excel-samples-buppan-renkei-3.webp" alt="販売の記録。商品コードを選ぶと商品名と販売単価が入り、売上・手数料・仕入れ原価・利益が自動で計算され、赤字の注文が赤くなっている表" loading="lazy" decoding="async" width="1105" height="243">
+              <figcaption>販売のシート。送料で赤字になった注文が赤くなります。表は実際の大きさで、横にスクロールできます。</figcaption>
+            </figure>
+            <figure class="shot shot--wide shot--excel">
+              <img src="../images/works/excel-samples-buppan-renkei-5.webp" alt="11月と12月の注文数・売上・手数料・送料・仕入れ原価・利益・利益率が自動で集計された表" loading="lazy" decoding="async" width="713" height="153">
+              <figcaption>月別の集計のシート（すべて自動）</figcaption>
+            </figure>
+            <p>
+              別々になりがちな「仕入れ」「販売」「在庫」「月別の集計」を、1つのファイルでつなぎました。入力するのは、仕入れと販売の2つのシートだけです。商品コードを選ぶと商品名や販売単価が入り、在庫数・平均仕入れ単価・利益・月ごとの利益率は、関数で自動で出ます。
+            </p>
+            <p>
+              Googleスプレッドシートに入れた場合は、GAS（Google Apps Script）で、毎朝在庫のシートを見て「要発注・在庫切れ」の商品をメールで知らせるしくみも足せます。そのコードも作り、見出しの名前で列を探すので列の順番を変えても動くことを、テストで確かめました。
+            </p>
+            <p class="sample-download"><a href="files/buppan-renkei-sample.xlsx" download>Excelファイルをダウンロード（buppan-renkei-sample.xlsx）</a></p>
+            <p class="sample-download"><a href="https://github.com/tomoy11534-design/my-portfolio/blob/main/tools/excel-samples/gas/stock-alert.gs" target="_blank" rel="noopener">在庫のお知らせのコード（GAS）を見る</a></p>
+          </div>
+
           <div class="work-section">
             <h2>工夫したポイント</h2>
             <p>
@@ -170,6 +196,7 @@
             <li>Excel</li>
             <li>条件付き書式</li>
             <li>入力規則</li>
+            <li>GAS</li>
             <li>Python（openpyxl）</li>
             <li>Claude Code</li>
           </ul>
