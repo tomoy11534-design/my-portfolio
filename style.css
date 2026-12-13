@@ -2575,3 +2575,43 @@ h3 {
 .work-sidebar--remittance-template .work-sidebar-label::before { background: #2e7d4f; }
 .work-hero--survey-notify, .work-sidebar--survey-notify::before { background: linear-gradient(135deg, #9a78c8, #55307f); }
 .work-sidebar--survey-notify .work-sidebar-label::before { background: #6b3fa0; }
+
+/* ===== Excel・スプレッドシートの見本集（募集への応募で作った見本6つ） ===== */
+.work-card-cover--excel-samples {
+  background-color: #1d6f42;
+  background-image: linear-gradient(135deg, #e6f3ea 0%, #8fc7a4 45%, #1d6f42 100%);
+}
+.work-card--excel-samples .work-card-tag { background: rgba(29, 111, 66, 0.12); color: #175a36; }
+.work-card--excel-samples .work-card-more { color: #1d6f42; }
+.work-card-cover--excel-samples .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+/* 詳しいページの色 */
+.work-hero--excel-samples, .work-sidebar--excel-samples::before { background: linear-gradient(135deg, #4fa874, #175a36); }
+.work-sidebar--excel-samples .work-sidebar-label::before { background: #1d6f42; }
+
+/* 見本ごとのまとまり：横に長いExcelの画像は、スマホでは横にスクロールして見る */
+.shot--excel {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.shot--excel img {
+  width: auto;
+  max-width: none;
+  border-radius: 6px;
+}
+/* 画像の下の「横にスクロールできます」の案内 */
+.shot--excel figcaption { font-size: 0.8rem; }
+.sample-download a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #e6f3ea;
+  color: #175a36;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.sample-download a:hover { background: #cfe8d8; }
