@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel・スプレッドシートの見本集 | TOMORU</title>
+  <meta name="description" content="データの照合・入力・管理表など、事務の作業を想定して作ったExcelの見本6つ。食い違いや入れ忘れに自動で色がつき、迷ったところは理由を書き残せる形にしています。データはすべて架空で、ファイルはそのままダウンロードできます。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261213a">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--excel-samples">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>Excel・スプレッドシートの見本集</h1>
+        <p class="work-hero-lead">
+          データの照合、紙やPDFからの入力、問い合わせや予約の管理など、事務の作業を想定して作ったExcelの見本です。募集に応募するときに、「実際にはこう仕上げます」と見ていただくために作りました。名前・会社・金額などは、すべて架空のデータです。各見本のファイルは、そのままダウンロードして開けます。
+        </p>
+        <ul class="tag-list">
+          <li>データの照合</li>
+          <li>入力・転記</li>
+          <li>管理表</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <div class="work-section">
+            <h2>どの見本にも入れていること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>気になる所に色がつく</h3>
+                <p>食い違い・入れ忘れ・期限切れ・要確認の行には、条件付き書式で自動で色がつく。表を上から目で追わなくても、見るべき所がわかる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>迷った理由を書き残す</h3>
+                <p>読めない文字や判断に迷う所は、勝手に決めずに「確認してほしいこと」の欄に理由を書く。あとから見た人が、すぐに判断できる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>入力の形をそろえる</h3>
+                <p>選ぶ欄はプルダウン（入力規則）にして、表記ゆれを防ぐ。件数や合計は関数で数え、手で数え直さなくてよい。</p>
+              </div>
+              <div class="feature-card">
+                <h3>手順のシートつき</h3>
+                <p>どの順で作業し、どこを確かめたかを別のシートにまとめる。引き継いだ人でも同じやり方で続けられる。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 見本1：照合チェック表 -->
+          <div class="work-section sample-block">
+            <h2>1. 照合チェック表（6項目）</h2>
+            <figure class="shot shot--wide shot--excel">
+              <img src="../images/works/excel-samples-shogo-6items.webp" alt="資料の記載と入力済みデータを6項目並べ、食い違いの3行に色がつき、下に返信用の一覧が出ている表" loading="lazy" decoding="async" width="657" height="327">
+            </figure>
+            <p>
+              資料の正しい記載と、すでに入力されたデータを並べると、食い違いに自動で色がつきます。空白や全角・半角のちがいは同じとみなすので、本当の食い違いだけが残ります。下には、食い違った所だけを並べた「返信用の一覧」を作り、そのまま報告に使えるようにしました。
+            </p>
+            <p class="sample-download"><a href="files/shogo-6items-sample.xlsx" download>Excelファイルをダウンロード（shogo-6items-sample.xlsx）</a></p>
+          </div>
+
+          <!-- 見本2：公開データの照合 -->
+          <div class="work-section sample-block">
+            <h2>2. 先月と今月のデータの照合</h2>
+            <figure class="shot shot--wide shot--excel">
+              <img src="../images/works/excel-samples-iryo-shogo.webp" alt="医療機関コードで先月と今月のデータを突き合わせ、変更・新規・廃止の行を色分けし、変わった項目と変更前の値を並べた表" loading="lazy" decoding="async" width="1697" height="165">
+              <figcaption>表は実際の大きさです。横にスクロールすると右側も見られます。</figcaption>
+            </figure>
+            <p>
+              毎月公開される一覧と、手元の一覧をコードで突き合わせ、「変更・新規・廃止?」に分けます。変わった項目と変更前の値も並べるので、何をどう直したかがあとから追えます。今月の一覧から消えたものは、すぐに消さず「要確認」にしました。
+            </p>
+            <p class="sample-download"><a href="files/iryo-shogo-sample.xlsx" download>Excelファイルをダウンロード（iryo-shogo-sample.xlsx）</a></p>
+          </div>
+
+          <!-- 見本3：紙アンケートの入力 -->
+          <div class="work-section sample-block">
+            <h2>3. 紙アンケートの入力シート</h2>
+            <figure class="shot shot--wide shot--excel">
+              <img src="../images/works/excel-samples-survey-input.webp" alt="アンケートの回答を1人1行で入力し、読めない文字や空欄、丸が2つある行に色がつき、確認してほしいことが書かれた表" loading="lazy" decoding="async" width="1281" height="273">
+              <figcaption>表は実際の大きさです。横にスクロールすると右側も見られます。</figcaption>
+            </figure>
+            <p>
+              PDFの何ページ目かを一緒に記録し、原本とすぐに見比べられるようにしています。読めない文字・空欄・丸が2つある回答は、入力を推測せずに「要確認」の印をつけ、理由を書き残します。件数のチェック用シートで、入力漏れがないかも確かめられます。
+            </p>
+            <p class="sample-download"><a href="files/survey-input-sample.xlsx" download>Excelファイルをダウンロード（survey-input-sample.xlsx）</a></p>
+          </div>
+
+          <!-- 見本4：物販の出品データ -->
+          <div class="work-section sample-block">
+            <h2>4. 物販の出品データ</h2>
+            <figure class="shot shot--wide shot--excel">
+              <img src="../images/works/excel-samples-buppan-input.webp" alt="仕入れ先の商品情報、仕入れ値と販売価格、自動で計算された利益、在庫、出品してよいかの判定と理由が並んだ表" loading="lazy" decoding="async" width="1401" height="273">
+              <figcaption>表は実際の大きさです。横にスクロールすると右側も見られます。</figcaption>
+            </figure>
+            <p>
+              仕入れ先の商品情報を決まった形で書き写し、利益は自動で計算します。出品してよいかを「OK／要相談／NG」で分け、ブランド品に似た名前や表示の確認できない商品は、理由を添えて「要相談」にしました。利益が少ない商品にも色がつきます。
+            </p>
+            <p class="sample-download"><a href="files/buppan-input-sample.xlsx" download>Excelファイルをダウンロード（buppan-input-sample.xlsx）</a></p>
+          </div>
+
+          <!-- 見本5：問い合わせの対応記録 -->
+          <div class="work-section sample-block">
+            <h2>5. 問い合わせの対応記録</h2>
+            <figure class="shot shot--wide shot--excel">
+              <img src="../images/works/excel-samples-inquiry-log.webp" alt="問い合わせを1件1行で記録し、受付日・経路・分類・対応した内容・状態・次にやること・期限が並び、まだ終わっていない行に色がついた表" loading="lazy" decoding="async" width="1241" height="201">
+              <figcaption>表は実際の大きさです。横にスクロールすると右側も見られます。</figcaption>
+            </figure>
+            <p>
+              だれが見ても「いつ・何の・どう対応したか・次にやること」がわかる形にしました。完了していない行には色がつき、期限も並べています。分類ごとの件数は集計のシートに出るので、よくある質問づくりにも使えます。
+            </p>
+            <p class="sample-download"><a href="files/inquiry-log-sample.xlsx" download>Excelファイルをダウンロード（inquiry-log-sample.xlsx）</a></p>
+          </div>
+
+          <!-- 見本6：工務店の事務 -->
+          <div class="work-section sample-block">
+            <h2>6. 工務店の事務の管理表（5シート）</h2>
+            <figure class="shot shot--wide shot--excel">
+              <img src="../images/works/excel-samples-koumuten-jimu.webp" alt="見学会と相談会の予約を並べ、確認メールが未送信の行に色がつき、右側に会ごとの予約人数と定員が自動で数えられている表" loading="lazy" decoding="async" width="1321" height="147">
+              <figcaption>表は実際の大きさです。横にスクロールすると右側も見られます。</figcaption>
+            </figure>
+            <p>
+              問い合わせ・見学会の予約・見積と請求・工事の日程・返信のひな形を、1つのファイルの5つのシートにまとめました。画像は予約のシートで、会ごとの人数を自動で数え、定員をこえたり確認メールが未送信だったりすると色がつきます。入金の期限を過ぎた請求や、送り忘れのご案内にも色がつきます。
+            </p>
+            <p class="sample-download"><a href="files/koumuten-jimu-sample.xlsx" download>Excelファイルをダウンロード（koumuten-jimu-sample.xlsx）</a></p>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              入力や照合の仕事でいちばん困るのは、「間違えたまま気づかないこと」だと考えています。そこで、どの見本でも、きれいに埋めることより、あやしい所を目立たせることを優先しました。
+            </p>
+            <p>
+              また、計算や色をつけるしくみには、IF・COUNTIF・SUMIF など、Googleスプレッドシートにもある基本の関数だけを使っています。マクロは使っていないので、ファイルを開くときに警告も出ません。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--excel-samples">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Excel</li>
+            <li>条件付き書式</li>
+            <li>入力規則</li>
+            <li>Python（openpyxl）</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">表の形の設計・関数・色のつけ方・入力規則・手順のシートまで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="survey-notify.html">← 前の作品：アンケートの回答通知</a>
+        <a href="../index.html#works">作品一覧へ →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
