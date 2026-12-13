@@ -2615,3 +2615,5 @@ h3 {
   text-decoration: none;
 }
 .sample-download a:hover { background: #cfe8d8; }
+/* 1つの見本に画像が何枚かあるときは、間をあける */
+.shot--excel + .shot--excel { margin-top: 18px; }

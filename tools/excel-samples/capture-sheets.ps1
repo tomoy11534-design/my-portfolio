@@ -15,7 +15,10 @@ $targets = @(
   @('survey-input-sample',  '入力シート',    'A1:J11'),
   @('buppan-input-sample',  '出品データ',    'A1:K12'),
   @('inquiry-log-sample',   '対応記録',      'A1:J9'),
-  @('koumuten-jimu-sample', '2_見学会の予約', 'A1:L7')
+  @('koumuten-jimu-sample', '2_見学会の予約', 'A1:L7'),
+  @('buppan-renkei-sample', '4_在庫',        'A1:I13'),
+  @('buppan-renkei-sample', '3_販売',        'A1:K12'),
+  @('buppan-renkei-sample', '5_月別の集計',  'A1:H7')
 )
 
 $excel = New-Object -ComObject Excel.Application
@@ -36,7 +39,9 @@ try {
     $img = [System.Windows.Forms.Clipboard]::GetImage()
     if ($img -eq $null) { Write-Output ("失敗: " + $t[0]) }
     else {
-      $png = Join-Path $out ($t[0] + ".png")
+      $name = $t[0]
+      if ($t[0] -eq 'buppan-renkei-sample') { $name = $t[0] + '-' + $t[1].Substring(0,1) }
+      $png = Join-Path $out ($name + ".png")
       $img.Save($png, [System.Drawing.Imaging.ImageFormat]::Png)
       Write-Output ("保存: " + $png + " (" + $img.Width + "x" + $img.Height + ")")
     }
