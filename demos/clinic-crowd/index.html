@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>みどりの森クリニック 混雑状況（見本）</title>
+<link rel="stylesheet" href="style.css?v=20261215a">
+</head>
+<body>
+
+<!-- ポートフォリオ用の見本であることの案内 -->
+<div class="demo-note">
+  患者さんがスマホで見る画面の見本です。クリニックは架空です。
+  <a href="staff.html" target="_blank">受付用の画面を別タブで開く</a>と、押したボタンがこの画面にすぐ反映されます。
+</div>
+
+<div class="wrap">
+  <header class="clinic-head">
+    <h1 id="clinic-name"></h1>
+    <p>内科・小児科</p>
+  </header>
+
+  <!-- 混雑状況 -->
+  <section class="card" aria-live="polite">
+    <h2>ただいまの混雑状況</h2>
+    <div id="depts"></div>
+    <p class="updated" id="updated"></p>
+  </section>
+
+  <!-- 診療時間 -->
+  <section class="card">
+    <h2>受付時間</h2>
+    <ul class="info-list" id="hours"></ul>
+  </section>
+
+  <!-- 電話・予約・Instagram -->
+  <div class="btn-row">
+    <a class="link-btn primary" id="tel" href="#">📞 電話する</a>
+    <a class="link-btn" id="reserve" href="#">🗓 Web予約はこちら</a>
+    <a class="link-btn" id="insta" href="#" target="_blank" rel="noopener">📷 公式Instagram</a>
+  </div>
+
+  <!-- 見本用：時刻を変えて自動の「受付終了」を試す -->
+  <div class="trial">
+    <b>見本用：時刻を変えて試す</b><br>
+    <select id="t-day">
+      <option value="1">月</option><option value="2">火</option><option value="3">水</option>
+      <option value="4">木</option><option value="5">金</option><option value="6">土</option><option value="0">日</option>
+    </select>
+    <input type="time" id="t-time" value="10:15">
+    <button type="button" id="t-set">この時刻にする</button>
+    <button type="button" id="t-reset">今の時刻に戻す</button>
+    <div id="t-now"></div>
+  </div>
+
+  <p class="foot">※混雑状況は目安です。急な体調の変化はお電話でご相談ください。</p>
+</div>
+
+<script src="app.js?v=20261215a"></script>
+<script>
+// 患者さん用の画面を描く
+function render() {
+  document.getElementById('clinic-name').textContent = CLINIC.name;
+  const box = document.getElementById('depts');
+  box.innerHTML = '';
+  let lastHm = null;
+
+  CLINIC.depts.forEach(dept => {
+    const cur = current(dept.id);
+    const st = statusOf(cur.status);
+    const row = document.createElement('div');
+    row.className = 'dept';
+    const name = document.createElement('span');
+    name.className = 'dept-name';
+    name.textContent = dept.label;
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + st.cls;
+    badge.textContent = st.label;
+    row.append(name, badge);
+    box.append(row);
+    // 受付の人が押した時刻だけを「更新」として数える
+    if (!cur.auto && cur.hm && (!lastHm || cur.hm > lastHm)) lastHm = cur.hm;
+  });
+
+  // 更新時刻：時間外は次の受付開始を案内する
+  const info = openInfo(now());
+  const up = document.getElementById('updated');
+  if (!info.open) {
+    up.textContent = info.dayOff ? '本日は休診日です'
+      : info.next ? '本日の受付は ' + info.next + ' からです' : '本日の受付は終了しました';
+  } else if (lastHm) {
+    up.textContent = lastHm + ' 更新';
+  } else {
+    // まだ誰も押していない枠は、受付が始まった時刻を出す
+    up.textContent = info.start + ' 受付開始';
+  }
+
+  document.getElementById('t-now').textContent =
+    '今の設定：' + '日月火水木金土'[now().getDay()] + '曜 ' + hhmm(now());
+}
+
+// 固定の案内（時間・リンク）
+document.getElementById('hours').innerHTML = CLINIC.hoursText.map(t => '<li>' + t + '</li>').join('');
+document.getElementById('tel').href = 'tel:' + CLINIC.tel;
+document.getElementById('reserve').href = CLINIC.reserve;
+document.getElementById('insta').href = CLINIC.instagram;
+
+// 見本用の時刻操作
+document.getElementById('t-set').onclick = () => {
+  localStorage.setItem(TIME_KEY, document.getElementById('t-day').value + ',' + document.getElementById('t-time').value);
+  render();
+};
+document.getElementById('t-reset').onclick = () => {
+  localStorage.removeItem(TIME_KEY);
+  render();
+};
+
+render();
+watch(render);
+</script>
+</body>
+</html>

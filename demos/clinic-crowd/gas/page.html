@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<style>
+  /* 見本（demos/clinic-crowd/style.css）と同じ見た目を、1ファイルにまとめたもの */
+  body { margin: 0; background: #f4f7f5; color: #23302a; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-height: 1.6; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
+  .wide { max-width: 960px; }
+  h1 { font-size: 22px; text-align: center; margin: 16px 0 4px; }
+  .sub { text-align: center; color: #5d6b64; font-size: 13px; margin: 0; }
+  .card { background: #fff; border: 1px solid #dbe3de; border-radius: 14px; padding: 16px; margin-top: 14px; }
+  .card h2 { margin: 0 0 10px; font-size: 15px; color: #5d6b64; }
+  .dept { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid #dbe3de; }
+  .dept:first-child { border-top: none; }
+  .dept b { font-size: 18px; }
+  .badge { min-width: 150px; padding: 10px 14px; border-radius: 999px; color: #fff; font-size: 17px; font-weight: bold; text-align: center; }
+  .aki { background: #2e8b57; } .yaya { background: #d99a00; } .konzatsu { background: #c8412f; } .shuryo { background: #6f7773; }
+  .updated { text-align: right; font-size: 13px; color: #5d6b64; margin: 8px 0 0; }
+  ul { margin: 0; padding-left: 0; list-style: none; }
+  .btn { display: block; margin-top: 10px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid #dbe3de; color: #23302a; font-weight: bold; text-align: center; text-decoration: none; }
+  .btn.primary { background: #2e8b57; color: #fff; border-color: #2e8b57; }
+  .grid { display: grid; gap: 16px; }
+  @media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .st { width: 100%; min-height: 64px; margin-top: 10px; border: 4px solid transparent; border-radius: 14px; color: #fff; font-size: 22px; font-weight: bold; opacity: .55; cursor: pointer; }
+  .st.on { opacity: 1; border-color: #23302a; box-shadow: 0 0 0 3px #fff inset; }
+  .st.on::before { content: "● "; }
+  .msg { padding: 10px; background: #f1f1f1; border-radius: 10px; font-size: 14px; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #23302a; color: #fff; padding: 12px 16px; border-radius: 12px; display: flex; gap: 12px; align-items: center; }
+  .toast button { font-size: 16px; padding: 8px 12px; border: none; border-radius: 8px; background: #ffe08a; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">読み込み中…</div>
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">元に戻す</button></div>
+
+<script>
+// サーバー（code.gs）から渡された画面の種類と合言葉
+const MODE = <?= mode ?>;
+const KEY = <?= key ?>;
+const ORDER = ['aki', 'yaya', 'konzatsu', 'shuryo'];
+const LABEL = { aki: '空いています', yaya: 'やや混雑', konzatsu: '混雑しています', shuryo: '受付終了' };
+let undo = null;
+let timer = null;
+
+// 文字をHTMLとして安全に入れる
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function load() {
+  google.script.run.withSuccessHandler(draw).getView();
+}
+
+function draw(v) {
+  const app = document.getElementById('app');
+  if (MODE === 'staff') {
+    app.className = 'wrap wide';
+    app.innerHTML = '<h1>混雑状況の切りかえ（受付用）</h1><p class="sub">' + esc(v.now) + ' 現在</p><div class="grid">' +
+      v.depts.map(d => '<section class="card"><h2 style="font-size:22px;color:#23302a">' + esc(d.label) + '</h2>' +
+        '<p>いまの表示：<b>' + esc(d.text) + '</b></p>' +
+        (v.open ? '' : '<div class="msg">' + (v.dayOff ? '本日は休診日のため' : '受付時間外のため') + '、自動で「受付終了」です。' + (v.next ? '（' + esc(v.next) + ' から切りかえできます）' : '') + '</div>') +
+        ORDER.map(s => '<button class="st ' + s + (s === d.status ? ' on' : '') + '" data-d="' + esc(d.id) + '" data-s="' + s + '" data-b="' + esc(d.status) + '" data-l="' + esc(d.label) + '"' + (v.open ? '' : ' disabled') + '>' + LABEL[s] + '</button>').join('') +
+        '</section>').join('') + '</div>';
+    app.querySelectorAll('.st').forEach(b => b.onclick = () => press(b.dataset));
+  } else {
+    const c = v.clinic;
+    const last = v.depts.map(d => d.hm).filter(Boolean).sort().pop();
+    app.innerHTML = '<h1>' + esc(c.name) + '</h1><p class="sub">内科・小児科</p>' +
+      '<section class="card"><h2>ただいまの混雑状況</h2>' +
+      v.depts.map(d => '<div class="dept"><b>' + esc(d.label) + '</b><span class="badge ' + d.status + '">' + esc(d.text) + '</span></div>').join('') +
+      '<p class="updated">' + (v.open ? (last ? esc(last) + ' 更新' : esc(v.start) + ' 受付開始') : v.dayOff ? '本日は休診日です' : (v.next ? '本日の受付は ' + esc(v.next) + ' からです' : '本日の受付は終了しました')) + '</p></section>' +
+      '<section class="card"><h2>受付時間</h2><ul>' + c.hoursText.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></section>' +
+      '<a class="btn primary" href="tel:' + esc(c.tel) + '">📞 電話する</a>' +
+      (c.reserve ? '<a class="btn" href="' + esc(c.reserve) + '">🗓 Web予約はこちら</a>' : '') +
+      '<a class="btn" href="' + esc(c.instagram) + '" target="_blank">📷 公式Instagram</a>';
+  }
+}
+
+// 受付のボタン：押したらすぐ保存し、10秒間「元に戻す」を出す
+function press(ds) {
+  if (ds.s === ds.b) return;
+  google.script.run.withSuccessHandler(v => {
+    draw(v);
+    undo = { d: ds.d, b: ds.b };
+    document.getElementById('tmsg').textContent = ds.l + 'を「' + LABEL[ds.s] + '」にしました';
+    document.getElementById('toast').hidden = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => document.getElementById('toast').hidden = true, 10000);
+  }).withFailureHandler(e => alert(e.message)).setStatus(KEY, ds.d, ds.s);
+}
+
+document.getElementById('undo').onclick = () => {
+  if (!undo) return;
+  google.script.run.withSuccessHandler(draw).setStatus(KEY, undo.d, undo.b);
+  undo = null;
+  document.getElementById('toast').hidden = true;
+};
+
+load();
+// 患者さん用は30秒ごと、受付用は60秒ごとに読み直す
+setInterval(load, MODE === 'staff' ? 60000 : 30000);
+</script>
+</body>
+</html>
