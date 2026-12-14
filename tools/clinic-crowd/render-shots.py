@@ -83,8 +83,17 @@ img1.save(os.path.join(out_dir, 'clinic-crowd-1.webp'), quality=88)
 img2.save(os.path.join(out_dir, 'clinic-crowd-2.webp'), quality=88)
 
 # トップのカード用：患者さん用の画面（混雑中）を切り出す
-p = Image.open(os.path.join(WORK, 'p-busy-cut.png')).crop((0, 0, 480, 520))
-cover = Image.new('RGB', (1200, 624), '#eef3f0')
-cover.paste(p.resize((528, 572)), (336, 52))
+# 見本と同じ色・形で、クリニック名と混雑状況だけを大きく描く（ぼやけないよう写真の拡大はしない）
+COVER = '''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../demos/clinic-crowd/style.css">
+<style>html,body{margin:0;width:1200px;height:624px;overflow:hidden}body{background:#f4f7f5;padding:56px 150px;box-sizing:border-box}
+h1{margin:0;text-align:center;font-size:44px}.s{text-align:center;color:#5d6b64;font-size:24px;margin:6px 0 30px}
+.card{padding:26px 40px;border-radius:24px}.card h2{font-size:26px}.dept{padding:22px 0}.dept-name{font-size:40px}
+.badge{font-size:34px;min-width:300px;padding:14px 30px}</style></head><body>
+<h1>みどりの森クリニック</h1><p class="s">内科・小児科</p>
+<section class="card"><h2>ただいまの混雑状況</h2>
+<div class="dept"><span class="dept-name">内科</span><span class="badge s-konzatsu">混雑しています</span></div>
+<div class="dept"><span class="dept-name">小児科</span><span class="badge s-yaya">やや混雑</span></div></section></body></html>'''
+open(os.path.join(WORK, 'cover.html'), 'w', encoding='utf-8').write(COVER)
+cover = shoot('cover', 1200, 624).crop((0, 0, 1200, 624))
 cover.save(os.path.join(ROOT, 'images', 'covers', 'clinic-crowd.webp'), quality=88)
 print('ok', img1.size, img2.size, cover.size)
