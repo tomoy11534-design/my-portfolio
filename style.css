@@ -2617,3 +2617,18 @@ h3 {
 .sample-download a:hover { background: #cfe8d8; }
 /* 1つの見本に画像が何枚かあるときは、間をあける */
 .shot--excel + .shot--excel { margin-top: 18px; }
+
+/* ===== 問い合わせの返事忘れ防止（見本・データは架空） ===== */
+.work-card-cover--inquiry-tracker {
+  background-color: #2f7d6d;
+  background-image: linear-gradient(135deg, #e2f3ee 0%, #8cc9b9 45%, #2f7d6d 100%);
+}
+.work-card--inquiry-tracker .work-card-tag { background: rgba(47, 125, 109, 0.12); color: #245f53; }
+.work-card--inquiry-tracker .work-card-more { color: #2f7d6d; }
+.work-card-cover--inquiry-tracker .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+.work-hero--inquiry-tracker, .work-sidebar--inquiry-tracker::before { background: linear-gradient(135deg, #5ba896, #245f53); }
+.work-sidebar--inquiry-tracker .work-sidebar-label::before { background: #2f7d6d; }

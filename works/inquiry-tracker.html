@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>問い合わせの返事忘れ防止 | TOMORU</title>
+  <meta name="description" content="Googleフォームに届いた問い合わせを受付番号つきで一覧にし、種類ごとに担当者を決めて知らせ、返事が24時間以上止まっているものを毎朝まとめて知らせる仕組みの見本。架空の英会話教室で、本物のGoogleで動かして作りました。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261215a">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--inquiry-tracker">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>問い合わせの返事忘れ防止</h1>
+        <p class="work-hero-lead">
+          Googleフォームに届いた問い合わせを、受付番号つきで一覧にためて、種類ごとに決めた担当者へすぐ知らせます。返事が24時間以上止まっているものは赤くなり、毎朝8時に担当者ごとにまとめて知らせます。GAS（ガス：Googleの無料の自動化の仕組み）で作り、毎月の費用はかかりません。架空の英会話教室で、本物のGoogleで動かして作った見本です。
+        </p>
+        <ul class="tag-list">
+          <li>Googleフォーム</li>
+          <li>スプレッドシート</li>
+          <li>GAS</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/inquiry-tracker-1.webp" alt="問い合わせ一覧の表。受付番号・受信日時・お名前・種類・内容・担当・状態・最終更新・経過時間が並び、24時間以上止まっている4件の行が赤く、返信済みと完了の行は灰色の文字になっている" loading="lazy" decoding="async">
+                <figcaption>問い合わせ一覧（本物のシートで動かした結果。いちばん下の行はフォームから送って自動で入ったもの）</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/inquiry-tracker-2.webp" alt="担当者に届く2つの知らせ。左は新しい問い合わせが届いたときの知らせ、右は毎朝8時に届く、返事が止まっている問い合わせ2件のまとめ" loading="lazy" decoding="async">
+                <figcaption>担当者に届く知らせ（届いたとき・毎朝8時のまとめ）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              小さな会社や教室では、問い合わせが届いても「誰が返事をするか」が決まっていなかったり、「あとで返そう」と思ったまま忘れたりすることがあります。フォームの回答のシートを毎日見るのも手間です。そこで、届いたら担当者に知らせ、返事が止まっていれば翌朝もう一度知らせる形を作りました。教室・生徒はすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>受付番号つきで一覧にする</h3>
+                <p>フォームが送られると「Q-20261215-003」のような、日付とその日の何件目かが分かる番号をつけて1行ふやす。電話で聞かれても番号で探せる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>種類で担当者を決めて知らせる</h3>
+                <p>「料金なら森さん、振替なら川口さん」のような表を「担当」シートに書いておくと、自動で担当が入り、その人にメールが届く。</p>
+              </div>
+              <div class="feature-card">
+                <h3>止まっているものを毎朝知らせる</h3>
+                <p>未対応・対応中のまま24時間以上たったものを、毎朝8時に担当者ごとにまとめて知らせる。時間は「設定」シートで変えられる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>色で一目で分かる</h3>
+                <p>状態はプルダウンで選ぶだけ。12時間で黄色、24時間で赤になり、返信済み・完了は灰色の文字になる。状態を変えると最終更新の時刻も自動で入る。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              試すときに間違ってメールが出ないよう、「設定」シートの「メールを送る」を「はい」にするまでは送らず、送る予定だった内容を「通知の記録」シートに残すだけにしました。見本の画像のメールも、この記録から作っています。
+            </p>
+            <p>
+              担当や時間の決まりはシートに書く形にしたので、人が入れかわっても、コードを直さずに使い続けられます。フォームが2件同時に届いても、受付番号が重ならないようにしています。
+            </p>
+            <p>
+              受付番号や「止まっているもの」の選び方は、先にパソコンの中でテストしてから、本物のGoogleスプレッドシートとフォームで動かしました。フォームから1件送る確かめで、行が1001行目に入ってしまう不具合が見つかったので直し、もう一度送って正しく入ることを確かめています。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--inquiry-tracker">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Googleフォーム</li>
+            <li>Googleスプレッドシート</li>
+            <li>Google Apps Script</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">仕組みの設計・GASのコード・テスト・本物のGoogleでの動作の確認・見本の画像づくりまで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="survey-notify.html">← 前の作品：アンケートの回答通知</a>
+        <a href="excel-samples.html">次の作品：Excel・スプレッドシートの見本集 →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
