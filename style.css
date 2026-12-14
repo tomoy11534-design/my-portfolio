@@ -2632,3 +2632,18 @@ h3 {
 }
 .work-hero--inquiry-tracker, .work-sidebar--inquiry-tracker::before { background: linear-gradient(135deg, #5ba896, #245f53); }
 .work-sidebar--inquiry-tracker .work-sidebar-label::before { background: #2f7d6d; }
+
+/* ===== クリニックの混雑表示（見本・クリニックは架空） ===== */
+.work-card-cover--clinic-crowd {
+  background-color: #3b7bb0;
+  background-image: linear-gradient(135deg, #e3eff8 0%, #93bfdf 45%, #3b7bb0 100%);
+}
+.work-card--clinic-crowd .work-card-tag { background: rgba(59, 123, 176, 0.12); color: #2a5d87; }
+.work-card--clinic-crowd .work-card-more { color: #3b7bb0; }
+.work-card-cover--clinic-crowd .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+.work-hero--clinic-crowd, .work-sidebar--clinic-crowd::before { background: linear-gradient(135deg, #6aa3cf, #2a5d87); }
+.work-sidebar--clinic-crowd .work-sidebar-label::before { background: #3b7bb0; }

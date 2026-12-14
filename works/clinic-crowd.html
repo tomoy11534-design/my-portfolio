@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>クリニックの混雑表示 | TOMORU</title>
+  <meta name="description" content="受付の人がボタンを押すだけで、患者さんのスマホに「空いています」「やや混雑」「混雑しています」「受付終了」が出る仕組みの見本。受付時間外は押し忘れても自動で「受付終了」になります。クリニックは架空です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261215b">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--clinic-crowd">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>クリニックの混雑表示</h1>
+        <p class="work-hero-lead">
+          受付の人がボタンを1つ押すだけで、患者さんのスマホに「空いています」「やや混雑」「混雑しています」「受付終了」が出ます。受付時間外や休診日は、押し忘れても自動で「受付終了」になり、次の受付時間を案内します。内科・小児科のように、科ごとに分けて出せます。クリニックは架空の見本です。
+        </p>
+        <ul class="tag-list">
+          <li>スマホで見る画面</li>
+          <li>受付用のボタン</li>
+          <li>GAS</li>
+          <li>見本（架空のクリニック）</li>
+        </ul>
+        <a href="../demos/clinic-crowd/" class="button button-ghost work-hero-link" target="_blank" rel="noopener">見本を開く（架空のクリニック） ↗</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/clinic-crowd-1.webp" alt="患者さんがスマホで見る画面3つ。月曜10時15分は内科が赤の「混雑しています」、小児科が黄色の「やや混雑」。月曜12時30分の昼休みはどちらも「受付終了」で「本日の受付は15:00からです」。日曜はどちらも「受付終了」で「本日は休診日です」" loading="lazy" decoding="async">
+                <figcaption>患者さんがスマホで見る画面（受付中・昼休み・休診日）</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/clinic-crowd-2.webp" alt="受付用の画面。内科と小児科それぞれに「空いています」「やや混雑」「混雑しています」「受付終了」の4つの大きなボタンがあり、いま選ばれているボタンが濃い色で囲まれている。下に「内科を『混雑しています』にしました」と「元に戻す」ボタンが出ている" loading="lazy" decoding="async">
+                <figcaption>受付用の画面（押したあと10秒間「元に戻す」が出る）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              クリニックの「今どれくらい混んでいるか」をホームページやスマホで見られるようにしたい、という募集を見て作りました。受付は忙しいので、操作はボタンを押すだけにしました。押し忘れても困らないことを一番大事にしています。クリニックの名前・電話番号などはすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>ボタン1つで切りかえ</h3>
+                <p>受付のタブレットやスマホに、科ごとに4つの大きなボタンを出す。押すとすぐ患者さんの画面が変わる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>押し忘れても自動で「受付終了」</h3>
+                <p>昼休み・診療時間のあと・休診日は、自動で「受付終了」にして、「本日の受付は 15:00 からです」のように次の時間を案内する。</p>
+              </div>
+              <div class="feature-card">
+                <h3>午前の状態を午後に持ちこさない</h3>
+                <p>午前に「混雑」のまま閉めても、午後の受付は「空いています」から始まる。受付の人が朝や昼に戻す必要がない。</p>
+              </div>
+              <div class="feature-card">
+                <h3>押し間違いを直せる</h3>
+                <p>押したあと10秒間「元に戻す」が出る。受付時間外はボタンを押せないようにして、間違いを防ぐ。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              本番では、GAS（ガス：Googleの無料の自動化の仕組み）とGoogleスプレッドシートで動かす形にしました。患者さん用と受付用は同じ仕組みの2つの画面で、受付用は合言葉を知っている人だけが押せます。祝日はGoogleカレンダーの祝日で自動で休みにします。毎月の費用はかかりません。
+            </p>
+            <p>
+              時間の決まり（何時から何時が受付か、昼休み、休診日）は、先にパソコンの中でテストして確かめました。見本の画面には「時刻を変えて試す」をつけたので、昼休みや日曜の表示もその場で試せます。
+            </p>
+            <p>
+              画面を写真に撮って見直したとき、押す前から「元に戻す」が出ていたこと、誰も押していないのに「15:00 更新」と出ていたこと、日曜に「本日の受付は終了しました」と出ていたことに気づき、直しました。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--clinic-crowd">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>HTML / CSS / JavaScript</li>
+            <li>Google Apps Script</li>
+            <li>Googleスプレッドシート</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">画面の設計・見本の画面づくり・時間の決まりのテスト・本番用のGASのコードまで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="survey-notify.html">← 前の作品：アンケートの回答通知</a>
+        <a href="inquiry-tracker.html">次の作品：問い合わせの返事忘れ防止 →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
