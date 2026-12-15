@@ -21,6 +21,7 @@ const CAL_AVAIL = '【見本】ぽかぽかシッター 受付可';
 const CAL_LEDGER = '【見本】ぽかぽかシッター 予約台帳';
 const DAYS_AHEAD = 14;     // 空き状況ページに出す日数
 const MIN_BLOCK = 60;      // これより短い空きは出さない（分）
+const STEP = 15;           // 時間は15分刻みで選ぶ
 
 const BOOK_COLUMNS = ['予約番号', '受付日時', '判定', '日付', '開始', '終了', 'シッター', '保護者', 'メール', 'お子さま', '住所・メモ', '予定ID'];
 const REPORT_COLUMNS = ['受付日時', '予約番号', 'シッター', 'お子さまの様子', '写真のURL', '判断', '差し戻しの理由', '処理', '保護者のメール'];
@@ -83,6 +84,24 @@ function judge(req, avail, bookings) {
   if (clash) return 'dup';
   const inside = avail.some(a => a.date === req.date && a.sitter === req.sitter && a.start <= req.start && req.end <= a.end);
   return inside ? 'ok' : 'unconfirmed';
+}
+
+// 15分刻みに切り上げ・切り捨て
+function roundUp(min, step) { return Math.ceil(min / step) * step; }
+function roundDown(min, step) { return Math.floor(min / step) * step; }
+
+// 空きの帯 [a, b] の中で選べる開始時刻（最短 minLen 分は確保できるもの）
+function startOptions(block, step, minLen) {
+  const out = [];
+  for (let m = roundUp(block[0], step); m + minLen <= block[1]; m += step) out.push(m);
+  return out;
+}
+
+// 開始時刻 start に対して選べる終了時刻
+function endOptions(block, start, step, minLen) {
+  const out = [];
+  for (let m = start + minLen; m <= roundDown(block[1], step); m += step) out.push(m);
+  return out;
 }
 
 function ledgerTitle(kind, parent, start, end, sitter) {
@@ -171,6 +190,8 @@ function readCalendars_(from, to) {
 function doGet() {
   const t = HtmlService.createTemplateFromFile('page');
   t.data = JSON.stringify(slotView_());
+  // 時間の計算と事前入力URLは、ページ側でも同じ関数を使う
+  t.helpers = [toMin, fmt, roundUp, roundDown, startOptions, endOptions, prefillUrl].map(f => f.toString()).join('\n');
   return t.evaluate().setTitle('ぽかぽかシッター 空き状況（見本）')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
@@ -190,13 +211,12 @@ function slotView_() {
     const slots = [];
     sitters.forEach(sitter => {
       freeBlocks(avail, bookings, date, sitter, MIN_BLOCK).forEach(([a, b]) => {
-        slots.push({ sitter, start: fmt(a), end: fmt(b),
-          url: prefillUrl(s['予約フォームURL'], ids, { date: date, start: fmt(a), end: fmt(b), sitter: sitter }) });
+        if (startOptions([a, b], STEP, MIN_BLOCK).length) slots.push({ sitter, a, b, start: fmt(a), end: fmt(b) });
       });
     });
     if (slots.length) days.push({ date, label: Utilities.formatDate(d, Session.getScriptTimeZone(), 'M月d日') + '（' + '日月火水木金土'[d.getDay()] + '）', slots });
   }
-  return { days };
+  return { days, formUrl: s['予約フォームURL'], ids, step: STEP, minLen: MIN_BLOCK };
 }
 
 // ----- 予約フォームが送信されたとき -----
@@ -368,7 +388,8 @@ function setupSample() {
     memo: bf.addParagraphTextItem().setTitle('住所・ご要望')
   };
   // 事前入力のための entry 番号
-  const bIdsEntry = entryIds_(bf, bItems, ['date', 'start', 'end', 'sitter']);
+  // 保護者の情報も事前入力できるようにする（スマホに保存した情報を次回から自動で入れるため）
+  const bIdsEntry = entryIds_(bf, bItems, ['date', 'start', 'end', 'sitter', 'parent', 'mail', 'child', 'memo']);
 
   // 日報フォーム
   const rf = FormApp.create('【見本】ぽかぽかシッター 日報フォーム');
@@ -401,14 +422,16 @@ function setupSample() {
 // 事前入力URLから entry 番号を取り出す（項目IDと entry 番号はちがうことがあるため）
 function entryIds_(form, items, keys) {
   const resp = form.createResponse();
-  const sample = { date: new Date(2030, 0, 2), start: '10:00', end: '13:00', sitter: SAMPLE_SITTERS[0], id: 'X', note: 'X' };
+  const sample = { date: new Date(2030, 0, 2), start: '10:00', end: '13:00', sitter: SAMPLE_SITTERS[0], id: 'X', note: 'X',
+    parent: 'P_TEST', mail: 'M_TEST', child: 'C_TEST', memo: 'MEMO_TEST' };
   keys.forEach(k => {
     // addDateItem などで作った項目は、もう型つきなのでそのまま回答を作れる
     resp.withItemResponse(items[k].createResponse(sample[k]));
   });
   const url = resp.toPrefilledUrl();
   // entry.N=値 を1つずつ読み、入れた値と照らし合わせる
-  const want = { date: '2030-01-02', start: '10:00', end: '13:00', sitter: SAMPLE_SITTERS[0], id: 'X' };
+  const want = { date: '2030-01-02', start: '10:00', end: '13:00', sitter: SAMPLE_SITTERS[0], id: 'X',
+    parent: 'P_TEST', mail: 'M_TEST', child: 'C_TEST', memo: 'MEMO_TEST' };
   const out = {};
   url.split('?')[1].split('&').forEach(pair => {
     const m = pair.match(/^entry\.(\d+)=(.*)$/);
@@ -435,4 +458,4 @@ function deleteSample() {
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
 }
 
-if (typeof module !== 'undefined') module.exports = { toMin, fmt, parseAvailTitle, sitterFromLedgerTitle, subtract, freeBlocks, judge, ledgerTitle, bookingId, prefillUrl };
+if (typeof module !== 'undefined') module.exports = { toMin, fmt, parseAvailTitle, sitterFromLedgerTitle, subtract, freeBlocks, judge, ledgerTitle, bookingId, prefillUrl, roundUp, roundDown, startOptions, endOptions };
