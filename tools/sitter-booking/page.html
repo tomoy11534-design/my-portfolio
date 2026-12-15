@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<style>
+  /* 空き状況ページ（保護者用）。スマホで見やすい1列 */
+  body { margin: 0; background: #fbf7f1; color: #3a2e24; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif; line-height: 1.6; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 21px; text-align: center; margin: 12px 0 2px; }
+  .sub { text-align: center; color: #7a6a5c; font-size: 13px; margin: 0 0 8px; }
+  .day { background: #fff; border: 1px solid #eadfd2; border-radius: 14px; padding: 12px 14px; margin-top: 12px; }
+  .day h2 { font-size: 16px; margin: 0 0 6px; }
+  .slot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #f1e8dd; }
+  .slot:first-of-type { border-top: none; }
+  .time { font-size: 18px; font-weight: bold; }
+  .who { font-size: 13px; color: #7a6a5c; }
+  .go { flex: none; padding: 10px 14px; border-radius: 10px; background: #e07b39; color: #fff; font-weight: bold; text-decoration: none; }
+  .none { text-align: center; padding: 24px; color: #7a6a5c; }
+  .note { font-size: 12px; color: #7a6a5c; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ぽかぽかシッター 空き状況</h1>
+  <p class="sub">架空の会社の見本です。空いている時間だけを出しています</p>
+  <div id="list"></div>
+  <p class="note">※「この時間で依頼」を押すと、日付・時間・シッターが入った予約フォームが開きます。時間は空きの中で短くしてかまいません。送信後に運営が確認し、確定のご連絡をします。</p>
+</div>
+<script>
+// サーバー（code.gs）で計算した空き
+const DATA = JSON.parse(<?= data ?>);
+
+// 文字をHTMLとして安全に入れる
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+document.getElementById('list').innerHTML = DATA.days.length
+  ? DATA.days.map(d => '<section class="day"><h2>' + esc(d.label) + '</h2>' +
+      d.slots.map(s => '<div class="slot"><div><div class="time">' + esc(s.start) + '〜' + esc(s.end) + '</div><div class="who">シッター：' + esc(s.sitter) + '</div></div>' +
+        '<a class="go" href="' + esc(s.url) + '" target="_blank">この時間で依頼</a></div>').join('') + '</section>').join('')
+  : '<p class="none">いまご案内できる空きはありません</p>';
+</script>
+</body>
+</html>
