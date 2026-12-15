@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const m = { exports: {} };
 new Function('module', fs.readFileSync(path.join(__dirname, 'code.gs'), 'utf8'))(m);
-const { toMin, fmt, parseAvailTitle, sitterFromLedgerTitle, subtract, freeBlocks, judge, ledgerTitle, bookingId, prefillUrl } = m.exports;
+const { toMin, fmt, parseAvailTitle, sitterFromLedgerTitle, subtract, freeBlocks, judge, ledgerTitle, bookingId, prefillUrl, roundUp, roundDown, startOptions, endOptions } = m.exports;
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log('OK  ' + name); };
@@ -81,6 +81,39 @@ ok('事前入力つきフォームのURL', () => {
   const url = prefillUrl('https://docs.google.com/forms/d/e/XXX/viewform', { date: '11', start: '22', sitter: '33' },
     { date: '2026-12-16', start: '13:00', sitter: '佐藤', memo: '使わない' });
   assert.strictEqual(url, 'https://docs.google.com/forms/d/e/XXX/viewform?usp=pp_url&entry.11=2026-12-16&entry.22=13%3A00&entry.33=%E4%BD%90%E8%97%A4');
+});
+
+ok('15分刻みに切り上げ・切り捨て', () => {
+  assert.strictEqual(roundUp(550, 15), 555);     // 9:10 → 9:15
+  assert.strictEqual(roundUp(540, 15), 540);     // 9:00 はそのまま
+  assert.strictEqual(roundDown(1010, 15), 1005); // 16:50 → 16:45
+});
+
+ok('15分刻みの開始時刻（最短60分は確保）', () => {
+  // 9:00〜11:00 → 9:00, 9:15, … 10:00
+  assert.deepStrictEqual(startOptions([540, 660], 15, 60).map(fmt), ['09:00', '09:15', '09:30', '09:45', '10:00']);
+  // 予約の終わりが 10:10 のような半端な時間でも、10:15 から始まる
+  assert.deepStrictEqual(startOptions([610, 700], 15, 60).map(fmt), ['10:15', '10:30']);
+  // 60分とれない空きは、選べる時間がない
+  assert.deepStrictEqual(startOptions([540, 590], 15, 60), []);
+});
+
+ok('15分刻みの終了時刻', () => {
+  assert.deepStrictEqual(endOptions([540, 660], 540, 15, 60).map(fmt), ['10:00', '10:15', '10:30', '10:45', '11:00']);
+  assert.deepStrictEqual(endOptions([540, 655], 570, 15, 60).map(fmt), ['10:30', '10:45']);   // 10:55 までなら 10:45 まで
+  // 空きの中で選んだ時間は、判定でも「空きあり」になる
+  const st = startOptions([780, 1020], 15, 60)[3];   // 13:45
+  const en = endOptions([780, 1020], st, 15, 60)[2]; // 15:15
+  assert.strictEqual(judge({ date: '2026-12-16', start: st, end: en, sitter: '佐藤' }, avail, bookings), 'ok');
+});
+
+ok('保護者の情報も事前入力に入る（保存した情報を次回へ）', () => {
+  const ids = { date: '1', start: '2', end: '3', sitter: '4', parent: '5', mail: '6', child: '7', memo: '8' };
+  const url = prefillUrl('https://example.com/viewform', ids,
+    { parent: '山田', mail: 'yamada@example.com', child: 'はると 3歳', memo: '', date: '2026-12-16', start: '13:45', end: '15:15', sitter: '佐藤' });
+  assert.ok(url.indexOf('entry.5=%E5%B1%B1%E7%94%B0') > 0);
+  assert.ok(url.indexOf('entry.6=yamada%40example.com') > 0);
+  assert.ok(url.indexOf('entry.2=13%3A45') > 0 && url.indexOf('entry.3=15%3A15') > 0);
 });
 
 console.log('\n' + n + ' 件すべて OK');

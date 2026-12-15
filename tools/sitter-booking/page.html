@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="utf-8">
 <base target="_top">
 <style>
   /* 空き状況ページ（保護者用）。スマホで見やすい1列 */
@@ -8,38 +9,130 @@
   .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
   h1 { font-size: 21px; text-align: center; margin: 12px 0 2px; }
   .sub { text-align: center; color: #7a6a5c; font-size: 13px; margin: 0 0 8px; }
-  .day { background: #fff; border: 1px solid #eadfd2; border-radius: 14px; padding: 12px 14px; margin-top: 12px; }
-  .day h2 { font-size: 16px; margin: 0 0 6px; }
-  .slot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #f1e8dd; }
+  .box { background: #fff; border: 1px solid #eadfd2; border-radius: 14px; padding: 12px 14px; margin-top: 12px; }
+  .box h2 { font-size: 16px; margin: 0 0 6px; }
+  .slot { padding: 10px 0; border-top: 1px solid #f1e8dd; }
   .slot:first-of-type { border-top: none; }
   .time { font-size: 18px; font-weight: bold; }
   .who { font-size: 13px; color: #7a6a5c; }
-  .go { flex: none; padding: 10px 14px; border-radius: 10px; background: #e07b39; color: #fff; font-weight: bold; text-decoration: none; }
+  .pick { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  select, input, textarea { font: inherit; font-size: 16px; padding: 6px 8px; border: 1px solid #d9cbbb; border-radius: 8px; background: #fff; }
+  .go { flex: none; margin-left: auto; padding: 10px 14px; border-radius: 10px; background: #e07b39; color: #fff; font-weight: bold; text-decoration: none; }
   .none { text-align: center; padding: 24px; color: #7a6a5c; }
   .note { font-size: 12px; color: #7a6a5c; margin-top: 16px; }
+  details summary { cursor: pointer; font-weight: bold; }
+  label { display: block; font-size: 13px; color: #7a6a5c; margin-top: 8px; }
+  label input, label textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 2px; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 13px; }
+  .row input { width: auto; }
+  .clear { margin-left: auto; background: none; border: none; color: #b0553a; text-decoration: underline; font-size: 13px; }
+  .saved { font-size: 12px; color: #2f7d5b; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>ぽかぽかシッター 空き状況</h1>
   <p class="sub">架空の会社の見本です。空いている時間だけを出しています</p>
+
+  <section class="box">
+    <details id="me">
+      <summary>保護者の情報（次回から自動で入ります）</summary>
+      <label>保護者のお名前<input id="parent" autocomplete="name"></label>
+      <label>メールアドレス<input id="mail" type="email" autocomplete="email"></label>
+      <label>お子さまのお名前・年齢<input id="child"></label>
+      <label>住所・ご要望<textarea id="memo" rows="2"></textarea></label>
+      <div class="row">
+        <input type="checkbox" id="keep" checked><span>この端末に保存する</span>
+        <button type="button" class="clear" id="forget">保存した情報を消す</button>
+      </div>
+      <p class="saved" id="savedMsg"></p>
+    </details>
+  </section>
+
   <div id="list"></div>
-  <p class="note">※「この時間で依頼」を押すと、日付・時間・シッターが入った予約フォームが開きます。時間は空きの中で短くしてかまいません。送信後に運営が確認し、確定のご連絡をします。</p>
+  <p class="note">※ 開始と終了を15分刻みで選んで「この時間で依頼」を押すと、日付・時間・シッター・保護者の情報が入った予約フォームが開きます。送信後に運営が確認し、確定のご連絡をします。<br>※ 保護者の情報は、お使いのスマホ（ブラウザ）の中だけに保存されます。会社のサーバーには残りません。</p>
 </div>
 <script>
-// サーバー（code.gs）で計算した空き
+// サーバー（code.gs）で計算した空きと、フォームのURL
 const DATA = JSON.parse(<?= data ?>);
+// code.gs と同じ計算の関数（toMin・fmt・startOptions・endOptions・prefillUrl など）
+<?!= helpers ?>
+
+const KEY = 'pokapoka-parent';     // この端末に保存するときの名前
+const FIELDS = ['parent', 'mail', 'child', 'memo'];
 
 // 文字をHTMLとして安全に入れる
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// ----- 保護者の情報：この端末（localStorage）だけに保存する -----
+function loadMe() {
+  try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+}
+function readMe() {
+  const v = {};
+  FIELDS.forEach(f => { v[f] = document.getElementById(f).value.trim(); });
+  return v;
+}
+function saveMe() {
+  if (!document.getElementById('keep').checked) return;
+  const v = readMe();
+  if (FIELDS.some(f => v[f])) {
+    try { localStorage.setItem(KEY, JSON.stringify(v)); document.getElementById('savedMsg').textContent = 'この端末に保存しました'; } catch (e) {}
+  }
+}
+const me = loadMe();
+FIELDS.forEach(f => {
+  const el = document.getElementById(f);
+  el.value = me[f] || '';
+  el.addEventListener('change', saveMe);
+});
+// 保存がなければ開いておく（はじめての方が入力しやすいように）
+if (!FIELDS.some(f => me[f])) document.getElementById('me').open = true;
+else document.getElementById('savedMsg').textContent = '前回の情報を入れています';
+document.getElementById('forget').addEventListener('click', () => {
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  FIELDS.forEach(f => { document.getElementById(f).value = ''; });
+  document.getElementById('savedMsg').textContent = '保存した情報を消しました';
+});
+
+// ----- 空きの一覧（開始・終了を15分刻みで選ぶ） -----
+function options(list, sel) {
+  return list.map(m => '<option value="' + m + '"' + (m === sel ? ' selected' : '') + '>' + fmt(m) + '</option>').join('');
+}
+
 document.getElementById('list').innerHTML = DATA.days.length
-  ? DATA.days.map(d => '<section class="day"><h2>' + esc(d.label) + '</h2>' +
-      d.slots.map(s => '<div class="slot"><div><div class="time">' + esc(s.start) + '〜' + esc(s.end) + '</div><div class="who">シッター：' + esc(s.sitter) + '</div></div>' +
-        '<a class="go" href="' + esc(s.url) + '" target="_blank">この時間で依頼</a></div>').join('') + '</section>').join('')
+  ? DATA.days.map((d, di) => '<section class="box"><h2>' + esc(d.label) + '</h2>' +
+      d.slots.map((s, si) => {
+        const starts = startOptions([s.a, s.b], DATA.step, DATA.minLen);
+        const ends = endOptions([s.a, s.b], starts[0], DATA.step, DATA.minLen);
+        return '<div class="slot" data-d="' + di + '" data-s="' + si + '">' +
+          '<div class="time">' + esc(s.start) + '〜' + esc(s.end) + ' があいています</div><div class="who">シッター：' + esc(s.sitter) + '</div>' +
+          '<div class="pick"><select class="st">' + options(starts, starts[0]) + '</select>〜<select class="en">' + options(ends, ends[0]) + '</select>' +
+          '<a class="go" href="#">この時間で依頼</a></div></div>';
+      }).join('') + '</section>').join('')
   : '<p class="none">いまご案内できる空きはありません</p>';
+
+// 開始を変えたら、選べる終了時刻を作り直す
+document.querySelectorAll('.slot').forEach(row => {
+  const s = DATA.days[row.dataset.d].slots[row.dataset.s];
+  const st = row.querySelector('.st'), en = row.querySelector('.en');
+  st.addEventListener('change', () => {
+    const keep = Number(en.value);
+    const ends = endOptions([s.a, s.b], Number(st.value), DATA.step, DATA.minLen);
+    en.innerHTML = options(ends, ends.indexOf(keep) >= 0 ? keep : ends[0]);
+  });
+  // 押したときに、選んだ時間と保護者の情報を入れたフォームを開く
+  row.querySelector('.go').addEventListener('click', ev => {
+    ev.preventDefault();
+    saveMe();
+    const d = DATA.days[row.dataset.d];
+    const url = prefillUrl(DATA.formUrl, DATA.ids, Object.assign(readMe(), {
+      date: d.date, start: fmt(Number(st.value)), end: fmt(Number(en.value)), sitter: s.sitter }));
+    window.open(url, '_blank');
+  });
+});
 </script>
 </body>
 </html>
