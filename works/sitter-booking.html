@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>シッターの予約受付と日報 | TOMORU</title>
+  <meta name="description" content="Googleカレンダーの「受付可」から空き時間を出す予約ページ、届いた依頼を自動で判定して予約台帳カレンダーに入れる仕組み、日報の承認・差し戻しでメールを出す仕組みの見本。架空のシッター会社で、本物のGoogleで動かして作りました。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261215c">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--sitter-booking">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>シッターの予約受付と日報</h1>
+        <p class="work-hero-lead">
+          シッターが入れた「受付可」の時間から、予約の入った時間を引いて、保護者向けの空き状況ページに出します。届いた予約は「空きあり・重複・時間外」を自動で判定して、予約台帳カレンダーに【仮】で入れます。当日の日報は運営が「承認」か「差し戻し」を選ぶだけで、保護者やシッターにメールが出ます。GAS（ガス：Googleの無料の自動化の仕組み）で作り、毎月の費用はかかりません。架空のシッター会社で、本物のGoogleで動かして作った見本です。
+        </p>
+        <ul class="tag-list">
+          <li>Googleカレンダー</li>
+          <li>Googleフォーム</li>
+          <li>GAS</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/sitter-booking-1.webp" alt="左はスマホの空き状況ページで、日ごとに空いている時間とシッターの名前、「この時間で依頼」のボタンが並ぶ。右は予約一覧の表で、空きあり・ほかの予約と重複・受付可の時間外の3件が並び、問題のある2件の行が赤い。その下に予約台帳カレンダーに入った【仮】の予定が3つ" loading="lazy" decoding="async">
+                <figcaption>空き状況ページと、届いた3件の判定（本物のGoogleで送った結果。12/16の10〜13時が埋まり、空きから消えている）</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/sitter-booking-2.webp" alt="日報の表。1件目は承認で「保護者へ送信済み」、2件目は差し戻しで理由「食事の量も書いてください」と「シッターへ差し戻し送信済み」。その下に、保護者へ届く「本日の様子」と、シッターへ届く「日報の修正のお願い」の2つのメール" loading="lazy" decoding="async">
+                <figcaption>日報の承認・差し戻しと、そのとき出るメール</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              シッターや出張の仕事では、空いている時間を電話やチャットで何度もやりとりしたり、同じ時間に2件入ってしまったり、日報を保護者に送る前の確認があいまいになったりしがちです。そこで、シッターはカレンダーに「受付可」を入れるだけ、保護者は空いている時間から選ぶだけ、運営は日報を見て選ぶだけ、という形にしました。会社・シッター・保護者・お子さまはすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>空いている時間だけを出す</h3>
+                <p>「受付可 佐藤」のような予定から、予約台帳に入った時間を引いて、14日先までの空きをスマホで見やすく出す。1時間に満たない細かいすき間は出さない。</p>
+              </div>
+              <div class="feature-card">
+                <h3>日時の入ったフォームが開く</h3>
+                <p>「この時間で依頼」を押すと、日付・時間・シッターがはじめから入った予約フォームが開くので、保護者は名前などを書くだけでよい。</p>
+              </div>
+              <div class="feature-card">
+                <h3>届いた予約を自動で判定</h3>
+                <p>空きあり／ほかの予約と重複／受付可の時間外を見分けて、予約番号つきで予約台帳カレンダーに【仮】【仮・重複】【仮・空き未確認】で入れる。問題のある行は赤くなる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>日報は選ぶだけで連絡</h3>
+                <p>予定の説明に、予約番号の入った日報フォームのリンクをつける。届いた日報は「承認」で保護者へ、「差し戻し」で理由をシッターへメールする。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              予約は確定ではなく【仮】で入れ、重複や時間外も止めずに印をつけて受け付けるようにしました。断るかどうかは運営が決められ、印があるので見落としません。2件が同時に届いても、予約番号や判定が重ならないようにしています。
+            </p>
+            <p>
+              日報の差し戻しは、理由が空のままだと止まって選び直しになります。理由のないまま差し戻しのメールが出ることはありません。試すときに間違ってメールが出ないよう、「設定」シートの「メールを送る」を「はい」にするまでは送らず、内容を「送信の記録」シートに残すだけにしました。
+            </p>
+            <p>
+              空き時間の計算や判定は、先にパソコンの中でテストしてから、本物のGoogleカレンダー・フォーム・スプレッドシートで動かしました。フォームから送ったときの受付日時が17時間ずれる不具合が見つかったので、スプレッドシートの時間帯で記録する形に直し、もう一度送って正しく入ることを確かめています。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--sitter-booking">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Googleカレンダー</li>
+            <li>Googleフォーム</li>
+            <li>Googleスプレッドシート</li>
+            <li>Google Apps Script</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">仕組みの設計・GASのコード・テスト・本物のGoogleでの動作の確認・見本の画像づくりまで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="inquiry-tracker.html">← 前の作品：問い合わせの返事忘れ防止</a>
+        <a href="excel-samples.html">次の作品：Excel・スプレッドシートの見本集 →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>

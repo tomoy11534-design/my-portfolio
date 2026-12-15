@@ -2647,3 +2647,18 @@ h3 {
 }
 .work-hero--clinic-crowd, .work-sidebar--clinic-crowd::before { background: linear-gradient(135deg, #6aa3cf, #2a5d87); }
 .work-sidebar--clinic-crowd .work-sidebar-label::before { background: #3b7bb0; }
+
+/* ===== シッターの予約受付と日報（見本・会社は架空） ===== */
+.work-card-cover--sitter-booking {
+  background-color: #e07b39;
+  background-image: linear-gradient(135deg, #fbefe3 0%, #f2b98c 45%, #e07b39 100%);
+}
+.work-card--sitter-booking .work-card-tag { background: rgba(224, 123, 57, 0.14); color: #9a4d12; }
+.work-card--sitter-booking .work-card-more { color: #c4672a; }
+.work-card-cover--sitter-booking .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+.work-hero--sitter-booking, .work-sidebar--sitter-booking::before { background: linear-gradient(135deg, #eb9a62, #9a4d12); }
+.work-sidebar--sitter-booking .work-sidebar-label::before { background: #c4672a; }
