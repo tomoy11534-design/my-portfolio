@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社内ナレッジAIチャット（デモ）</title>
+<style>
+  /* 全体の色と文字 */
+  body { margin: 0; font-family: "Hiragino Sans", "Meiryo", sans-serif; background: #f3f6f8; color: #222; }
+  header { background: #1f4e79; color: #fff; padding: 12px 20px; font-weight: bold; }
+  header small { font-weight: normal; opacity: .8; margin-left: 8px; }
+  .wrap { display: grid; grid-template-columns: 260px 1fr; gap: 16px; max-width: 1100px; margin: 16px auto; padding: 0 12px; }
+  .box { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h2 { font-size: 14px; margin: 0 0 8px; color: #1f4e79; }
+  .doc { font-size: 13px; padding: 6px 0; border-bottom: 1px solid #eee; }
+  #log { height: 420px; overflow-y: auto; }
+  .msg { margin: 10px 0; padding: 10px 12px; border-radius: 10px; max-width: 85%; font-size: 14px; line-height: 1.6; }
+  .user { background: #dbeafe; margin-left: auto; }
+  .bot { background: #f1f5f9; }
+  .src { font-size: 12px; color: #475569; margin-top: 6px; border-left: 3px solid #1f4e79; padding-left: 6px; }
+  .esc { background: #fff4e5; border: 1px solid #f5a524; }
+  form { display: flex; gap: 8px; margin-top: 10px; }
+  input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+  button { background: #1f4e79; color: #fff; border: 0; border-radius: 8px; padding: 0 16px; cursor: pointer; }
+  .chips button { background: #e2e8f0; color: #1f4e79; margin: 4px 4px 0 0; padding: 6px 10px; font-size: 12px; }
+  table { width: 100%; font-size: 12px; border-collapse: collapse; }
+  td, th { border-bottom: 1px solid #eee; padding: 4px; text-align: left; }
+  @media (max-width: 767px) { .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>社内ナレッジAIチャット<small>営業デモ用・架空の会社「さくら工業」</small></header>
+<div class="wrap">
+  <div>
+    <div class="box">
+      <h2>登録資料（サンプル）</h2>
+      <div id="docs"></div>
+    </div>
+    <div class="box" style="margin-top:12px">
+      <h2>担当者への確認（エスカレーション）</h2>
+      <table><thead><tr><th>質問</th><th>担当</th></tr></thead><tbody id="esc"></tbody></table>
+    </div>
+  </div>
+  <div class="box">
+    <h2>質問してください</h2>
+    <div class="chips">
+      <button type="button">有給休暇は何日前に申請？</button>
+      <button type="button">交通費の精算期限は？</button>
+      <button type="button">返品の受付期間は？</button>
+      <button type="button">社用車の保険会社は？</button>
+    </div>
+    <div id="log"></div>
+    <form id="f"><input id="q" placeholder="例：経費精算の締め日は？" autocomplete="off"><button>送信</button></form>
+  </div>
+</div>
+<script>
+// 登録資料（本番ではPDF・Word・Excelから文字を取り出して、ベクトルDBに入れる）
+const docs = [
+  { name: "就業規則.pdf", part: "第12条 年次有給休暇", text: "有給休暇は、取得日の3営業日前までに勤怠システムから申請する。急な体調不良の場合は当日朝9時までに上長へ連絡する。", owner: "総務部 佐藤" },
+  { name: "経費精算マニュアル.docx", part: "2. 交通費", text: "交通費の精算は、利用した月の翌月5日までに申請する。領収書がない電車代は、経路と金額を明細に記入する。", owner: "経理部 鈴木" },
+  { name: "経費精算マニュアル.docx", part: "3. 締め日", text: "経費精算の締め日は毎月末日。月末を過ぎた申請は翌月分として処理する。", owner: "経理部 鈴木" },
+  { name: "お客様対応FAQ.xlsx", part: "返品・交換 No.4", text: "返品の受付期間は商品到着から14日以内。未開封に限る。初期不良は30日以内なら開封済みでも交換する。", owner: "サポート 高橋" },
+];
+
+// 言葉の重なりで近い資料を探す（本番ではベクトル検索に置きかえる）
+function grams(s) {
+  const t = s.replace(/[\s、。？?！!「」（）()]/g, "");
+  const g = new Set();
+  for (let i = 0; i < t.length - 1; i++) g.add(t.slice(i, i + 2));
+  return g;
+}
+function search(q) {
+  const qg = grams(q);
+  return docs.map(d => {
+    const dg = grams(d.part + d.text);
+    let hit = 0;
+    qg.forEach(x => { if (dg.has(x)) hit++; });
+    return { d, score: hit / Math.max(qg.size, 1) };
+  }).sort((a, b) => b.score - a.score)[0];
+}
+
+const log = document.getElementById("log");
+function add(html, cls) {
+  const div = document.createElement("div");
+  div.className = "msg " + cls;
+  div.innerHTML = html;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function ask(q) {
+  add(esc(q), "user");
+  const best = search(q);
+  // 根拠が弱いときは推測で答えず、担当者につなぐ
+  if (!best || best.score < 0.25) {
+    const owner = "総務部 佐藤";
+    add("登録資料に根拠が見つからないため、推測ではお答えしません。<br>担当者（" + owner + "）に確認を依頼しました。回答が届いたらお知らせします。", "bot esc");
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + esc(q) + "</td><td>" + owner + "<br><small>未回答</small></td>";
+    document.getElementById("esc").appendChild(tr);
+    return;
+  }
+  const d = best.d;
+  add(esc(d.text) + '<div class="src">根拠：' + esc(d.name) + "／" + esc(d.part) + "</div>", "bot");
+}
+
+document.getElementById("docs").innerHTML = docs.map(d => '<div class="doc">📄 ' + d.name + "<br><small>" + d.part + "</small></div>").join("");
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = document.getElementById("q").value.trim();
+  if (q) { ask(q); document.getElementById("q").value = ""; }
+});
+document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
+// 最初に2つ実演しておく
+ask("交通費の精算期限は？");
+ask("社用車の保険会社は？");
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社内ナレッジAIチャット（営業デモ） | TOMORU</title>
+  <meta name="description" content="社内の資料から答えて根拠の資料名を出し、資料にないことは推測で答えず担当者へ回すAIチャットの営業用デモ。会社・資料は架空です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261217a">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--rag-chatbot">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>社内ナレッジAIチャット（営業デモ）</h1>
+        <p class="work-hero-lead">
+          社内の就業規則やマニュアルから答えて、どの資料に書いてあったかを一緒に出すチャットのデモです。資料に根拠がない質問には推測で答えず、担当者への確認に回します。営業先で、AIチャットを入れたときの使い方を見せるための画面で、ブラウザだけで動きます。会社・資料・担当者はすべて架空です。
+        </p>
+        <ul class="tag-list">
+          <li>AIチャットボット</li>
+          <li>RAG（設計）</li>
+          <li>JavaScript</li>
+          <li>見本（架空の会社）</li>
+        </ul>
+        <a href="../demos/rag-chatbot/" class="button button-ghost work-hero-link" target="_blank" rel="noopener">デモを開く（架空の会社） ↗</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/rag-chatbot-1.webp" alt="左に登録資料の一覧（就業規則、経費精算マニュアル、お客様対応FAQ）と担当者への確認の表。右のチャットで「交通費の精算期限は？」に答えと根拠の資料名が出ていて、「社用車の保険会社は？」には根拠がないので推測で答えず担当者に確認を依頼している" loading="lazy" decoding="async">
+                <figcaption>答えには根拠の資料名を出し、資料にないことは担当者へ回す（会社・資料は架空）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              「社内の資料をもとに答えるAIチャットを、営業先で見せたい」という募集をきっかけに作りました。AIのチャットでいちばん困るのは、資料にないことをそれらしく答えてしまうことです。そこで、答えには必ず根拠の資料を出し、根拠がないときは答えずに担当者へ回す流れを、画面で見て分かる形にしました。会社・資料・担当者はすべて架空です。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>資料から答える</h3>
+                <p>就業規則・マニュアル・FAQの中から質問に近いところを探して答える。</p>
+              </div>
+              <div class="feature-card">
+                <h3>根拠を出す</h3>
+                <p>答えの下に「経費精算マニュアル.docx／2. 交通費」のように、どの資料のどこに書いてあったかを出す。</p>
+              </div>
+              <div class="feature-card">
+                <h3>推測で答えない</h3>
+                <p>資料に根拠が見つからない質問は答えず、担当者に確認を依頼して、左の表に「未回答」として残す。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              営業先ですぐ開けるように、このデモはインターネットのサービスやAPIキーを使わず、ブラウザだけで動く形にしました。資料を探す部分は言葉の重なりで近いものを選ぶ簡単なしくみで、本番ではここをClaudeなどのAIとベクトル検索（意味の近さで資料を探すしくみ）に置きかえる想定です。画面と「根拠を出す・答えない・担当者に回す」流れはそのまま使えます。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--rag-chatbot">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">画面の設計・答え方の決まり（根拠を出す・推測しない・担当者に回す）・動作の確認まで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="ai-shain.html">← 前の作品：AI社員の見本（Claude Code）</a>
+        <a href="excel-samples.html">次の作品：Excel・スプレッドシートの見本集 →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
