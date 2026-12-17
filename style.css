@@ -2662,3 +2662,33 @@ h3 {
 }
 .work-hero--sitter-booking, .work-sidebar--sitter-booking::before { background: linear-gradient(135deg, #eb9a62, #9a4d12); }
 .work-sidebar--sitter-booking .work-sidebar-label::before { background: #c4672a; }
+
+/* ===== AI社員の見本（Claude Code・会社は架空） ===== */
+.work-card-cover--ai-shain {
+  background-color: #6d4fc2;
+  background-image: linear-gradient(135deg, #f1ecff 0%, #b9a4ef 45%, #6d4fc2 100%);
+}
+.work-card--ai-shain .work-card-tag { background: rgba(109, 79, 194, 0.14); color: #4c2f9e; }
+.work-card--ai-shain .work-card-more { color: #5b3db3; }
+.work-card-cover--ai-shain .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+.work-hero--ai-shain, .work-sidebar--ai-shain::before { background: linear-gradient(135deg, #8f74db, #4c2f9e); }
+.work-sidebar--ai-shain .work-sidebar-label::before { background: #5b3db3; }
+
+/* ===== 社内ナレッジAIチャットのデモ（会社・資料は架空） ===== */
+.work-card-cover--rag-chatbot {
+  background-color: #1f4e79;
+  background-image: linear-gradient(135deg, #e6f0fa 0%, #8fb4d8 45%, #1f4e79 100%);
+}
+.work-card--rag-chatbot .work-card-tag { background: rgba(31, 78, 121, 0.14); color: #163a5c; }
+.work-card--rag-chatbot .work-card-more { color: #1f4e79; }
+.work-card-cover--rag-chatbot .shot-browser {
+  top: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+.work-hero--rag-chatbot, .work-sidebar--rag-chatbot::before { background: linear-gradient(135deg, #4f7fae, #163a5c); }
+.work-sidebar--rag-chatbot .work-sidebar-label::before { background: #1f4e79; }

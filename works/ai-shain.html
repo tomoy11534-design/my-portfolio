@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI社員の見本（Claude Code） | TOMORU</title>
+  <meta name="description" content="AI秘書が依頼を受けて、営業・マーケ・デザインの担当AIに振り分けるClaude Codeの見本。危ない操作ややり残しはプログラム（フック）で止める。架空の会社で作りました。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20261217a">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--ai-shain">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>AI社員の見本（Claude Code）</h1>
+        <p class="work-hero-lead">
+          Claude Code（クロード・コード）で、AI秘書が依頼を受けて、営業・事務、マーケ・Web、デザインの担当AIに振り分ける仕組みです。会社の情報やタスクは会話ではなくファイルに残し、危ない操作ややり残しはフック（AIの動きの前後で自動で動くプログラム）で止めます。「AIに文章で頼んで守ってもらう」ことを減らして、大事なところを仕組みで確実にしました。架空の会社で作った見本です。
+        </p>
+        <ul class="tag-list">
+          <li>Claude Code</li>
+          <li>AIエージェント</li>
+          <li>Python</li>
+          <li>見本（架空の会社）</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/ai-shain-1.webp" alt="左にフォルダの中身（共通ルール、AI社員4人の役割ファイル、フックの設定、2つのチェック用プログラム、会社情報とタスクの記録）。右にAI秘書から営業・事務、マーケ・Web、デザインへ振り分ける図と、危ないコマンドとやり残しを止めたときの黒い画面" loading="lazy" decoding="async">
+                <figcaption>フォルダの中身と、チェック用プログラムを実際に動かした結果</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              「AIに会社の情報やルールを持たせて、社員のように仕事を任せたい」という相談が増えています。ただ、AIへのお願いを文章で増やしていくと、読み込む量が増えて費用（トークン）がかさみ、しかも守られないことがあります。そこで、AIにまかせる部分と、仕組みで確実にする部分を分けた形を、架空のデザイン事務所で作りました。ふだん自分の副業の運用（各サイトの確認・記録・資料づくり）をClaude Codeで回していて、そこで効いたやり方をまとめています。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>AI秘書が振り分ける</h3>
+                <p>依頼をタスクに分けて記録し、見積・メールは営業事務、SNSや競合調査はマーケ、企画や資料はデザインの担当AIへ回す。</p>
+              </div>
+              <div class="feature-card">
+                <h3>会話ではなくファイルに残す</h3>
+                <p>会社情報・料金表・タスクを共有フォルダに置く。セッションが替わっても、決まったことややりかけの仕事を忘れない。</p>
+              </div>
+              <div class="feature-card">
+                <h3>危ない操作は実行前に止める</h3>
+                <p>ファイルの一括削除などは、フック（hooks）というしくみで、AIが実行する前にプログラムで止めて人に確認する。</p>
+              </div>
+              <div class="feature-card">
+                <h3>やり残しがあると終わらせない</h3>
+                <p>タスクの表に「未完了」が残っていると、AIが「終わりました」で止まらず続きをやる。抜け漏れを防ぐ。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              ルールを3つに分けて考えました。プログラムで止められるもの（危ない操作・やり残し）はフックへ、覚えておくもの（会社情報・タスク）はファイルへ、本当にAIの判断が必要なものだけを短い共通ルールに残します。こうすると、毎回AIに読ませる文章が短くなり、守られないことも減ります。
+            </p>
+            <p>
+              メールの送信や予定の削除のように取り消せない操作は、AIは「下書き」までにして、人が確認してから実行する決まりにしています。2つのチェック用プログラムは、止めるべき場合と止めない場合の両方を実際に動かして確かめました。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--ai-shain">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>Claude Code</li>
+            <li>サブエージェント</li>
+            <li>フック（hooks）</li>
+            <li>Python</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">役割とルールの設計・チェック用プログラム・動作の確認・見本の画像づくりまで一人で担当（2026年12月）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="sitter-booking.html">← 前の作品：シッターの予約受付と日報</a>
+        <a href="rag-chatbot.html">次の作品：社内ナレッジAIチャット（営業デモ） →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
