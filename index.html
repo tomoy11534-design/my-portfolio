@@ -17,7 +17,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20270101a">
+  <link rel="stylesheet" href="style.css?v=20270101b">
   <!-- Googleアナリティクス（GA4） -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
   <script>
@@ -81,7 +81,7 @@
         <!-- 作品の種類ごとに飛べるボタン -->
         <nav class="work-jump" aria-label="作品の種類">
           <a href="#works-client">依頼を受けて制作<span>6</span></a>
-          <a href="#works-automation">業務の自動化・AIの見本<span>14</span></a>
+          <a href="#works-automation">業務の自動化・AIの見本<span>23</span></a>
           <a href="#works-personal">個人開発<span>5</span></a>
         </nav>
 
@@ -299,10 +299,84 @@
         <div class="work-group" id="works-automation">
           <h3 class="work-group-title">業務の自動化・AIの見本</h3>
           <p class="work-group-lead">お店や会社でよくある手間を、AIや、いつものツール（スプレッドシート・Excel・LINE・Googleカレンダー）で減らす見本です。架空のデータで作り、実際に動かして確かめています。</p>
-          <div class="work-grid">
+          <!-- 種類でしぼるボタン（JavaScriptが動くときだけ表示する。動かないときは全部の作品が見える） -->
+          <div class="work-filter" role="group" aria-label="見本の種類でしぼる" hidden>
+            <button type="button" data-filter="pick" aria-pressed="true">おすすめ<span>6</span></button>
+            <button type="button" data-filter="sheet" aria-pressed="false">表・Excel<span>12</span></button>
+            <button type="button" data-filter="ai" aria-pressed="false">AI<span>9</span></button>
+            <button type="button" data-filter="shop" aria-pressed="false">予約・お店<span>7</span></button>
+            <button type="button" data-filter="web" aria-pressed="false">ホームページ<span>2</span></button>
+            <button type="button" data-filter="all" aria-pressed="false">すべて<span>23</span></button>
+          </div>
+          <div class="work-grid" id="automation-grid">
 
-          <!-- LINE公式アカウント（課題作品）：LINE構築のご依頼を受けているので、いちばん上に置く -->
-          <article class="work-card work-card--line">
+          <!-- 並び順：先頭の6つがおすすめ（応募の多い種類の順：事務・表 → AI → LINE → 予約 → ホームページ） -->
+          <!-- Excel・スプレッドシートの見本集（募集への応募で作った見本7つ・データは架空） -->
+          <article class="work-card work-card--excel-samples" data-kind="pick sheet">
+            <a href="works/excel-samples.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--excel-samples work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/excel-samples.webp" alt="物販の出品データの表。要相談の行は黄色、NGの行は赤で色がついている" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">Excelの見本</span>
+                <h3>Excel・スプレッドシートの見本集</h3>
+                <p class="work-card-desc">
+                  データの照合、紙アンケートの入力、物販の仕入れ・在庫・利益の集計、問い合わせの記録など、事務の作業を想定した見本7つ。食い違いや入れ忘れに自動で色がつき、迷った所は理由を書き残す。ファイルはそのままダウンロードできる。データは架空。
+                </p>
+                <ul class="tag-list">
+                  <li>Excel</li>
+                  <li>条件付き書式</li>
+                  <li>データの照合</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 注文書AI読み取り（GAS＋Geminiの見本・架空の書類） -->
+          <article class="work-card work-card--order" data-kind="pick ai sheet">
+            <a href="works/order-reader.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--order work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/order-reader.webp" alt="注文書AI読み取りの結果の表。気になる所が黄色になっている" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">業務の自動化</span>
+                <h3>注文書AI読み取り</h3>
+                <p class="work-card-desc">
+                  フォルダに入れた注文書（PDF・FAX・手書きメモの写真）をAIが読み取り、スプレッドシートの表に書き出す仕組み。計算が合わない所や書かれていない所は黄色で知らせる。架空の書類で作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Google Apps Script</li>
+                  <li>AI（Gemini）</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 問い合わせAI（GAS＋Geminiの見本・架空の美容サロン） -->
+          <article class="work-card work-card--inquiry" data-kind="pick ai">
+            <a href="works/inquiry-reply.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--inquiry work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/inquiry-reply.webp" alt="AIが問い合わせを仕分けた一覧。急ぎは赤、人が確かめる理由は黄色になっている" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">AI活用</span>
+                <h3>問い合わせAI</h3>
+                <p class="work-card-desc">
+                  お店に届いた問い合わせを、AIが種類と急ぎ度に仕分けて、返事の下書きまで作る仕組み。お店の情報にない金額や、空きを確かめずに予約を決める言い方は黄色で知らせる。架空の美容サロンで作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Google Apps Script</li>
+                  <li>Gemini API</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- LINE公式アカウント（課題作品）：LINE構築のご依頼を受けているので、おすすめに入れる -->
+          <article class="work-card work-card--line" data-kind="pick shop">
             <a href="works/line-salon.html" class="work-card-link">
               <div class="work-card-cover work-card-cover--line">
                 <span class="work-card-icon-tile" aria-hidden="true">💬</span>
@@ -323,331 +397,8 @@
             </a>
           </article>
 
-          <!-- 資材費ダッシュボード（Looker Studioの見本・架空のデータ） -->
-          <article class="work-card work-card--looker">
-            <a href="works/looker-dashboard.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--looker work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/looker-dashboard.webp" alt="資材費ダッシュボードの画面" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">データの見える化</span>
-                <h3>資材費ダッシュボード</h3>
-                <p class="work-card-desc">
-                  スプレッドシートの購入記録をLooker Studioにつなぎ、資材費を月ごと・年ごと・種類ごとにひと目で見られるようにした見本。年や種類で絞り込める。架空の農園のデータで、実際に触れる。
-                </p>
-                <ul class="tag-list">
-                  <li>Looker Studio</li>
-                  <li>Googleスプレッドシート</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 注文書AI読み取り（GAS＋Geminiの見本・架空の書類） -->
-          <article class="work-card work-card--order">
-            <a href="works/order-reader.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--order work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/order-reader.webp" alt="注文書AI読み取りの結果の表。気になる所が黄色になっている" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">業務の自動化</span>
-                <h3>注文書AI読み取り</h3>
-                <p class="work-card-desc">
-                  フォルダに入れた注文書（PDF・FAX・手書きメモの写真）をAIが読み取り、スプレッドシートの表に書き出す仕組み。計算が合わない所や書かれていない所は黄色で知らせる。架空の書類で作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>Google Apps Script</li>
-                  <li>AI（Gemini）</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 領収書AI読み取り（GAS＋Geminiの見本・架空の書類） -->
-          <article class="work-card work-card--receipt">
-            <a href="works/receipt-reader.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--receipt work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/receipt-reader.webp" alt="領収書AI読み取りの結果の表。登録番号や消費税の気になる所が黄色になっている" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">経費の入力</span>
-                <h3>領収書AI読み取り</h3>
-                <p class="work-card-desc">
-                  レシート・請求書・手書きの領収書をAIが読み取り、1枚1行で経費の表に書き出す仕組み。登録番号（インボイス）や消費税の計算、二重登録を確かめて黄色で知らせる。架空の書類で作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>Google Apps Script</li>
-                  <li>AI（Gemini）</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 日報まとめ（GASの見本・架空の12店舗） -->
-          <article class="work-card work-card--digest">
-            <a href="works/daily-digest.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--digest work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/daily-digest.webp" alt="日報まとめの文面。日報が来ていない店舗や売上が下がった店舗を知らせている" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">業務の自動化</span>
-                <h3>日報まとめ</h3>
-                <p class="work-card-desc">
-                  各店舗がフォームで送る日報を、毎朝まとめて本部のチャットに送る仕組み。売上の合計と先週比、日報が来ていない店舗や売上が大きく下がった店舗を知らせる。架空の12店舗で作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>Google Apps Script</li>
-                  <li>Googleフォーム</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 問い合わせAI（GAS＋Geminiの見本・架空の美容サロン） -->
-          <article class="work-card work-card--inquiry">
-            <a href="works/inquiry-reply.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--inquiry work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/inquiry-reply.webp" alt="AIが問い合わせを仕分けた一覧。急ぎは赤、人が確かめる理由は黄色になっている" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">AI活用</span>
-                <h3>問い合わせAI</h3>
-                <p class="work-card-desc">
-                  お店に届いた問い合わせを、AIが種類と急ぎ度に仕分けて、返事の下書きまで作る仕組み。お店の情報にない金額や、空きを確かめずに予約を決める言い方は黄色で知らせる。架空の美容サロンで作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>Google Apps Script</li>
-                  <li>Gemini API</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- リピートAI（LINE＋GAS＋Geminiの見本・架空のサロン） -->
-          <article class="work-card work-card--repeat">
-            <a href="works/repeat-line.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--repeat work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/repeat-line.webp" alt="顧客台帳。声をかける4人が緑になっている" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">AI活用</span>
-                <h3>リピートAI</h3>
-                <p class="work-card-desc">
-                  来店記録とLINEのやりとりから顧客台帳を作り、2回目に来ていない人や離れかけの人を見つける。その人にだけAIがLINEの文を下書きし、人が確かめてから送る。架空のサロンで作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>LINE Messaging API</li>
-                  <li>Google Apps Script</li>
-                  <li>Gemini API</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 入金の消し込み（Power Automate for desktop の見本・架空の会社） -->
-          <article class="work-card work-card--pad">
-            <a href="works/pad-nyukin.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--pad work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/pad-nyukin.webp" alt="入金明細と、消し込んだあとの請求一覧" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">業務自動化</span>
-                <h3>入金の消し込み</h3>
-                <p class="work-card-desc">
-                  銀行の入金明細と請求一覧のExcelを照らし合わせ、入金済みの印をつけるフロー。振込手数料は自動で見分け、名義や金額が合わない入金は「要確認」に分ける。架空の会社で作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>Power Automate</li>
-                  <li>Excel</li>
-                  <li>CSV</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 撮影スタジオの空き確認（Googleカレンダー＋GASの見本・架空のスタジオ） -->
-          <article class="work-card work-card--studio">
-            <a href="works/studio-slots.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--studio work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/studio-slots.webp" alt="撮影できる時間の候補が、支度部屋・スタジオ・スタッフの割り当てつきで並んでいる" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">業務効率化</span>
-                <h3>撮影スタジオの空き確認</h3>
-                <p class="work-card-desc">
-                  Googleカレンダーの予定とスタッフの入れる日を読み、スタッフ・支度部屋・スタジオがそろう時間の候補と割り当ての案を出す。読めない予定は人に回す。架空のスタジオで作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>Googleカレンダー</li>
-                  <li>Google Apps Script</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- お試しの業務フロー図（架空のお店・数値は仮） -->
-          <article class="work-card work-card--workflow-diagram">
-            <a href="works/workflow-diagram.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--workflow-diagram work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/workflow-diagram.webp" alt="いまの作業の流れと、仕組みを入れたあとの流れが、色分けした箱で左右に並んでいる" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">業務の見える化</span>
-                <h3>お試しの業務フロー図</h3>
-                <p class="work-card-desc">
-                  お話を伺って、いまの作業の流れと、AIや自動化を入れたあとの流れを並べた図。注文数や時給を入れると、1日・1年で空く時間と人件費を計算する。架空の卸のお店で作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>業務フロー</li>
-                  <li>HTML / JavaScript</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- パンの販売数予測（架空のパン屋・数値は架空） -->
-          <article class="work-card work-card--bakery-forecast">
-            <a href="works/bakery-forecast.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--bakery-forecast work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/bakery-forecast.webp" alt="明日の天気と行事を選ぶと、パンごとに作る数の目安と理由が表で出る" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">需要予測</span>
-                <h3>パンの販売数予測</h3>
-                <p class="work-card-desc">
-                  同じ曜日の売れ方・天気・行事から、明日パンを何個作るかの目安と理由を出す。売り切れた日は売り切れた時刻から本当の需要を見積もり直す。直近2週間の当たり具合も確かめられる。架空のパン屋で作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>需要予測</li>
-                  <li>HTML / JavaScript</li>
-                  <li>CSV</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 職業くらべ（Streamlitの見本・数値は架空） -->
-          <article class="work-card work-card--job-compare">
-            <a href="works/job-compare.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--job-compare work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/job-compare.webp" alt="2つの職業を選ぶと、平均年収などが並んで比べられる画面" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">データの見える化</span>
-                <h3>職業くらべ</h3>
-                <p class="work-card-desc">
-                  2つの職業を選ぶと、年収・求人倍率・求められる力を並べて比べるアプリ。PythonのStreamlit（ストリームリット）で作り、ブラウザだけで動くようにした。開くまで20〜30秒かかる。数値は架空。
-                </p>
-                <ul class="tag-list">
-                  <li>Python</li>
-                  <li>Streamlit</li>
-                  <li>pandas</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 送金明細のExcelひな形（募集への応募で作った見本・データは架空） -->
-          <article class="work-card work-card--remittance-template">
-            <a href="works/remittance-template.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--remittance-template work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/remittance-template.webp" alt="1月から12月までの送金明細が並び、送金額と年間の合計が自動で計算されたExcelの表" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">Excelのひな形</span>
-                <h3>送金明細のExcelひな形</h3>
-                <p class="work-card-desc">
-                  不動産の管理会社から届く送金明細を、1年分1枚の表にまとめるひな形。毎月の金額を入れると、管理手数料・送金額・年間の合計を自動で計算する。計算式は保護して消せないようにした。架空の物件で作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>Excel</li>
-                  <li>関数</li>
-                  <li>シートの保護</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- アンケートの回答通知（募集への応募で作った見本・データは架空） -->
-          <article class="work-card work-card--survey-notify">
-            <a href="works/survey-notify.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--survey-notify work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/survey-notify.webp" alt="スマホのアンケート画面、回答回数と確認欄のある管理シート、管理者に届く通知メールが並んでいる" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">回答の通知</span>
-                <h3>アンケートの回答通知</h3>
-                <p class="work-card-desc">
-                  Googleフォームに回答が届くと、管理シートに1行ふえて、管理者にメールで知らせる。モニターごとの回答回数と確認欄が自動でつき、あとで質問を変えてもコードは直さなくてよい。架空のアンケートで作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>Googleフォーム</li>
-                  <li>スプレッドシート</li>
-                  <li>GAS</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- クリニックの混雑表示（見本・クリニックは架空） -->
-          <article class="work-card work-card--clinic-crowd">
-            <a href="works/clinic-crowd.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--clinic-crowd work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/clinic-crowd.webp?v=2" alt="スマホの画面。内科は「混雑しています」、小児科は「やや混雑」と出ている" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">混雑表示</span>
-                <h3>クリニックの混雑表示</h3>
-                <p class="work-card-desc">
-                  受付の人がボタンを押すだけで、患者さんのスマホに混み具合が出る。受付時間外や休診日は、押し忘れても自動で「受付終了」。架空のクリニックの見本で、その場で触れる。
-                </p>
-                <ul class="tag-list">
-                  <li>スマホ</li>
-                  <li>JavaScript</li>
-                  <li>GAS</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 問い合わせの返事忘れ防止（見本・データは架空、本物のGoogleで動かした） -->
-          <article class="work-card work-card--inquiry-tracker">
-            <a href="works/inquiry-tracker.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--inquiry-tracker work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/inquiry-tracker.webp" alt="問い合わせ一覧の表。返事が24時間以上止まっている行が赤くなっている" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">返事忘れ防止</span>
-                <h3>問い合わせの返事忘れ防止</h3>
-                <p class="work-card-desc">
-                  Googleフォームの問い合わせを受付番号つきで一覧にし、種類ごとに担当者を決めて知らせる。返事が24時間以上止まっているものは赤くなり、毎朝まとめて知らせる。月額0円。架空の教室で、本物のGoogleで動かした見本。
-                </p>
-                <ul class="tag-list">
-                  <li>Googleフォーム</li>
-                  <li>スプレッドシート</li>
-                  <li>GAS</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
           <!-- シッターの予約受付と日報（見本・データは架空、本物のGoogleで動かした） -->
-          <article class="work-card work-card--sitter-booking">
+          <article class="work-card work-card--sitter-booking" data-kind="pick shop">
             <a href="works/sitter-booking.html" class="work-card-link">
               <div class="work-card-cover work-card-cover--sitter-booking work-card-cover--shot">
                 <img class="work-card-shot shot-browser" src="images/covers/sitter-booking.webp" alt="スマホの空き状況ページと、届いた予約3件の判定の表。重複と時間外の行が赤くなっている" loading="lazy" decoding="async">
@@ -668,74 +419,8 @@
             </a>
           </article>
 
-          <!-- AI社員の見本（Claude Code・会社は架空） -->
-          <article class="work-card work-card--ai-shain">
-            <a href="works/ai-shain.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--ai-shain work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/ai-shain.webp" alt="AI社員のフォルダの中身と、AI秘書から営業・マーケ・デザインの担当へ振り分ける図。危ないコマンドとやり残しを止めた結果の黒い画面" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">AI活用・業務効率化</span>
-                <h3>AI社員の見本（Claude Code）</h3>
-                <p class="work-card-desc">
-                  AI秘書が依頼を受けて、営業・マーケ・デザインの担当AIに振り分ける仕組み。大事なルールは文章で頼むのではなく、危ない操作ややり残しをプログラムで止める。架空の会社で作った見本。
-                </p>
-                <ul class="tag-list">
-                  <li>Claude Code</li>
-                  <li>AIエージェント</li>
-                  <li>Python</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- 社内ナレッジAIチャットのデモ（会社・資料は架空） -->
-          <article class="work-card work-card--rag-chatbot">
-            <a href="works/rag-chatbot.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--rag-chatbot work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/rag-chatbot.webp" alt="社内ナレッジAIチャットの画面。答えの下に根拠の資料名が出ていて、根拠がない質問はオレンジの枠で担当者に確認を依頼している" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">AIチャットボット</span>
-                <h3>社内ナレッジAIチャット（営業デモ）</h3>
-                <p class="work-card-desc">
-                  社内の資料から答えて、どの資料に書いてあったかを出すチャット。資料に根拠がない質問は推測で答えず、担当者への確認に回す。営業先で見せるための画面のデモ。
-                </p>
-                <ul class="tag-list">
-                  <li>HTML</li>
-                  <li>JavaScript</li>
-                  <li>RAG（設計）</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
-          <!-- AIサイト下書きのWordPressプラグイン（講座の練習課題・テストモードで確認） -->
-          <article class="work-card work-card--wp-ai-site-draft">
-            <a href="works/wp-ai-site-draft.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--wp-ai-site-draft work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/wp-ai-site-draft.webp" alt="WordPressの管理画面の結果の表。ページごとに下書きを作ったことと、足りない画像をAIで作るボタン、確認してほしいことが並んでいる" loading="lazy" decoding="async">
-              </div>
-              <div class="work-card-body">
-                <span class="work-card-tag">WordPressプラグイン</span>
-                <h3>AIサイト下書き（WordPressプラグイン）</h3>
-                <p class="work-card-desc">
-                  業種と概要を入れると、AIがトップと下層ページの文章を作り、下書きとして保存する。料金や住所は勝手に作らず空欄にし、公開はしない。足りない写真の枠はあとからAIで埋められる。講座の練習課題。
-                </p>
-                <ul class="tag-list">
-                  <li>WordPress</li>
-                  <li>PHP</li>
-                  <li>生成AI</li>
-                </ul>
-                <p class="work-card-more">詳しく見る →</p>
-              </div>
-            </a>
-          </article>
-
           <!-- 建設会社の採用ページの見本（会社・人物は架空） -->
-          <article class="work-card work-card--kensetsu-saiyo">
+          <article class="work-card work-card--kensetsu-saiyo" data-kind="pick web">
             <a href="works/kensetsu-saiyo.html" class="work-card-link">
               <div class="work-card-cover work-card-cover--kensetsu-saiyo work-card-cover--shot">
                 <img class="work-card-shot shot-browser" src="images/covers/kensetsu-saiyo.webp" alt="採用ページの最初の画面。朝の木造の建築現場の写真に「道具の名前から、覚えればいい。」の見出し" loading="lazy" decoding="async">
@@ -757,7 +442,7 @@
           </article>
 
           <!-- 商品データ整え（データは架空） -->
-          <article class="work-card work-card--shohin-totonoe">
+          <article class="work-card work-card--shohin-totonoe" data-kind="sheet shop">
             <a href="works/shohin-totonoe.html" class="work-card-link">
               <div class="work-card-cover work-card-cover--shohin-totonoe work-card-cover--shot">
                 <img class="work-card-shot shot-browser" src="images/covers/shohin-totonoe.webp" alt="20件のうち8件だけ教えてください、という画面。単位がないサイズの商品について、cmかmmかを選ぶボタンが並んでいる" loading="lazy" decoding="async">
@@ -778,22 +463,347 @@
             </a>
           </article>
 
-          <!-- Excel・スプレッドシートの見本集（募集への応募で作った見本7つ・データは架空） -->
-          <article class="work-card work-card--excel-samples">
-            <a href="works/excel-samples.html" class="work-card-link">
-              <div class="work-card-cover work-card-cover--excel-samples work-card-cover--shot">
-                <img class="work-card-shot shot-browser" src="images/covers/excel-samples.webp" alt="物販の出品データの表。要相談の行は黄色、NGの行は赤で色がついている" loading="lazy" decoding="async">
+          <!-- 資材費ダッシュボード（Looker Studioの見本・架空のデータ） -->
+          <article class="work-card work-card--looker" data-kind="sheet">
+            <a href="works/looker-dashboard.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--looker work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/looker-dashboard.webp" alt="資材費ダッシュボードの画面" loading="lazy" decoding="async">
               </div>
               <div class="work-card-body">
-                <span class="work-card-tag">Excelの見本</span>
-                <h3>Excel・スプレッドシートの見本集</h3>
+                <span class="work-card-tag">データの見える化</span>
+                <h3>資材費ダッシュボード</h3>
                 <p class="work-card-desc">
-                  データの照合、紙アンケートの入力、物販の仕入れ・在庫・利益の集計、問い合わせの記録など、事務の作業を想定した見本7つ。食い違いや入れ忘れに自動で色がつき、迷った所は理由を書き残す。ファイルはそのままダウンロードできる。データは架空。
+                  スプレッドシートの購入記録をLooker Studioにつなぎ、資材費を月ごと・年ごと・種類ごとにひと目で見られるようにした見本。年や種類で絞り込める。架空の農園のデータで、実際に触れる。
+                </p>
+                <ul class="tag-list">
+                  <li>Looker Studio</li>
+                  <li>Googleスプレッドシート</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 領収書AI読み取り（GAS＋Geminiの見本・架空の書類） -->
+          <article class="work-card work-card--receipt" data-kind="ai sheet">
+            <a href="works/receipt-reader.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--receipt work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/receipt-reader.webp" alt="領収書AI読み取りの結果の表。登録番号や消費税の気になる所が黄色になっている" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">経費の入力</span>
+                <h3>領収書AI読み取り</h3>
+                <p class="work-card-desc">
+                  レシート・請求書・手書きの領収書をAIが読み取り、1枚1行で経費の表に書き出す仕組み。登録番号（インボイス）や消費税の計算、二重登録を確かめて黄色で知らせる。架空の書類で作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Google Apps Script</li>
+                  <li>AI（Gemini）</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 日報まとめ（GASの見本・架空の12店舗） -->
+          <article class="work-card work-card--digest" data-kind="ai sheet">
+            <a href="works/daily-digest.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--digest work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/daily-digest.webp" alt="日報まとめの文面。日報が来ていない店舗や売上が下がった店舗を知らせている" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">業務の自動化</span>
+                <h3>日報まとめ</h3>
+                <p class="work-card-desc">
+                  各店舗がフォームで送る日報を、毎朝まとめて本部のチャットに送る仕組み。売上の合計と先週比、日報が来ていない店舗や売上が大きく下がった店舗を知らせる。架空の12店舗で作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Google Apps Script</li>
+                  <li>Googleフォーム</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- リピートAI（LINE＋GAS＋Geminiの見本・架空のサロン） -->
+          <article class="work-card work-card--repeat" data-kind="ai shop">
+            <a href="works/repeat-line.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--repeat work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/repeat-line.webp" alt="顧客台帳。声をかける4人が緑になっている" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">AI活用</span>
+                <h3>リピートAI</h3>
+                <p class="work-card-desc">
+                  来店記録とLINEのやりとりから顧客台帳を作り、2回目に来ていない人や離れかけの人を見つける。その人にだけAIがLINEの文を下書きし、人が確かめてから送る。架空のサロンで作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>LINE Messaging API</li>
+                  <li>Google Apps Script</li>
+                  <li>Gemini API</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 入金の消し込み（Power Automate for desktop の見本・架空の会社） -->
+          <article class="work-card work-card--pad" data-kind="sheet">
+            <a href="works/pad-nyukin.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--pad work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/pad-nyukin.webp" alt="入金明細と、消し込んだあとの請求一覧" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">業務自動化</span>
+                <h3>入金の消し込み</h3>
+                <p class="work-card-desc">
+                  銀行の入金明細と請求一覧のExcelを照らし合わせ、入金済みの印をつけるフロー。振込手数料は自動で見分け、名義や金額が合わない入金は「要確認」に分ける。架空の会社で作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Power Automate</li>
+                  <li>Excel</li>
+                  <li>CSV</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 撮影スタジオの空き確認（Googleカレンダー＋GASの見本・架空のスタジオ） -->
+          <article class="work-card work-card--studio" data-kind="shop">
+            <a href="works/studio-slots.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--studio work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/studio-slots.webp" alt="撮影できる時間の候補が、支度部屋・スタジオ・スタッフの割り当てつきで並んでいる" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">業務効率化</span>
+                <h3>撮影スタジオの空き確認</h3>
+                <p class="work-card-desc">
+                  Googleカレンダーの予定とスタッフの入れる日を読み、スタッフ・支度部屋・スタジオがそろう時間の候補と割り当ての案を出す。読めない予定は人に回す。架空のスタジオで作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Googleカレンダー</li>
+                  <li>Google Apps Script</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- お試しの業務フロー図（架空のお店・数値は仮） -->
+          <article class="work-card work-card--workflow-diagram" data-kind="ai">
+            <a href="works/workflow-diagram.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--workflow-diagram work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/workflow-diagram.webp" alt="いまの作業の流れと、仕組みを入れたあとの流れが、色分けした箱で左右に並んでいる" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">業務の見える化</span>
+                <h3>お試しの業務フロー図</h3>
+                <p class="work-card-desc">
+                  お話を伺って、いまの作業の流れと、AIや自動化を入れたあとの流れを並べた図。注文数や時給を入れると、1日・1年で空く時間と人件費を計算する。架空の卸のお店で作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>業務フロー</li>
+                  <li>HTML / JavaScript</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- パンの販売数予測（架空のパン屋・数値は架空） -->
+          <article class="work-card work-card--bakery-forecast" data-kind="sheet shop">
+            <a href="works/bakery-forecast.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--bakery-forecast work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/bakery-forecast.webp" alt="明日の天気と行事を選ぶと、パンごとに作る数の目安と理由が表で出る" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">需要予測</span>
+                <h3>パンの販売数予測</h3>
+                <p class="work-card-desc">
+                  同じ曜日の売れ方・天気・行事から、明日パンを何個作るかの目安と理由を出す。売り切れた日は売り切れた時刻から本当の需要を見積もり直す。直近2週間の当たり具合も確かめられる。架空のパン屋で作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>需要予測</li>
+                  <li>HTML / JavaScript</li>
+                  <li>CSV</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 職業くらべ（Streamlitの見本・数値は架空） -->
+          <article class="work-card work-card--job-compare" data-kind="sheet">
+            <a href="works/job-compare.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--job-compare work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/job-compare.webp" alt="2つの職業を選ぶと、平均年収などが並んで比べられる画面" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">データの見える化</span>
+                <h3>職業くらべ</h3>
+                <p class="work-card-desc">
+                  2つの職業を選ぶと、年収・求人倍率・求められる力を並べて比べるアプリ。PythonのStreamlit（ストリームリット）で作り、ブラウザだけで動くようにした。開くまで20〜30秒かかる。数値は架空。
+                </p>
+                <ul class="tag-list">
+                  <li>Python</li>
+                  <li>Streamlit</li>
+                  <li>pandas</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 送金明細のExcelひな形（募集への応募で作った見本・データは架空） -->
+          <article class="work-card work-card--remittance-template" data-kind="sheet">
+            <a href="works/remittance-template.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--remittance-template work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/remittance-template.webp" alt="1月から12月までの送金明細が並び、送金額と年間の合計が自動で計算されたExcelの表" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">Excelのひな形</span>
+                <h3>送金明細のExcelひな形</h3>
+                <p class="work-card-desc">
+                  不動産の管理会社から届く送金明細を、1年分1枚の表にまとめるひな形。毎月の金額を入れると、管理手数料・送金額・年間の合計を自動で計算する。計算式は保護して消せないようにした。架空の物件で作った見本。
                 </p>
                 <ul class="tag-list">
                   <li>Excel</li>
-                  <li>条件付き書式</li>
-                  <li>データの照合</li>
+                  <li>関数</li>
+                  <li>シートの保護</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- アンケートの回答通知（募集への応募で作った見本・データは架空） -->
+          <article class="work-card work-card--survey-notify" data-kind="sheet">
+            <a href="works/survey-notify.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--survey-notify work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/survey-notify.webp" alt="スマホのアンケート画面、回答回数と確認欄のある管理シート、管理者に届く通知メールが並んでいる" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">回答の通知</span>
+                <h3>アンケートの回答通知</h3>
+                <p class="work-card-desc">
+                  Googleフォームに回答が届くと、管理シートに1行ふえて、管理者にメールで知らせる。モニターごとの回答回数と確認欄が自動でつき、あとで質問を変えてもコードは直さなくてよい。架空のアンケートで作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Googleフォーム</li>
+                  <li>スプレッドシート</li>
+                  <li>GAS</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- クリニックの混雑表示（見本・クリニックは架空） -->
+          <article class="work-card work-card--clinic-crowd" data-kind="shop">
+            <a href="works/clinic-crowd.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--clinic-crowd work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/clinic-crowd.webp?v=2" alt="スマホの画面。内科は「混雑しています」、小児科は「やや混雑」と出ている" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">混雑表示</span>
+                <h3>クリニックの混雑表示</h3>
+                <p class="work-card-desc">
+                  受付の人がボタンを押すだけで、患者さんのスマホに混み具合が出る。受付時間外や休診日は、押し忘れても自動で「受付終了」。架空のクリニックの見本で、その場で触れる。
+                </p>
+                <ul class="tag-list">
+                  <li>スマホ</li>
+                  <li>JavaScript</li>
+                  <li>GAS</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 問い合わせの返事忘れ防止（見本・データは架空、本物のGoogleで動かした） -->
+          <article class="work-card work-card--inquiry-tracker" data-kind="sheet">
+            <a href="works/inquiry-tracker.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--inquiry-tracker work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/inquiry-tracker.webp" alt="問い合わせ一覧の表。返事が24時間以上止まっている行が赤くなっている" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">返事忘れ防止</span>
+                <h3>問い合わせの返事忘れ防止</h3>
+                <p class="work-card-desc">
+                  Googleフォームの問い合わせを受付番号つきで一覧にし、種類ごとに担当者を決めて知らせる。返事が24時間以上止まっているものは赤くなり、毎朝まとめて知らせる。月額0円。架空の教室で、本物のGoogleで動かした見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Googleフォーム</li>
+                  <li>スプレッドシート</li>
+                  <li>GAS</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- AI社員の見本（Claude Code・会社は架空） -->
+          <article class="work-card work-card--ai-shain" data-kind="ai">
+            <a href="works/ai-shain.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--ai-shain work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/ai-shain.webp" alt="AI社員のフォルダの中身と、AI秘書から営業・マーケ・デザインの担当へ振り分ける図。危ないコマンドとやり残しを止めた結果の黒い画面" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">AI活用・業務効率化</span>
+                <h3>AI社員の見本（Claude Code）</h3>
+                <p class="work-card-desc">
+                  AI秘書が依頼を受けて、営業・マーケ・デザインの担当AIに振り分ける仕組み。大事なルールは文章で頼むのではなく、危ない操作ややり残しをプログラムで止める。架空の会社で作った見本。
+                </p>
+                <ul class="tag-list">
+                  <li>Claude Code</li>
+                  <li>AIエージェント</li>
+                  <li>Python</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- 社内ナレッジAIチャットのデモ（会社・資料は架空） -->
+          <article class="work-card work-card--rag-chatbot" data-kind="ai">
+            <a href="works/rag-chatbot.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--rag-chatbot work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/rag-chatbot.webp" alt="社内ナレッジAIチャットの画面。答えの下に根拠の資料名が出ていて、根拠がない質問はオレンジの枠で担当者に確認を依頼している" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">AIチャットボット</span>
+                <h3>社内ナレッジAIチャット（営業デモ）</h3>
+                <p class="work-card-desc">
+                  社内の資料から答えて、どの資料に書いてあったかを出すチャット。資料に根拠がない質問は推測で答えず、担当者への確認に回す。営業先で見せるための画面のデモ。
+                </p>
+                <ul class="tag-list">
+                  <li>HTML</li>
+                  <li>JavaScript</li>
+                  <li>RAG（設計）</li>
+                </ul>
+                <p class="work-card-more">詳しく見る →</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- AIサイト下書きのWordPressプラグイン（講座の練習課題・テストモードで確認） -->
+          <article class="work-card work-card--wp-ai-site-draft" data-kind="ai web">
+            <a href="works/wp-ai-site-draft.html" class="work-card-link">
+              <div class="work-card-cover work-card-cover--wp-ai-site-draft work-card-cover--shot">
+                <img class="work-card-shot shot-browser" src="images/covers/wp-ai-site-draft.webp" alt="WordPressの管理画面の結果の表。ページごとに下書きを作ったことと、足りない画像をAIで作るボタン、確認してほしいことが並んでいる" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-tag">WordPressプラグイン</span>
+                <h3>AIサイト下書き（WordPressプラグイン）</h3>
+                <p class="work-card-desc">
+                  業種と概要を入れると、AIがトップと下層ページの文章を作り、下書きとして保存する。料金や住所は勝手に作らず空欄にし、公開はしない。足りない写真の枠はあとからAIで埋められる。講座の練習課題。
+                </p>
+                <ul class="tag-list">
+                  <li>WordPress</li>
+                  <li>PHP</li>
+                  <li>生成AI</li>
                 </ul>
                 <p class="work-card-more">詳しく見る →</p>
               </div>
@@ -801,13 +811,14 @@
           </article>
 
           </div>
+          <p class="work-more-wrap" hidden><button type="button" class="button button-ghost work-more"></button></p>
         </div>
 
         <!-- 依頼を受けて、いま制作中のもの（完成した作品と分けて見せる） -->
         <div class="work-group">
           <h3 class="work-group-title">いま制作中のもの</h3>
           <p class="work-group-lead">農家さんの依頼で、いま作っているものです。</p>
-          <div class="work-grid">
+          <div class="work-grid work-grid--row">
 
           <!-- 7. メロンの同梱カード・ステッカー -->
           <article class="work-card work-card--melon">
@@ -856,11 +867,11 @@
           </div>
         </div>
 
-        <!-- 個人開発（自分で企画して作ったアプリ）：小さめのカードで見せる -->
+        <!-- 個人開発（自分で企画して作ったアプリ）：横長の小さなカードで見せる -->
         <div class="work-group" id="works-personal">
           <h3 class="work-group-title">個人開発</h3>
           <p class="work-group-lead">AI・サーバー・データベースなど、いろいろな技術を試すために、自分で企画して作ったアプリです。</p>
-          <div class="work-grid work-grid--compact">
+          <div class="work-grid work-grid--row">
 
           <!-- 9. ReciFridge -->
           <article class="work-card work-card--fridge">
