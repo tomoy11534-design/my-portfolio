@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>商品データ整え｜看板・印刷のお店用（見本）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="top">
+  <h1>商品データ整え</h1>
+  <p>書き方がバラバラな商品データを、レジ（スマレジ）に入れられる形にそろえます。</p>
+  <p class="demo">見本のアプリです。選んだファイルは、このパソコンの外に送りません。</p>
+</header>
+<main>
+  <section id="load" class="panel">
+    <h2>商品のデータを入れる</h2>
+    <div class="load-actions">
+      <button type="button" class="main" id="use-sample">見本の20件で試す</button>
+      <label class="file">CSVファイルを選ぶ<input type="file" id="file" accept=".csv,text/csv"></label>
+      <label class="file sub">今のレジの商品CSV（あれば）<input type="file" id="file-now" accept=".csv,text/csv"></label>
+    </div>
+    <p id="load-note" class="note" role="status">必要な列：管理番号・分類・素材・サイズ・色・単価・税。列の名前がちがうときは、次の画面で選べます。</p>
+    <div id="map" hidden></div>
+  </section>
+
+  <div id="work" hidden>
+    <section class="count" aria-label="変換の結果">
+      <p id="sum" role="status"></p>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+    </section>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <section id="view" role="tabpanel" tabindex="-1"></section>
+    <section class="panel" id="out">
+      <h2>レジ用のCSVを出す</h2>
+      <div id="out-body"></div>
+      <label class="tick"><input type="checkbox" id="saved"> 今のレジの商品データを、先に保存した</label>
+      <button type="button" class="main" id="dl" disabled>CSVを保存する</button>
+      <p id="out-note" class="note" role="status"></p>
+    </section>
+    <details class="panel" id="words"><summary>言葉の表（素材）を見る</summary><div id="words-body"></div></details>
+  </div>
+</main>
+<script src="sample-data.js"></script>
+<script src="convert.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

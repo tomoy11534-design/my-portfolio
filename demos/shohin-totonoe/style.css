@@ -1,0 +1,38 @@
+/* 看板・印刷のお店の画面：白い紙に墨の文字、印刷の4色を目印に使う */
+:root { --ink:#1b2126; --sub:#586069; --paper:#fff; --desk:#eceeef; --line:#c8cdd1; --c:#0088b8; --m:#c4176b; --y:#ffd400; --k:#1b2126; --ask:#fff6c7; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--desk); color:var(--ink); font:16px/1.7 "BIZ UDPGothic","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif; }
+button,input,select { font:inherit; color:inherit; }
+button,select,input[type=text],.file { min-height:44px; border-radius:4px; }
+:focus-visible,.file:focus-within { outline:3px solid var(--c); outline-offset:2px; }
+.strip { display:flex; height:10px; } .strip i { flex:1; background:var(--c); } .strip i:nth-child(2){background:var(--m)} .strip i:nth-child(3){background:var(--y)} .strip i:nth-child(4){background:var(--k)}
+.top,main { width:min(100% - 32px,1080px); margin-inline:auto; }
+.top { padding:28px 0 20px; } .top p { margin:4px 0 0; } .top .demo { color:var(--sub); font-size:14px; }
+h1 { margin:0; font-size:clamp(28px,5vw,42px); line-height:1.25; letter-spacing:.02em; }
+h2 { margin:0 0 12px; font-size:20px; line-height:1.4; }
+.panel { background:var(--paper); padding:20px; margin-bottom:20px; border-radius:6px; }
+.note { margin:12px 0 0; font-size:14px; color:var(--sub); } .note.bad { color:#a3123f; font-weight:700; }
+.load-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.main { background:var(--ink); color:#fff; border:0; padding:10px 22px; font-weight:700; cursor:pointer; } .main:disabled { background:#a5abb0; cursor:not-allowed; }
+.file,.plain { display:inline-flex; align-items:center; border:2px solid var(--ink); background:#fff; padding:6px 16px; font-weight:700; cursor:pointer; position:relative; } .file.sub { border-color:var(--line); font-weight:400; }
+.file input { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer; }
+.count p { margin:0 0 8px; font-weight:700; } .bar { display:flex; gap:2px; height:14px; margin-bottom:20px; } .bar i { transition:flex-grow .3s; }
+.s-check{background:var(--y)} .s-ok{background:var(--c)} .s-merged{background:#8a949c} .s-skip{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.tabs { display:flex; overflow-x:auto; gap:4px; } .tabs button { flex:none; border:0; background:#d9dde0; padding:8px 16px; cursor:pointer; border-radius:6px 6px 0 0; } .tabs button[aria-selected=true] { background:#fff; font-weight:700; } .tabs b { font-size:20px; margin-left:6px; font-variant-numeric:tabular-nums; }
+#view { background:#fff; padding:20px; margin-bottom:20px; border-radius:0 6px 6px 6px; outline:none; }
+.ask { display:grid; gap:12px; padding:20px 0; border-bottom:1px solid var(--line); } .ask:first-child { padding-top:0; } .ask:last-child { border:0; padding-bottom:0; }
+.what h3 { margin:0; font-size:18px; } .what dl { display:flex; flex-wrap:wrap; gap:2px 16px; margin:4px 0 0; font-size:14px; } .what dt { color:var(--sub); } .what dd { margin:0 0 0 4px; overflow-wrap:anywhere; } .what dl div { display:flex; }
+.q { background:var(--ask); padding:12px 14px; border-radius:4px; } .q p { margin:0 0 8px; font-weight:700; }
+.choices { display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .choices button { border:1px solid var(--ink); background:#fff; padding:6px 14px; cursor:pointer; } .choices button:hover { background:var(--ink); color:#fff; }
+.choices form { display:flex; flex-wrap:wrap; gap:6px; } .choices input,select { border:1px solid var(--sub); padding:6px 10px; background:#fff; max-width:100%; } .choices input { width:11em; }
+.link { border:0; background:none; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px 4px; justify-self:start; }
+.scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:14px; } th,td { text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid var(--line); white-space:nowrap; } th { color:var(--sub); font-weight:400; } .num { text-align:right; font-variant-numeric:tabular-nums; }
+.tag { background:var(--m); color:#fff; padding:2px 8px; border-radius:3px; font-size:13px; }
+.tick { display:flex; gap:10px; align-items:center; min-height:44px; margin:10px 0; } .tick input { width:22px; height:22px; accent-color:var(--ink); }
+#map { margin-top:16px; } .map-grid { display:grid; gap:10px; margin-bottom:14px; } .map-grid label { display:grid; }
+/* スマホでも、上書きする価格が隠れないように商品名を折り返す */
+#out-body td:first-child { white-space:normal; min-width:8em; }
+summary { cursor:pointer; font-weight:700; min-height:32px; }
+@media (min-width:768px) { .map-grid { grid-template-columns:repeat(3,1fr); } .ask { grid-template-columns:minmax(0,5fr) minmax(0,7fr); } .ask .link { grid-column:2; } .panel,#view { padding:28px; } }
+@media (prefers-reduced-motion:reduce) { .bar i { transition:none; } }
