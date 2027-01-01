@@ -2858,3 +2858,196 @@ h3 {
 }
 .work-hero--shohin-totonoe, .work-sidebar--shohin-totonoe::before { background: linear-gradient(135deg, #1f8fb5, #004f6d); }
 .work-sidebar--shohin-totonoe .work-sidebar-label::before { background: #00668c; }
+
+/* ==========================================================
+   お困りごと・相談への入口
+   ========================================================== */
+.trouble {
+  padding-bottom: 24px;
+}
+
+.trouble-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trouble-card {
+  display: flex;
+  gap: 14px;
+  height: 100%;
+  padding: 20px 18px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.trouble-card:hover {
+  border-color: var(--color-primary);
+}
+
+.trouble-card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.trouble-icon {
+  flex: none;
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+.trouble-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trouble-before {
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.trouble-after {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.trouble-after::before {
+  content: "→ ";
+  color: var(--color-primary);
+}
+
+.trouble-kind {
+  margin-top: auto;
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.trouble-note {
+  margin: 24px 0 0;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.trouble-note a {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.cta-band {
+  padding: 0 0 64px;
+}
+
+.cta-band-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cta-band-inner > div {
+  padding-left: 18px;
+  border-left: 5px solid var(--color-primary);
+}
+
+.cta-band h2 {
+  font-size: 1.3rem;
+}
+
+.cta-band p {
+  margin: 6px 0 0;
+  color: var(--color-ink-soft);
+}
+
+.cta-band .button {
+  flex: none;
+}
+
+.contact-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.contact-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.contact-steps span {
+  color: var(--color-ink-soft);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 860px) {
+  .trouble-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .trouble-card {
+    padding: 14px;
+  }
+
+  .cta-band-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-band .button {
+    justify-content: center;
+  }
+
+  .contact-steps {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* 実際の依頼か見本かの札 */
+.trouble-kind span {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-ink-soft);
+}
+
+.trouble-voice {
+  margin: 32px 0 0;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.trouble-voice span {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+/* スマホでは見出しの1行目が途中で折れない大きさにする */
+@media (max-width: 560px) {
+  .hero h1 {
+    font-size: min(1.75rem, 7.3vw);
+  }
+}
