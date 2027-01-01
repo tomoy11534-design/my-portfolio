@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品データ整え（レジ登録の下準備） | TOMORU</title>
+  <meta name="description" content="書き方がバラバラな商品データを、レジに入れられるCSVの形にそろえるアプリの見本。迷うものだけ人に聞き、ファイルは外に送りません。データは架空です。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20270101a">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--shohin-totonoe">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>商品データ整え（レジ登録の下準備）</h1>
+        <p class="work-hero-lead">
+          「900x600」「90×60cm」「アルポリ」など、書き方がバラバラな商品データを、レジ（スマレジ）の取り込み用のCSVの形にそろえるアプリの見本です。機械で決められるものは自動でそろえ、迷うものだけ人に聞きます。商品データはすべて架空です。
+        </p>
+        <ul class="tag-list">
+          <li>データの整理</li>
+          <li>CSV</li>
+          <li>レジの商品登録</li>
+          <li>見本（架空のデータ）</li>
+        </ul>
+        <a href="../demos/shohin-totonoe/" class="button button-ghost work-hero-link" target="_blank" rel="noopener">見本を試す（架空のデータ） ↗</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/shohin-totonoe-1.webp" alt="20件のうち8件だけ教えてください、という画面。単位がないサイズや、表にない素材について、選ぶボタンが並んでいる" loading="lazy" decoding="async">
+                <figcaption>20件のうち、迷う8件だけを聞いてくる</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/shohin-totonoe-2.webp" alt="確認が終わった商品の一覧。商品名・価格・税・商品コードがそろった形で並び、今ある商品を更新するものに印がついている" loading="lazy" decoding="async">
+                <figcaption>答え終わると、同じ書き方にそろった一覧になる</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/shohin-totonoe-3.webp" alt="レジ用のCSVを出す画面。今の価格と新しい価格が並び、先に今のデータを保存したかを確かめるチェックがある" loading="lazy" decoding="async">
+                <figcaption>書きかえる商品は、今の価格と新しい価格を並べて見せる</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              新しいレジを入れるとき、手間がかかるのは商品の登録です。表の書き方が人によってちがうと、同じ商品を2回登録したり、値段をまちがえたりします。看板や印刷のお店のように、素材・サイズ・色の組み合わせが多いお店を思い浮かべて作りました。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>書き方をそろえる</h3>
+                <p>全角と半角、単位、素材の呼び方のちがいを直し、同じ決まりの商品名と商品コードにする。</p>
+              </div>
+              <div class="feature-card">
+                <h3>迷うものだけ聞く</h3>
+                <p>単位がない、価格が空欄、税込か税抜か分からない、といったものは勝手に決めず、ボタンで選んでもらう。</p>
+              </div>
+              <div class="feature-card">
+                <h3>同じ商品をまとめる</h3>
+                <p>書き方がちがうだけの同じ商品を見つけてまとめる。価格がちがうときは、どちらにするかを聞く。</p>
+              </div>
+              <div class="feature-card">
+                <h3>お店の言い方を覚える</h3>
+                <p>「アルポリ」は「アルミ複合板」のこと、のような言い方を一度答えると、次からは聞かない。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              選んだファイルはパソコンの外に送らず、ブラウザの中だけで計算します。値段の入ったデータを、そのまま試せるようにするためです。
+            </p>
+            <p>
+              レジのデータを書きかえる前に、今の価格と新しい価格を並べて見せ、「今の商品データを先に保存した」にチェックしないとCSVを出せないようにしました。なお、できたCSVを実際のレジに取り込むテストは、まだしていません。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--shohin-totonoe">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>HTML / CSS / JavaScript</li>
+            <li>CSV（Shift_JIS）</li>
+            <li>Claude Code</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">決まりの設計・画面づくり・テストまで一人で担当（2027年1月・AIを使って制作）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="kensetsu-saiyo.html">← 前の作品：建設会社の採用ページ（制作見本）</a>
+        <a href="excel-samples.html">次の作品：Excel・スプレッドシートの見本集 →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
