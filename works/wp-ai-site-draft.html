@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIサイト下書き（WordPressプラグイン） | TOMORU</title>
+  <meta name="description" content="業種と概要を入れると、AIがトップページと下層ページの文章を作り、WordPressに下書きとして保存するプラグイン。料金や住所は勝手に作らず空欄にし、公開はしない。講座の練習課題で作りました。">
+  <link rel="icon" href="../images/brand/tomoru-mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=20270101a">
+  <!-- Googleアナリティクス（GA4） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FF0GN3Z2HY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FF0GN3Z2HY');
+  </script>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../images/brand/tomoru-mark.svg?v=4" alt="" width="34" height="34"><span class="logo-text">TOMO<span>RU</span></span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html#works">Works</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" aria-label="メニューを開く">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 作品ヒーロー -->
+    <section class="work-hero work-hero--wp-ai-site-draft">
+      <div class="container">
+        <a href="../index.html#works" class="work-back">← Worksへ戻る</a>
+        <h1>AIサイト下書き（WordPressプラグイン）</h1>
+        <p class="work-hero-lead">
+          WordPress（ワードプレス）の管理画面で、業種・サイト名・概要を入れて「作成」を押すと、AIがトップページと下層ページの文章を作り、固定ページの下書きとして保存するプラグインです。料金や住所などの事実はAIに作らせず「入れてください」の空欄にし、公開はしません。足りない写真の枠は、あとからAIで画像を作って埋められます。講座の練習課題として作りました。
+        </p>
+        <ul class="tag-list">
+          <li>WordPress</li>
+          <li>PHP</li>
+          <li>生成AI（OpenAI・Gemini・Claude）</li>
+          <li>練習課題</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="work-content">
+        <div>
+          <!-- 画面 -->
+          <div class="work-section">
+            <h2>画面</h2>
+            <div class="shot-gallery">
+              <figure class="shot shot--wide">
+                <img src="../images/works/wp-ai-site-draft-1.webp" alt="WordPressの管理画面。業種（スタジオ・下層14ページ）、サイト名、概要、ジャンル、お客様の声を入れる欄が並んでいる" loading="lazy" decoding="async">
+                <figcaption>入力画面。業種・サイト名・概要と、あればお客様の声を入れる</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/wp-ai-site-draft-2.webp" alt="結果の表。ページごとに「下書きを作りました（編集／プレビュー）」と「足りない画像をAIで作る」ボタン、写真が足りない枠や確認してほしいことが並んでいる" loading="lazy" decoding="async">
+                <figcaption>結果の表。ページごとに、確認してほしいことと足りない写真の枠を出す</figcaption>
+              </figure>
+              <figure class="shot shot--wide">
+                <img src="../images/works/wp-ai-site-draft-3.webp" alt="下書きのプレビュー。トップページの見出しと、画像を入れる場所の仮の画像、仮のキャッチコピー" loading="lazy" decoding="async">
+                <figcaption>できた下書きのプレビュー（テストモードのため、文章と画像は仮のもの。お店は架空）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>制作の背景</h2>
+            <p>
+              ホームページを作るとき、最初の「何ページ作って、それぞれに何を書くか」の下書きに時間がかかります。そこを数分で形にして、人はチェックと手直しに集中できるようにしたいと考えました。講座の練習課題として、ダンススタジオの雛形サイトを参考に、スタジオ・求人・英会話・便利屋・レンタルスペースの5業種で、トップと下層ページ（10〜17ページ）の下書きを作れるようにしています。
+            </p>
+          </div>
+
+          <div class="work-section">
+            <h2>できること</h2>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <h3>下書きとして保存する</h3>
+                <p>作ったページはすべて「下書き」。勝手に公開されないので、内容を確かめてから人が公開できる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>事実はAIに作らせない</h3>
+                <p>料金・住所・電話番号などは空欄の「入れてください」にする。AIがもっともらしい数字を作ってしまうのを防ぐ。</p>
+              </div>
+              <div class="feature-card">
+                <h3>写真は手持ちから、足りなければAIで</h3>
+                <p>メディアライブラリの写真を枠に入れ、足りない枠は残しておく。あとから「足りない画像をAIで作る」ボタンで埋められる。</p>
+              </div>
+              <div class="feature-card">
+                <h3>お客様の声は意味を変えずに整える</h3>
+                <p>実際の声を入れると、意味を変えずに読みやすく整える。入れないときは見本の口コミにし、公開前に差し替える知らせを出す。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-section">
+            <h2>工夫したポイント</h2>
+            <p>
+              AIの文章は「そのまま使える完成品」ではなく「人が直す前提の下書き」と考えて作りました。結果の表には、ページごとに確認してほしいこと（足りない写真の枠、整えたお客様の声、作り直したときに長い文章があったことなど）を並べ、どこを見ればいいかがすぐ分かるようにしています。
+            </p>
+            <p>
+              AIは設定画面でOpenAI・Gemini・Claudeから選べます。AIを使わない「テストモード」もあり、費用をかけずに全体の流れを試せます。使い方は、字幕と読み上げの音声をつけた約2分の解説動画にまとめました。
+            </p>
+            <p>
+              講師からは、トップの並びと見出しを業種ごとに分けること、1ページずつ順番に作って途中で止まりにくくすること、新しいAIのモデルに切りかえることを助言してもらい、改善を進めています。
+            </p>
+          </div>
+        </div>
+
+        <aside class="work-sidebar work-sidebar--wp-ai-site-draft">
+          <h3 class="work-sidebar-label">制作情報</h3>
+          <ul class="tag-list">
+            <li>WordPress</li>
+            <li>PHP</li>
+            <li>OpenAI・Gemini・Claude API</li>
+            <li>WordPress Playground（テスト）</li>
+          </ul>
+          <div class="work-sidebar-divider"></div>
+          <h3 class="work-sidebar-label">担当範囲</h3>
+          <p class="work-sidebar-text">設計・プラグインの制作・5業種での動作確認・解説動画づくりまで一人で担当（2026年12月・講座の練習課題）</p>
+        </aside>
+      </div>
+
+      <div class="work-nav-footer">
+        <a href="rag-chatbot.html">← 前の作品：社内ナレッジAIチャット（営業デモ）</a>
+        <a href="kensetsu-saiyo.html">次の作品：建設会社の採用ページ（制作見本） →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <p class="footer-links"><a href="../privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; <span data-year></span> TOMORU</p>
+  </footer>
+
+  <script src="../script.js?v=20261122b"></script>
+</body>
+</html>
