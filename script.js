@@ -22,8 +22,54 @@ document.addEventListener("DOMContentLoaded", () => {
     yearEl.textContent = new Date().getFullYear();
   }
 
+  setupWorkFilter();
   glueParagraphEnds();
 });
+
+// 「業務の自動化・AIの見本」を種類でしぼる。最初はおすすめだけを見せる
+function setupWorkFilter() {
+  const group = document.getElementById("works-automation");
+  const filter = group && group.querySelector(".work-filter");
+  if (!filter) return;
+
+  const buttons = [...filter.querySelectorAll("button")];
+  const cards = [...group.querySelectorAll(".work-card")];
+  const more = group.querySelector(".work-more");
+  const STORE_KEY = "work-filter";
+
+  const show = (kind) => {
+    cards.forEach((card) => {
+      card.hidden = kind !== "all" && !card.dataset.kind.split(" ").includes(kind);
+    });
+    buttons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === kind));
+    });
+    more.textContent =
+      kind === "all" ? "おすすめだけにもどす" : `見本を全部見る（${cards.length}個）`;
+    // 作品ページから戻ったときに、同じ種類を出すために覚えておく
+    try {
+      sessionStorage.setItem(STORE_KEY, kind);
+    } catch {}
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => show(button.dataset.filter));
+  });
+  more.addEventListener("click", () => {
+    const back = buttons.find((b) => b.dataset.filter === "all").getAttribute("aria-pressed") === "true";
+    show(back ? "pick" : "all");
+    // 短くなったときに画面の場所を見失わないよう、見出しまで戻す
+    if (back) group.scrollIntoView();
+  });
+
+  let saved = null;
+  try {
+    saved = sessionStorage.getItem(STORE_KEY);
+  } catch {}
+  filter.hidden = false;
+  more.parentElement.hidden = false;
+  show(buttons.some((b) => b.dataset.filter === saved) ? saved : "pick");
+}
 
 // 作品ページの文章で、最後の行が「す。」のように1〜3文字だけにならないよう、
 // 文末の4文字を改行しないひとまとまり（.end-glue）にする
